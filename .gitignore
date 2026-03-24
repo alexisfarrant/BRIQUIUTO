@@ -1,0 +1,13 @@
+# Java
+*.class
+target/
+bin/
+*.log
+
+# IDE (IntelliJ, Eclipse, VS Code)
+.idea/
+*.iml
+.settings/
+.classpath
+.project
+.vscode/
