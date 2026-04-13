@@ -9,4 +9,16 @@ public class Couleur{
         this.rgb = rgb;
         this.transparent = transparent;
     }
+    public int getIdCoul(){
+        return this.idCoul;
+    }
+    public String getNomCoul(){
+        return this.nomCoul;
+    }
+    public String getRgb(){
+        return this.rgb;
+    }
+    public boolean getTransparent(){
+        return this.transparent;
+    }
 }
