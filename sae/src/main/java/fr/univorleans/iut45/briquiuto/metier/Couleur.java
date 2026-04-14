@@ -18,7 +18,7 @@ public class Couleur{
     public String getRgb(){
         return this.rgb;
     }
-    public boolean getTransparent(){
+    public boolean isTransparent(){
         return this.transparent;
     }
 }
