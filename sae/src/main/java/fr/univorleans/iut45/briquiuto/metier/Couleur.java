@@ -21,4 +21,12 @@ public class Couleur{
     public boolean isTransparent(){
         return this.transparent;
     }
+    @Override
+    public boolean equals(Object obj){
+        if (obj==null){return false;}
+        if (this==obj){return true;}
+        if (!(obj instanceof Couleur)){return false;}
+        Couleur couleur = (Couleur) obj;
+        return this.getIdCoul() == couleur.getIdCoul();
+    }
 }
