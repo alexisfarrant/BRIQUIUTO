@@ -2,11 +2,14 @@
 
 public class InterfaceUtilisateur {
     
-    private Catalogue catalogue;
+    // private Catalogue catalogue;
 
 
-    public InterfaceUtilisateur(Catalogue catalogue) {
-        this.catalogue = catalogue;
+    // public InterfaceUtilisateur(Catalogue catalogue) {
+    //     this.catalogue = catalogue;
+    // }
+
+    public InterfaceUtilisateur() { // Temporaire
     }
 
     public void afficherMenu() {
