@@ -1,5 +1,6 @@
 package fr.univorleans.metier;
 import java.util.List;
+import java.sql.PreparedStatement;
 import java.util.ArrayList;
 public class Catalogue {
 
@@ -19,6 +20,6 @@ public class Catalogue {
     }
 
     public String getResultat(String requete){
-
+        switch case
     }
 }
