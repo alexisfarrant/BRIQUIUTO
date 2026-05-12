@@ -25,4 +25,8 @@ public class Piece{
         Piece piece = (Piece) obj;
         return this.numPiece == piece.getNumPiece();
     }
+    @Override
+    public int hashCode(){
+        return Objects.hash(this.numPiece);
+    }
 }

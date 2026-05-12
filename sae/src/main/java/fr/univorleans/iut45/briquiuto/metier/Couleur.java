@@ -1,3 +1,4 @@
+import java.util.Objects;
 public class Couleur{
     private int idCoul;
     private String nomCoul;
@@ -28,5 +29,9 @@ public class Couleur{
         if (!(obj instanceof Couleur)){return false;}
         Couleur couleur = (Couleur) obj;
         return this.getIdCoul() == couleur.getIdCoul();
+    }
+    @Override
+    public int hashCode(){
+        return Objects.hash(this.idCoul);
     }
 }
