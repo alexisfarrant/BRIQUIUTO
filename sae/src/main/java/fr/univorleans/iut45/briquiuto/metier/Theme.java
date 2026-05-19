@@ -2,10 +2,12 @@ public class Theme {
     private int idTheme;
     private String nomTheme;
     private Theme themeParent;
-    public Theme(int idTheme, String nomTheme, Theme themeParent){
+    private Theme sousTheme;
+    public Theme(int idTheme, String nomTheme, Theme themeParent, Theme sousTheme){
         this.idTheme = idTheme;
         this.nomTheme = nomTheme;
         this.themeParent = themeParent;
+        this.sousTheme = sousTheme;
     }
     public int getIdTheme(){
         return this.idTheme;
@@ -15,5 +17,26 @@ public class Theme {
     }
     public Theme getThemeParent(){
         return this.themeParent;
+    }
+    public Theme getSoTheme(){
+        return this.sousTheme;
+    }
+    public boolean isSousTheme(Theme theme){
+        Theme parent = this.themeParent;
+        while (!(parent == null)) {
+            if (parent.equals(theme)){
+                return true;
+            }
+            parent = parent.getThemeParent();
+        }
+        return false;
+    }
+    @Override
+    public boolean equals(Object obj){
+        if (obj==null){return false;}
+        if (this==obj){return true;}
+        if (!(obj instanceof Theme)){return false;}
+        Theme theme = (Theme) obj;
+        return this.getIdTheme()==theme.getIdTheme();
     }
 }
