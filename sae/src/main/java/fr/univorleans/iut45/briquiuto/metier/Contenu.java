@@ -6,9 +6,10 @@ public class Contenu{
     private int idCont;
     private int version;
     private Set<ContenuPiece> lesPieces;
-    private List<Figurine> lesFigurines;
-    private List<Boite> boites;
-    private Figurine figurine;
+    private List<Figurine> lesFigurines; // faire une map
+    private List<Boite> boites; // faire une map
+    private Figurine figurineRattachement;
+    private Boite boiteRattachement; //soit une boite soit une figurine
     public Contenu(int idCont, int version, Set<ContenuPiece> lesPieces, List<Figurine> lesFigurines, Figurine figurine, List<Boite> boites){
         this.idCont = idCont;
         this.version = version;
