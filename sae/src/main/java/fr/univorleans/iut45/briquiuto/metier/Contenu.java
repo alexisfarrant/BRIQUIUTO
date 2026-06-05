@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
 
@@ -6,19 +7,20 @@ public class Contenu{
     private int idCont;
     private int version;
     private Set<ContenuPiece> lesPieces;
-    private List<Figurine> lesFigurines; // faire une map
-    private List<Boite> boites; // faire une map
+    private HashMap<Figurine, Integer> lesFigurines;
+    private HashMap<Boite, Integer> boites;
     private Figurine figurineRattachement;
     private Boite boiteRattachement; //soit une boite soit une figurine
-    public Contenu(int idCont, int version, Set<ContenuPiece> lesPieces, List<Figurine> lesFigurines, Figurine figurine, List<Boite> boites){
+    public Contenu(int idCont, int version, Set<ContenuPiece> lesPieces, HashMap<Figurine, Integer> lesFigurines, HashMap<Boite, Integer> boites, Figurine figurineRattachement, Boite boiteRattachement){
         this.idCont = idCont;
         this.version = version;
         this.lesPieces = lesPieces;
         this.lesFigurines = lesFigurines;
-        this.figurine = figurine;
+        this.figurineRattachement = figurineRattachement;
+        this.boiteRattachement = boiteRattachement;
         this.boites = boites;
     }
-    public List<Figurine> getFigurines(){
+    public HashMap<Figurine, Integer> getFigurines(){
         return this.lesFigurines;
     }
     public Set<ContenuPiece> getPieces(){
@@ -31,9 +33,9 @@ public class Contenu{
         return this.version;
     }
     public Figurine getFigurine(){
-        return this.figurine;
+        return this.figurineRattachement;
     }
-    public List<Boite> getBoites(){
+    public HashMap<Boite, Integer> getBoites(){
         return this.boites;
     }
 }
