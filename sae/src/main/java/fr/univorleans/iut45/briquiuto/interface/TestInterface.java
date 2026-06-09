@@ -1,7 +1,8 @@
 public class TestInterface {
 
     public static void main(String[] args) {
-        InterfaceUtilisateur ui = new InterfaceUtilisateur();
+        Catalogue cat = new cat(null,null) ;
+        InterfaceUtilisateur ui = new InterfaceUtilisateur(cat);
         ui.lancer();
     }
 }
