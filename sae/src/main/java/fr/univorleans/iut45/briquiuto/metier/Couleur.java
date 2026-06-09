@@ -1,3 +1,4 @@
+package fr.univorleans.iut45.briquiuto.metier;
 import java.util.Objects;
 public class Couleur{
     private int idCoul;

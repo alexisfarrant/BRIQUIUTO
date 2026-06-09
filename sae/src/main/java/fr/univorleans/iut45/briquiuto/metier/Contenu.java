@@ -1,6 +1,6 @@
-import java.util.ArrayList;
+package fr.univorleans.iut45.briquiuto.metier;
+
 import java.util.HashMap;
-import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
@@ -33,11 +33,14 @@ public class Contenu{
     public int getVersion(){
         return this.version;
     }
-    public Figurine getFigurine(){
+    public Figurine getFigurineRattachement(){
         return this.figurineRattachement;
     }
     public HashMap<Boite, Integer> getBoites(){
         return this.boites;
+    }
+    public Boite getBoiteRattachement(){
+        return this.boiteRattachement;
     }
     @Override
     public boolean equals(Object obj){
