@@ -64,6 +64,25 @@ public class GestionnaireBoite {
     public List<Boite> getAllBoites(){
         return this.lesBoites;
     }
+    public void ajouterBoite(Boite boite){
+        this.lesBoites.add(boite);
+    }
+    public void ajouterPiece(Piece piece){
+        this.lesPieces.add(piece);
+    }
+    public void ajouterCouleur(Couleur couleur){
+        this.lesCouleurs.add(couleur);
+    }
+    public void ajouterFigurine(Figurine figurine){
+        this.lesFigurines.add(figurine);
+    }
+    public void ajouterContenu(Contenu contenu){
+        this.lesContenus.add(contenu);
+    }
+    public void ajouterContenuPiece(ContenuPiece contenuPiece){
+        this.lesContenusPieces.add(contenuPiece);
+    }
+
     public List<Boite> getBoiteByNom(String nomBoite){
         List<Boite> resultat = new ArrayList<>();
         for (Boite boite: this.lesBoites){
