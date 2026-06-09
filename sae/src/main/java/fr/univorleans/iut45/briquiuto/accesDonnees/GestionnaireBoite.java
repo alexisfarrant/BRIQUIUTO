@@ -2,6 +2,7 @@ package fr.univorleans.iut45.briquiuto.accesDonnees;
 import java.util.ArrayList;
 import java.util.List;
 import fr.univorleans.iut45.briquiuto.metier.Boite;
+import fr.univorleans.iut45.briquiuto.metier.BoiteComposee;
 import fr.univorleans.iut45.briquiuto.metier.Piece;
 import fr.univorleans.iut45.briquiuto.metier.Couleur;
 import fr.univorleans.iut45.briquiuto.metier.Figurine;
@@ -116,6 +117,16 @@ public class GestionnaireBoite {
             }
         }
         return resultat;
+    }
+    public List<BoiteComposee> getBoitesComposee(){
+        List<BoiteComposee> resultat = new ArrayList<>();
+        for (Boite boite: this.lesBoites){
+            if (boite instanceof BoiteComposee){
+                resultat.add((BoiteComposee) boite);
+            }
+        }
+        return resultat;
+
     }
 
 
