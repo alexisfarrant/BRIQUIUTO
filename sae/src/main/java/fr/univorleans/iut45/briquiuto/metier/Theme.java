@@ -1,4 +1,5 @@
 import java.util.List;
+import java.util.Objects;
 public class Theme {
     private int idTheme;
     private String nomTheme;
@@ -38,6 +39,10 @@ public class Theme {
         if (this==obj){return true;}
         if (!(obj instanceof Theme)){return false;}
         Theme theme = (Theme) obj;
-        return this.getIdTheme()==theme.getIdTheme();
+        return this.idTheme == theme.idTheme;
+    }
+    @Override
+    public int hashCode(){
+        return Objects.hash(this.idTheme);
     }
 }
