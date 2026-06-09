@@ -39,7 +39,7 @@ public class Boite {
         if (this==obj){return true;}
         if (!(obj instanceof Boite)){return false;}
         Boite boite = (Boite) obj;
-        return this.numBoite == boite.numBoite;
+        return this.numBoite.equals(boite.numBoite);
     }
     @Override
     public int hashCode(){
