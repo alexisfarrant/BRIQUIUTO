@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 package fr.univorleans.iut45.briquiuto.metier;
 
+=======
+>>>>>>> devBilal
 public class Categorie{
     private int idCat;
     private String nomCat;

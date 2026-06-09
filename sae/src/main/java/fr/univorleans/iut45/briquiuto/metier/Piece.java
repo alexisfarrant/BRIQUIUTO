@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 package fr.univorleans.iut45.briquiuto.metier;
+=======
+>>>>>>> devBilal
 import java.util.Objects;
 public class Piece{
     private int numPiece;

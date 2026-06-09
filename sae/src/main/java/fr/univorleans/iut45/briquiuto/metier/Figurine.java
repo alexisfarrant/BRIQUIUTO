@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 package fr.univorleans.iut45.briquiuto.metier;
 import java.util.Objects;
 
+=======
+>>>>>>> devBilal
 public class Figurine{
     private int idFig;
     private String nomFig;
@@ -19,6 +22,7 @@ public class Figurine{
     public int getNbParties(){
         return this.nbParties;
     }
+<<<<<<< HEAD
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}
@@ -31,4 +35,6 @@ public class Figurine{
     public int hashCode(){
         return Objects.hash(this.idFig);
     }
+=======
+>>>>>>> devBilal
 }
