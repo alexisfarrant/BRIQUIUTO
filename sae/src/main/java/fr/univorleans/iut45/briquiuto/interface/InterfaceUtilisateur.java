@@ -4,10 +4,12 @@ public class InterfaceUtilisateur {
     
     private boolean stop;
     private Scanner scanner;
+    private Catalogue monCatalogue;
 
-    public InterfaceUtilisateur() {
+    public InterfaceUtilisateur(Catalogue catalogue) {
         this.stop = false;
         this.scanner = new Scanner(System.in);
+        this.monCatalogue = catalogue;
     }
 
 
