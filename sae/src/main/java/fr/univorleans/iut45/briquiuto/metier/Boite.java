@@ -52,5 +52,4 @@ public class Boite {
         return "La boite " + this.nomBoite + " num: " + this.numBoite + " sortie en " + this.annee + " avec " + this.nbPieces + " pieces contient: " + this.contenu; 
     }
 
-
 }

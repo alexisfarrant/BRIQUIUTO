@@ -1,7 +1,7 @@
+
 package fr.univorleans.iut45.briquiuto.metier;
 
 import java.util.Objects;
-
 public class Categorie{
     private int idCat;
     private String nomCat;
