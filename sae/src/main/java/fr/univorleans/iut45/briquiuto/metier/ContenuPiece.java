@@ -36,4 +36,8 @@ public class ContenuPiece{
     public int hashCode(){
         return Objects.hash(this.getPiece().getNumPiece(),this.getCouleur().getIdCoul());
     }
+    @Override
+    public String toString(){
+        return this.piece + " est de couleur : " + this.couleur + " en " + this.quantitePiece + " exemplaires " + " piece summplementaires : " + this.enSupplement + "\n";
+    }
 }

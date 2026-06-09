@@ -18,6 +18,7 @@ public class Piece{
     public String getNomPiece(){
         return this.nomPiece;
     }
+    
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}
@@ -29,5 +30,9 @@ public class Piece{
     @Override
     public int hashCode(){
         return Objects.hash(this.numPiece);
+    }
+    @Override
+    public String toString(){
+        return "La piece: " + this.nomPiece + " num: " + this.numPiece + "Appartient a la catégorie : " + this.categorie;
     }
 }

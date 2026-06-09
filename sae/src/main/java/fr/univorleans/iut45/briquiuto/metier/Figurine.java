@@ -31,4 +31,8 @@ public class Figurine{
     public int hashCode(){
         return Objects.hash(this.idFig);
     }
+    @Override
+    public String toString(){
+        return "La figurine " + this.nomFig + "num: " + this.idFig + " a " + this.nbParties + " parties";
+    }
 }
