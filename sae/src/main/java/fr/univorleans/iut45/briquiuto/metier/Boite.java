@@ -1,3 +1,4 @@
+import java.util.Objects;
 
 public class Boite {
     private Theme theme;
@@ -31,6 +32,18 @@ public class Boite {
     }
     public int getNbPieces(){
         return this.nbPieces;
+    }
+    @Override
+    public boolean equals(Object obj){
+        if (obj==null){return false;}
+        if (this==obj){return true;}
+        if (!(obj instanceof Boite)){return false;}
+        Boite boite = (Boite) obj;
+        return this.numBoite == boite.numBoite;
+    }
+    @Override
+    public int hashCode(){
+        return Objects.hash(this.numBoite);
     }
 
 

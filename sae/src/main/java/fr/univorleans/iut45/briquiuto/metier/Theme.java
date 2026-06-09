@@ -1,9 +1,10 @@
+import java.util.List;
 public class Theme {
     private int idTheme;
     private String nomTheme;
     private Theme themeParent;
-    private Theme sousTheme;
-    public Theme(int idTheme, String nomTheme, Theme themeParent, Theme sousTheme){
+    private List<Theme> sousTheme;
+    public Theme(int idTheme, String nomTheme, Theme themeParent, List<Theme> sousTheme){
         this.idTheme = idTheme;
         this.nomTheme = nomTheme;
         this.themeParent = themeParent;
@@ -18,7 +19,7 @@ public class Theme {
     public Theme getThemeParent(){
         return this.themeParent;
     }
-    public Theme getSoTheme(){
+    public List<Theme> getSousThemes(){
         return this.sousTheme;
     }
     public boolean isSousTheme(Theme theme){

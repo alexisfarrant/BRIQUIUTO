@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 public class Contenu{
@@ -37,5 +38,17 @@ public class Contenu{
     }
     public HashMap<Boite, Integer> getBoites(){
         return this.boites;
+    }
+    @Override
+    public boolean equals(Object obj){
+        if (obj==null){return false;}
+        if (this==obj){return true;}
+        if (!(obj instanceof Contenu)){return false;}
+        Contenu contenu = (Contenu) obj;
+        return this.idCont == contenu.idCont;
+    }
+    @Override
+    public int hashCode(){
+        return Objects.hash(this.idCont);
     }
 }
