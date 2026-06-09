@@ -1,3 +1,5 @@
+package src.main.java.fr.univorleans.iut45.briquiuto.interface;
+
 public class TestInterface {
 
     public static void main(String[] args) {
