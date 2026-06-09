@@ -46,4 +46,8 @@ public class Theme {
     public int hashCode(){
         return Objects.hash(this.idTheme);
     }
+    @Override
+    public String toString(){
+        return "le theme " + this.nomTheme + " num: " + this.idTheme + " a pour theme parent: " + this.themeParent;
+    }
 }

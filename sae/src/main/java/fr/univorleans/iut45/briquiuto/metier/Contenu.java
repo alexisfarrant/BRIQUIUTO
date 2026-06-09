@@ -1,6 +1,6 @@
 package fr.univorleans.iut45.briquiuto.metier;
 
-import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
@@ -8,11 +8,11 @@ public class Contenu{
     private int idCont;
     private int version;
     private Set<ContenuPiece> lesPieces;
-    private HashMap<Figurine, Integer> lesFigurines;
-    private HashMap<Boite, Integer> boites;
+    private Map<Figurine, Integer> lesFigurines;
+    private Map<Boite, Integer> boites;
     private Figurine figurineRattachement;
     private Boite boiteRattachement; //soit une boite soit une figurine
-    public Contenu(int idCont, int version, Set<ContenuPiece> lesPieces, HashMap<Figurine, Integer> lesFigurines, HashMap<Boite, Integer> boites, Figurine figurineRattachement, Boite boiteRattachement){
+    public Contenu(int idCont, int version, Set<ContenuPiece> lesPieces, Map<Figurine, Integer> lesFigurines, Map<Boite, Integer> boites, Figurine figurineRattachement, Boite boiteRattachement){
         this.idCont = idCont;
         this.version = version;
         this.lesPieces = lesPieces;
@@ -21,7 +21,7 @@ public class Contenu{
         this.boiteRattachement = boiteRattachement;
         this.boites = boites;
     }
-    public HashMap<Figurine, Integer> getFigurines(){
+    public Map<Figurine, Integer> getFigurines(){
         return this.lesFigurines;
     }
     public Set<ContenuPiece> getPieces(){
@@ -36,7 +36,7 @@ public class Contenu{
     public Figurine getFigurineRattachement(){
         return this.figurineRattachement;
     }
-    public HashMap<Boite, Integer> getBoites(){
+    public Map<Boite, Integer> getBoites(){
         return this.boites;
     }
     public Boite getBoiteRattachement(){
@@ -53,5 +53,9 @@ public class Contenu{
     @Override
     public int hashCode(){
         return Objects.hash(this.idCont);
+    }
+    @Override
+    public String toString(){
+        return "le contenu num: " + this.idCont + " en version " + this.version + " avec cette boite rattaché: " + this.boiteRattachement + " et cette figurine: " + this.figurineRattachement + " les pieces: " + this.lesPieces + " les figurines: " + this.lesFigurines + " et contient ces boites: " + this.boites + "\n";
     }
 }
