@@ -14,6 +14,7 @@ public class InterfaceUtilisateur {
 
 
     public void lancer() {
+        this.monCatalogue.chargerBaseDeDonnees();
         while (!stop) {
             afficherMenuPrincipal();
             String choix = getRequete("Votre choix : ");
@@ -57,12 +58,11 @@ public class InterfaceUtilisateur {
             System.out.println("│ 1 : Rechercher une boîte (Nom/Numéro)   │");
             System.out.println("│ 2 : Consulter le détail d'une boîte     │");
             System.out.println("│ 3 : Explorer par thèmes / sous-thèmes   │");
-            System.out.println("│ 4 : Afficher les statistiques d'un set  │");
-            System.out.println("│ 5 : Rechercher les boîtes via une pièce │");
-            System.out.println("│ 6 : Ajouter une boîte à ma collection   │");
-            System.out.println("│ 7 : Marquer boîte (Complète/Incomplète) │");
-            System.out.println("│ 8 : Liste des pièces manquantes         │");
-            System.out.println("│ 9 : Composer une boîte personnalisée    │");
+            System.out.println("│ 4 : Rechercher les boîtes via une pièce │");
+            System.out.println("│ 5 : Ajouter une boîte à ma collection   │");
+            System.out.println("│ 6 : Marquer boîte (Complète/Incomplète) │");
+            System.out.println("│ 7 : Liste des pièces manquantes         │");
+            System.out.println("│ 8 : Composer une boîte personnalisée    │");
             System.out.println("│ R : Retour au menu principal            │");
             System.out.println("╰─────────────────────────────────────────╯");
 
@@ -101,9 +101,6 @@ public class InterfaceUtilisateur {
                 System.err.println("à faire");
                 break;
             case "8":
-                System.err.println("à faire");
-                break;
-            case "9":
                 System.err.println("à faire");
                 break;
             default:
