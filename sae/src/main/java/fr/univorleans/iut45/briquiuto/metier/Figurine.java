@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Figurine{
     private int idFig;
     private String nomFig;
@@ -15,5 +17,17 @@ public class Figurine{
     }
     public int getNbParties(){
         return this.nbParties;
+    }
+    @Override
+    public boolean equals(Object obj){
+        if (obj==null){return false;}
+        if (this==obj){return true;}
+        if (!(obj instanceof Figurine)){return false;}
+        Figurine figurine = (Figurine) obj;
+        return this.idFig == figurine.idFig;
+    }
+    @Override
+    public int hashCode(){
+        return Objects.hash(this.idFig);
     }
 }
