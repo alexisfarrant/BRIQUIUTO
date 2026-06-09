@@ -1,4 +1,6 @@
+package fr.univorleans.iut45.briquiuto.metier;
 import java.util.Objects;
+
 
 public class Boite {
     private Theme theme;

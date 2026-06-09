@@ -1,3 +1,5 @@
+package fr.univorleans.iut45.briquiuto.metier;
+
 public class Categorie{
     private int idCat;
     private String nomCat;
