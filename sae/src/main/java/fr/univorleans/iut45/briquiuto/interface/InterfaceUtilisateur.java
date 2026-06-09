@@ -10,6 +10,7 @@ public class InterfaceUtilisateur {
         this.scanner = new Scanner(System.in);
     }
 
+
     public void lancer() {
         while (!stop) {
             afficherMenuPrincipal();
@@ -24,7 +25,7 @@ public class InterfaceUtilisateur {
         System.out.println("│             MENU PRINCIPAL              │");
         System.out.println("╰─────────────────────────────────────────╯");
         System.out.println("│ 1: Espace Utilisateur (Collectionneur)  │");
-        System.out.println("│ 2: Espace Administrateur (Gestion)     │");
+        System.out.println("│ 2: Espace Administrateur (Gestion)      │");
         System.out.println("│ Q: Quitter                              │");
         System.out.println("╰─────────────────────────────────────────╯");
     }
@@ -56,10 +57,10 @@ public class InterfaceUtilisateur {
             System.out.println("│ 3 : Explorer par thèmes / sous-thèmes   │");
             System.out.println("│ 4 : Afficher les statistiques d'un set  │");
             System.out.println("│ 5 : Rechercher les boîtes via une pièce │");
-            System.out.println("│ 6 : Ajouter une boîte à ma collection  │");
+            System.out.println("│ 6 : Ajouter une boîte à ma collection   │");
             System.out.println("│ 7 : Marquer boîte (Complète/Incomplète) │");
-            System.out.println("│ 8 : Liste des pièces manquantes        │");
-            System.out.println("│ 9 : Composer une boîte personnalisée   │");
+            System.out.println("│ 8 : Liste des pièces manquantes         │");
+            System.out.println("│ 9 : Composer une boîte personnalisée    │");
             System.out.println("│ R : Retour au menu principal            │");
             System.out.println("╰─────────────────────────────────────────╯");
 
