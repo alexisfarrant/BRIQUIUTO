@@ -1,4 +1,4 @@
-package src.main.java.fr.univorleans.iut45.briquiuto.interface;
+package fr.univorleans.iut45.briquiuto.metier;
 import java.util.Scanner;
 
 public class InterfaceUtilisateur {
@@ -6,11 +6,13 @@ public class InterfaceUtilisateur {
     private boolean stop;
     private Scanner scanner;
     private Catalogue monCatalogue;
+    private Boite boiteEnMemoire;
 
     public InterfaceUtilisateur(Catalogue catalogue) {
         this.stop = false;
         this.scanner = new Scanner(System.in);
         this.monCatalogue = catalogue;
+        this.boiteEnMemoire = null;
     }
 
 
@@ -82,10 +84,12 @@ public class InterfaceUtilisateur {
     private void traiterChoixUtilisateur(String choix) {
         switch (choix) {
             case "1":
-                System.err.println("à faire");
+                String nom = getMot("Quel est le nom de votre boîte ?");
+                System.out.println(this.monCatalogue.gboites.getBoiteByNom(nom));
                 break;
             case "2":
-                System.err.println("à faire");
+                String nom = getMot("Quel est le numero de votre boîte ?");
+                System.out.println(this.monCatalogue.gboites.getBoiteByNum(nom));
                 break;
             case "3":
                 System.err.println("à faire");
@@ -140,13 +144,13 @@ public class InterfaceUtilisateur {
     private void traiterChoixAdministrateur(String choix) {
         switch (choix) {
             case "1":
-                System.err.println("à faire");
+
                 break;
             case "2":
-                System.err.println("à faire");
+                System.out.println("à faire");
                 break;
             case "3":
-                System.err.println("à faire");
+                System.out.println("à faire");
                 break;
             case "4":
                 System.err.println("à faire");
@@ -164,6 +168,16 @@ public class InterfaceUtilisateur {
         return "";
     }
     
+    public String getMot(String message) {
+        System.out.print(message);
+        if (scanner.hasNextLine()) {
+            return scanner.nextLine().strip();
+        }
+        return "";
+    }
+
+
+
     public void afficherResultat(String resultat){
         System.out.println(resultat);
     }
