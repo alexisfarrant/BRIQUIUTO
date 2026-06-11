@@ -1,4 +1,4 @@
-package src.main.java.fr.univorleans.iut45.briquiuto.interface;
+package fr.univorleans.iut45.briquiuto.metier;
 
 public class TestInterface {
 
