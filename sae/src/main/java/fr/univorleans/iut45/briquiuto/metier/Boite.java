@@ -47,6 +47,9 @@ public class Boite {
     public int hashCode(){
         return Objects.hash(this.numBoite);
     }
-
+    @Override
+    public String toString(){
+        return "La boite " + this.nomBoite + " num: " + this.numBoite + " sortie en " + this.annee + " avec " + this.nbPieces + " pieces contient: " + this.contenu; 
+    }
 
 }
