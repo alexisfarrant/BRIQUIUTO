@@ -35,4 +35,8 @@ public class Couleur{
     public int hashCode(){
         return Objects.hash(this.idCoul);
     }
+    @Override
+    public String toString(){
+        return this.nomCoul + " transparent : " + this.transparent;
+    }
 }
