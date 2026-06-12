@@ -1,5 +1,8 @@
 package fr.univorleans.iut45.briquiuto.metier;
 import java.util.List;
+
+import fr.univorleans.iut45.briquiuto.accesDonnees.GestionnaireTheme;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -57,6 +60,42 @@ public class Catalogue {
             rsThemes.close();
             psThemes.close();
 
+            PreparedStatement psCouleurs = this.laConnexion.prepareStatement(
+                    "SELECT idCouleur, nomCouleur FROM COULEUR");
+            ResultSet rsCouleurs = psCouleurs.executeQuery();
+            while (rsCouleurs.next()) {
+                int id = rsCouleurs.getInt("idCouleur");
+                String nom = rsCouleurs.getString("nomCouleur");
+                Couleur couleur = new Couleur(id, nom);
+                // Ajouter la couleur au gestionnaire approprié
+            }
+            rsCouleurs.close();
+            psCouleurs.close();
+
+            PreparedStatement psPieces = this.laConnexion.prepareStatement(
+                    "SELECT idPiece, nomPiece, idCouleur FROM PIECE");
+            ResultSet rsPieces = psPieces.executeQuery();
+            while (rsPieces.next()) {
+                int id = rsPieces.getInt("idPiece");
+                String nom = rsPieces.getString("nomPiece");
+                int couleurId = rsPieces.getInt("idCouleur");
+                // Charger les pièces avec leurs couleurs associées
+            }
+            rsPieces.close();
+            psPieces.close();
+
+            PreparedStatement psFigurines = this.laConnexion.prepareStatement(
+                    "SELECT idFigurine, nomFigurine FROM FIGURINE");
+            ResultSet rsFigurines = psFigurines.executeQuery();
+            while (rsFigurines.next()) {
+                int id = rsFigurines.getInt("idFigurine");
+                String nom = rsFigurines.getString("nomFigurine");
+                Figurine figurine = new Figurine(id, nom);
+                // Ajouter la figurine au gestionnaire approprié
+            }
+            rsFigurines.close();
+            psFigurines.close();
+
             PreparedStatement psBoites = this.laConnexion.prepareStatement(
                     "SELECT idBoite, nomBoite, annee, nbPieces, idTheme FROM BOITE");
             ResultSet rsBoites = psBoites.executeQuery();
@@ -72,6 +111,39 @@ public class Catalogue {
             }
             rsBoites.close();
             psBoites.close();
+
+            PreparedStatement psContenuP = this.laConnexion.prepareStatement(
+                    "SELECT idBoite, idPiece FROM CONTIENT_PIECE");
+            ResultSet rsContenuP = psContenuP.executeQuery();
+            while (rsContenuP.next()) {
+                int boiteId = rsContenuP.getInt("idBoite");
+                int pieceId = rsContenuP.getInt("idPiece");
+                // Charger les relations boite-piece
+            }
+            rsContenuP.close();
+            psContenuP.close();
+
+            PreparedStatement psContenuF = this.laConnexion.prepareStatement(
+                    "SELECT idBoite, idFigurine FROM CONTIENT_FIGURINE");
+            ResultSet rsContenuF = psContenuF.executeQuery();
+            while (rsContenuF.next()) {
+                int boiteId = rsContenuF.getInt("idBoite");
+                int figurineId = rsContenuF.getInt("idFigurine");
+                // Charger les relations boite-figurine
+            }
+            rsContenuF.close();
+            psContenuF.close();
+
+            PreparedStatement psContenuB = this.laConnexion.prepareStatement(
+                    "SELECT idBoite, idContenu FROM CONTIENT_BOITE");
+            ResultSet rsContenuB = psContenuB.executeQuery();
+            while (rsContenuB.next()) {
+                int boiteId = rsContenuB.getInt("idBoite");
+                int contenuId = rsContenuB.getInt("idContenu");
+                // Charger les relations boite-boite
+            }
+            rsContenuB.close();
+            psContenuB.close();
         } catch (SQLException e) {
             System.out.println("y'a un problème la je crois");
         }
