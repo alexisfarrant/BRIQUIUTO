@@ -11,6 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.Year;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.sql.*;
 import java.util.Set;
@@ -50,6 +51,58 @@ public class Catalogue {
     }
 
     public String getResultat(String requete){
+    }
+    public void chargerBoiteParTheme(String nomTheme){
+        
+        PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, T.idtheme as idthme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere FROM BOITE B JOIN THEME T ON B.idtheme = T.idtheme WHERE T.nomtheme = ?");
+        ps.setString(1, nomTheme);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            Theme theme = new Theme(rs.getInt("idtheme"), rs.getString("nomtheme"), null, null);
+            Boite boite = new Boite(rs.getString("numboite"), rs.getString("nomboite"), rs.getInt("annee"), rs.getInt("nbpieces"), theme,null);
+        
+            PreparedStatement psPieces = this.laConnexion.prepareStatement("SELECT P.numpiece, P.nompiece, "+
+                "C.idcat as idcat, C.nomcat as nomcat, "+
+                "CL.idcoul as idcoul, CL.nomcoul as nomcoul, CL.RGB as RGB, CL.transparent as transparent, "+
+                "CP.en_supplement as en_supplement, CP.quantitep as quantitep, "+
+                "CO.idcont as idcont, CO.version as version FROM CONTENIRP CP "+
+                "JOIN PIECE P ON CP.numpiece = P.numpiece "+
+                "JOIN CATEGORIE C ON P.idcat = C.idcat "+
+                "JOIN COULEUR CL ON CP.idcoul = CL.idcoul "+
+                "JOIN CONTENU CO ON CP.idcont = CO.idcont "+
+                "WHERE CO.numboite = ?");
+            psPieces.setString(1, rs.getString("numboite"));
+            ResultSet rsPieces = psPieces.executeQuery();
+
+            Set<ContenuPiece> lesPieces = new HashSet<>();
+            int idCont;
+            int version;
+
+            while (rsPieces.next()) {
+                idCont = rsPieces.getInt("idcont");
+                version = rsPieces.getInt("version");
+                Categorie categorie = new Categorie(rsPieces.getInt("idcat"), rsPieces.getString("nomcat"));
+                Piece piece = new Piece(rsPieces.getString("numpiece"), rsPieces.getString("nompiece"), categorie);
+                Couleur couleur = new Couleur(rsPieces.getInt("idcoul"), rsPieces.getString("nomcoul"), rsPieces.getString("RGB"), rsPieces.getString("transparent").equals("t"));
+                ContenuPiece contenuPiece = new ContenuPiece(rsPieces.getString("en_supplement").equals("t"), rsPieces.getInt("quantitep"), piece, couleur);
+                lesPieces.add(contenuPiece);
+            }
+            Contenu contenu = new Contenu(idCont, version, lesPieces, new HashMap<>(), null, null, null);
+            PreparedStatement psFigurines = this.laConnexion.prepareStatement("SELECT F.idfig as idfig, F.nomfig as nomfig, F.nbparties as nbparties, CF.quantitef as quantitef"+
+                                "FROM BOITE B "+
+                                "JOIN CONTENU CO ON CO.numboite = B.numboite "+
+                                "JOIN CONTENIRF CF ON CF.idcont = CO.idcont "+
+                                "JOIN FIGURINE F ON CF.idfig = F.idfig "+
+                                "WHERE CO.numboite = ?");
+            psFigurines.setString(1, rs.getString("numboite"));
+            ResultSet rsFigurines = psFigurines.executeQuery();
+            while (rsFigurines.next()){
+                Figurine figurine = new Figurine(rsFigurines.getInt("idfig"), rsFigurines.getString("nomfig"), rsFigurines.getInt("nbparties"));
+                contenu.ajouterFigurine(figurine, psFigurines.getInt("quantitef"));
+            }
+
+            
+        }
     }
 
     private void chargerBaseDeDonnees(ResultSet resultatRequette){ // <- toutes les informations d'une boite
