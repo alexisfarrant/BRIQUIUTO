@@ -23,13 +23,6 @@ public class Catalogue {
         this.gboites = new GestionnaireBoite();
         this.laConnexion=laConnexion;
     }
-
-    public Catalogue(Connection connexion){
-        this.gthemes = new GestionnaireTheme();
-        this.gboites = new GestionnaireBoite();
-        this.laConnexion = connexion;
-        chargerBaseDeDonnees();
-    }
     
     public List<Boite> rechercheBoiteParTheme(Theme theme){
         return this.gboites.getBoiteByTheme(theme);
@@ -44,21 +37,26 @@ public class Catalogue {
     }
 
     private void chargerThemes(){
+        try{
         PreparedStatement psThemes = this.laConnexion.prepareStatement(
-                    "SELECT idTheme, nomTheme FROM THEME");
-            ResultSet rsThemes = psThemes.executeQuery();
-            while (rsThemes.next()) {
-                int id = rsThemes.getInt("idTheme");
-                String nom = rsThemes.getString("nomTheme");
-                Theme theme = new Theme(id, nom);
-                this.gthemes.ajouterTheme(theme);
-            }
-            rsThemes.close();
-            psThemes.close();
+            "SELECT idTheme, nomTheme FROM THEME");
+        ResultSet rsThemes = psThemes.executeQuery();
+        while (rsThemes.next()) {
+        int id = rsThemes.getInt("idTheme");
+        String nom = rsThemes.getString("nomTheme");
+        Theme theme = new Theme(id, nom);
+        this.gthemes.ajouterTheme(theme);
+        }
+        rsThemes.close();
+        psThemes.close();
+        } catch (SQLException e) {
+            System.out.println("y'a un problème la je crois");
+        }
     }
     private void chargerBoites(){
+    try{
         PreparedStatement psBoites = this.laConnexion.prepareStatement(
-                    "SELECT idBoite, nomBoite, annee, nbPieces, idTheme FROM BOITE");
+            "SELECT idBoite, nomBoite, annee, nbPieces, idTheme FROM BOITE");
         ResultSet rsBoites = psBoites.executeQuery();
         while (rsBoites.next()) {
             int id = rsBoites.getInt("idBoite");
@@ -69,12 +67,16 @@ public class Catalogue {
             Theme theme = this.gthemes.getThemeById(themeId);
             Boite boite = new Boite(id, nom, annee, nbPieces, theme);
             this.gboites.ajouterBoite(boite);
-            }
-            rsBoites.close();
-            psBoites.close();
+        }
+        rsBoites.close();
+        psBoites.close();
+        } catch (SQLException e) {
+        System.out.println("y'a un problème la je crois");
+        }
     }
 
     private void chargerCouleur(){
+        try{
         PreparedStatement psCouleurs = this.laConnexion.prepareStatement(
             "SELECT idCouleur, nomCouleur FROM COULEUR");
         ResultSet rsCouleurs = psCouleurs.executeQuery();
@@ -85,9 +87,13 @@ public class Catalogue {
         }
         rsCouleurs.close();
         psCouleurs.close();
+        } catch (SQLException e) {
+            System.out.println("y'a un problème la je crois");
+        }
     }
 
     private void chargerPieces(){
+        try{
          PreparedStatement psPieces = this.laConnexion.prepareStatement(
                     "SELECT idPiece, nomPiece, idCouleur FROM PIECE");
         ResultSet rsPieces = psPieces.executeQuery();
@@ -98,9 +104,13 @@ public class Catalogue {
         }
         rsPieces.close();
         psPieces.close();
+        } catch (SQLException e) {
+            System.out.println("y'a un problème la je crois");
+        }
     }
 
     private void chargerFig(){
+        try{
         PreparedStatement psFigurines = this.laConnexion.prepareStatement(
             "SELECT idFigurine, nomFigurine FROM FIGURINE");
         ResultSet rsFigurines = psFigurines.executeQuery();
@@ -112,22 +122,29 @@ public class Catalogue {
         }
         rsFigurines.close();
         psFigurines.close();
+        } catch (SQLException e) {
+            System.out.println("y'a un problème la je crois");
+        }
     }
 
     private void chargerContenuP(){
+        try{
         PreparedStatement psContenuP = this.laConnexion.prepareStatement(
             "SELECT idBoite, idPiece FROM CONTIENT_PIECE");
         ResultSet rsContenuP = psContenuP.executeQuery();
         while (rsContenuP.next()) {
             int boiteId = rsContenuP.getInt("idBoite");
             int pieceId = rsContenuP.getInt("idPiece");
-            // Charger les relations boite-piece
         }
         rsContenuP.close();
         psContenuP.close();
+        } catch (SQLException e) {
+            System.out.println("y'a un problème la je crois");
+        }
     }
 
     private void chargerContenuF(){
+        try{
         PreparedStatement psContenuF = this.laConnexion.prepareStatement(
             "SELECT idBoite, idFigurine FROM CONTIENT_FIGURINE");
         ResultSet rsContenuF = psContenuF.executeQuery();
@@ -137,6 +154,10 @@ public class Catalogue {
         }
         rsContenuF.close();
         psContenuF.close();
+        } catch (SQLException e) {
+            System.out.println("y'a un problème la je crois");
+        }
+    }
 
     private void chargerContenuB(){
         try{
@@ -158,36 +179,6 @@ public class Catalogue {
     private void chargerBaseDeDonnees(){
         if (this.laConnexion == null) {
             return;
-        }
-
-        try {
-            
-           
-
- 
-
-            PreparedStatement psBoites = this.laConnexion.prepareStatement(
-                    "SELECT idBoite, nomBoite, annee, nbPieces, idTheme FROM BOITE");
-            ResultSet rsBoites = psBoites.executeQuery();
-            while (rsBoites.next()) {
-                int id = rsBoites.getInt("idBoite");
-                String nom = rsBoites.getString("nomBoite");
-                int annee = rsBoites.getInt("annee");
-                int nbPieces = rsBoites.getInt("nbPieces");
-                int themeId = rsBoites.getInt("idTheme");
-                Theme theme = this.gthemes.getThemeById(themeId);
-                Boite boite = new Boite(id, nom, annee, nbPieces, theme);
-                this.gboites.ajouterBoite(boite);
-            }
-            rsBoites.close();
-            psBoites.close();
-
-
-
-
-
-        } catch (SQLException e) {
-            System.out.println("y'a un problème la je crois");
         }
     }
 }
