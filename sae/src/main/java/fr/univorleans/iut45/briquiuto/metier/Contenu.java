@@ -42,6 +42,9 @@ public class Contenu{
     public Boite getBoiteRattachement(){
         return this.boiteRattachement;
     }
+    public void ajouterFigurine(Figurine figurine, int quantite){
+        this.lesFigurines.put(figurine, quantite);
+    }
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}
