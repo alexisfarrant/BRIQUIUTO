@@ -8,8 +8,8 @@ public class GestionnaireTheme{
     public GestionnaireTheme(){
         this.lesThemes=new ArrayList<>();
     }
-    public GestionnaireTheme(List<Theme> l){
-        this.lesThemes=l;
+    public GestionnaireTheme(List<Theme> lesThemes){
+        this.lesThemes=lesThemes;
     }
     public Set<Theme> getAllTheme(){
         HashSet<Theme> themes = new HashSet<>();
@@ -24,13 +24,13 @@ public class GestionnaireTheme{
         }
         return null;
     }
-    public Theme getPremierThemeParent(Theme t){
-        if (t.getThemegetThemeParent!=null){
+    public Theme getPremierThemeParent(Theme t) throws NullPointerException{
+        if (t.getThemeParent()==null){throw new NullPointerException();}
         Theme tmp = t.getThemeParent();
         while (tmp.getThemeParent()!=null){
             tmp=tmp.getThemeParent();
         }
-        return tmp;}
+        return tmp;
     }
     public void ajouterTheme(Theme t){
         this.lesThemes.add(t);
