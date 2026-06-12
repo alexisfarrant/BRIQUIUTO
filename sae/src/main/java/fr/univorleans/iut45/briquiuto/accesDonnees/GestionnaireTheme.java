@@ -8,6 +8,9 @@ public class GestionnaireTheme{
     public GestionnaireTheme(){
         this.lesThemes=new ArrayList<>();
     }
+    public GestionnaireTheme(List<Theme> l){
+        this.lesThemes=l;
+    }
     public Set<Theme> getAllTheme(){
         HashSet<Theme> themes = new HashSet<>();
         themes.addAll(this.lesThemes);
@@ -22,11 +25,12 @@ public class GestionnaireTheme{
         return null;
     }
     public Theme getPremierThemeParent(Theme t){
+        if (t.getThemegetThemeParent!=null){
         Theme tmp = t.getThemeParent();
         while (tmp.getThemeParent()!=null){
             tmp=tmp.getThemeParent();
         }
-        return tmp;
+        return tmp;}
     }
     public void ajouterTheme(Theme t){
         this.lesThemes.add(t);
