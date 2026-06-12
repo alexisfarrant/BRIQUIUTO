@@ -1,26 +1,16 @@
-<<<<<<< HEAD
 package fr.univorleans.iut45.briquiuto.metier;
 import java.util.List;
 import java.util.Objects;
-=======
->>>>>>> devBilal
 public class Theme {
     private int idTheme;
     private String nomTheme;
     private Theme themeParent;
-<<<<<<< HEAD
     private List<Theme> sousTheme;
     public Theme(int idTheme, String nomTheme, Theme themeParent, List<Theme> sousTheme){
         this.idTheme = idTheme;
         this.nomTheme = nomTheme;
         this.themeParent = themeParent;
         this.sousTheme = sousTheme;
-=======
-    public Theme(int idTheme, String nomTheme, Theme themeParent){
-        this.idTheme = idTheme;
-        this.nomTheme = nomTheme;
-        this.themeParent = themeParent;
->>>>>>> devBilal
     }
     public int getIdTheme(){
         return this.idTheme;
@@ -31,7 +21,6 @@ public class Theme {
     public Theme getThemeParent(){
         return this.themeParent;
     }
-<<<<<<< HEAD
     public List<Theme> getSousThemes(){
         return this.sousTheme;
     }
@@ -57,6 +46,4 @@ public class Theme {
     public int hashCode(){
         return Objects.hash(this.idTheme);
     }
-=======
->>>>>>> devBilal
 }
