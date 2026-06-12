@@ -1,9 +1,6 @@
-<<<<<<< HEAD
 package fr.univorleans.iut45.briquiuto.metier;
 import java.util.Objects;
 
-=======
->>>>>>> devBilal
 
 public class Boite {
     private Theme theme;
@@ -38,7 +35,6 @@ public class Boite {
     public int getNbPieces(){
         return this.nbPieces;
     }
-<<<<<<< HEAD
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}
@@ -51,8 +47,6 @@ public class Boite {
     public int hashCode(){
         return Objects.hash(this.numBoite);
     }
-=======
->>>>>>> devBilal
 
 
 }
