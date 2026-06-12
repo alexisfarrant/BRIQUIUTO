@@ -1,5 +1,6 @@
 package fr.univorleans.iut45.briquiuto.metier;
-import java.util.Scanner;
+import java.util.*;
+
 
 public class InterfaceUtilisateur {
     
@@ -7,11 +8,13 @@ public class InterfaceUtilisateur {
     private Scanner scanner;
     private Catalogue monCatalogue;
     private Boite boiteEnMemoire;
+    private List<Boite> maCollection;
 
     public InterfaceUtilisateur(Catalogue catalogue) {
         this.stop = false;
         this.scanner = new Scanner(System.in);
         this.monCatalogue = catalogue;
+        this.maCollection = new ArrayList<>();
         this.boiteEnMemoire = null;
     }
 
@@ -88,28 +91,47 @@ public class InterfaceUtilisateur {
                 System.out.println(this.monCatalogue.gboites.getBoiteByNom(nom));
                 break;
             case "2":
-                String nom = getMot("Quel est le numero de votre boîte ?");
-                System.out.println(this.monCatalogue.gboites.getBoiteByNum(nom));
+                String num = getMot("Quel est le numero de votre boîte ?");
+                boiteEnMemoire = this.monCatalogue.gboites.getBoiteByNum(num);
+                System.out.println(boiteEnMemoire);
                 break;
             case "3":
-                System.err.println("à faire");
+                if(boiteEnMemoire != null){
+                    System.out.println(boiteEnMemoire);
+                }else{
+                    System.err.println("Vous n'avez pas pris de boîte");
+                }
                 break;
             case "4":
-                System.err.println("à faire");
+
+                String theme = getMot("Quel est le numero de votre theme ?");
+                Theme monTheme = this.monCatalogue.gthemes.getTheme(theme);
+                afficherResultats(this.monCatalogue.rechercheBoiteParTheme(monTheme));
+
                 break;
-            case "5":
+            case "5": //TODO  5 : Rechercher les boîtes via une pièce
                 System.err.println("à faire");
                 break;
             case "6":
-                System.err.println("à faire");
+                if (boiteEnMemoire != null) {
+                    this.maCollection.add(boiteEnMemoire);
+                    System.out.println("Boite"+ boiteEnMemoire.getNomBoite() +" ajoutée à votre collection");
+                }else{
+                    System.out.println("Vous n'avez pas pris de boîte");
+                }
                 break;
             case "7":
+                boiteEnMemoire.marquerCompleteIncomplete();;
+                if (boiteEnMemoire.isComplete()){
+                    System.out.println("Boîte marquée COMPLETE");
+                } else {
+                    System.out.println("Boîte marquée INCOMPLETE");
+                }
+                break;
+            case "8": //TODO 8 : Liste des pièces manquantes
                 System.err.println("à faire");
                 break;
-            case "8":
-                System.err.println("à faire");
-                break;
-            case "9":
+            case "9": //TODO 9 : Composer une boîte personnalisée  
                 System.err.println("à faire");
                 break;
             default:
@@ -143,16 +165,28 @@ public class InterfaceUtilisateur {
 
     private void traiterChoixAdministrateur(String choix) {
         switch (choix) {
-            case "1":
+            case "1": // TODO 1: Ajouter une nouvelle boîte
+
+                String nom = getMot("Quel est le nom de votre boîte ?");
+                String num = getMot("Quel est le numero de votre boîte ?");
+                int annee = Integer.parseInt(getMot("Quel est l'année de votre boîte ?"));
+                int nbPieces = Integer.parseInt(getMot("Combien de pièces contient votre boîte ?"));
+                String theme = getMot("Quel est le numero de votre theme ?");
+                Theme monTheme = this.monCatalogue.gthemes.getTheme(theme);
+                Boite nouvelleBoite = new Boite(num, nom, annee, nbPieces, monTheme, null);
+                this.monCatalogue.gboites.ajouterBoite(nouvelleBoite);
+                System.out.println("Boîte ajoutée : " + nouvelleBoite);
+                boiteEnMemoire = nouvelleBoite;
 
                 break;
-            case "2":
+            case "2": // TODO 2: Ajouter une pièce (avec catégorie)
                 System.out.println("à faire");
+                
                 break;
-            case "3":
+            case "3": // TODO 3: Créer un thème ou sous-thème
                 System.out.println("à faire");
-                break;
-            case "4":
+                break; 
+            case "4": // TODO 4: Mettre à jour le contenu d'une boîte
                 System.err.println("à faire");
                 break;
             default:
@@ -178,7 +212,24 @@ public class InterfaceUtilisateur {
 
 
 
-    public void afficherResultat(String resultat){
-        System.out.println(resultat);
+    public void afficherResultats(List liste){
+
+        System.out.println("\n╭─────────────────────────────────────────╮");
+        System.out.println("│                RESULTATS                │");
+
+        for(int i = 0 ; i<liste.size(); i++){
+            System.out.println(liste.get(i));
+
+            if (i != liste.size()-1){
+                System.out.println("───────────────────────────────────────────");
+            }
+        }
+
+        System.out.println("╰─────────────────────────────────────────╯");
+
     }
+
+
+
+
 }
