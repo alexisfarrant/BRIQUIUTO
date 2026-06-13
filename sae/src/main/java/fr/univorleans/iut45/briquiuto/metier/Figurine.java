@@ -2,15 +2,15 @@ package fr.univorleans.iut45.briquiuto.metier;
 import java.util.Objects;
 
 public class Figurine{
-    private int idFig;
+    private String idFig;
     private String nomFig;
     private int nbParties;
-    public Figurine(int idFig, String nomFig, int nbParties){
+    public Figurine(String idFig, String nomFig, int nbParties){
         this.idFig = idFig;
         this.nomFig = nomFig;
         this.nbParties = nbParties;
     }
-    public int getIdFig(){
+    public String getIdFig(){
         return this.idFig;
     }
     public String getNomFig(){
@@ -25,7 +25,7 @@ public class Figurine{
         if (this==obj){return true;}
         if (!(obj instanceof Figurine)){return false;}
         Figurine figurine = (Figurine) obj;
-        return this.idFig == figurine.idFig;
+        return this.idFig.equals(figurine.idFig);
     }
     @Override
     public int hashCode(){
