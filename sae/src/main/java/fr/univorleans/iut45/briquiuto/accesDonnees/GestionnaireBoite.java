@@ -110,14 +110,13 @@ public class GestionnaireBoite {
         }
         return resultat;
     }
-    public List<Boite> getBoiteByNum(String numBoite){
-        List<Boite> resultat = new ArrayList<>();
+    public Boite getBoiteByNum(String numBoite){
         for (Boite boite: this.lesBoites){
             if (boite.getNumBoite().equals(numBoite)){
-                resultat.add(boite);
+                return boite;
             }
         }
-        return resultat;
+        return null;
     }
     public List<Boite> getBoiteByYear(int annee){
         List<Boite> resultat = new ArrayList<>();
