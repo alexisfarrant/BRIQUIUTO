@@ -14,22 +14,42 @@ public class GestionnaireTheme{
         return themes;
     }
     public Theme getTheme(String nomTheme){
-        for (Theme t:this.lesThemes){
-            if (t.getNomTheme().equals(nomTheme)){
-                return t;
+        for (Theme theme : this.lesThemes){
+            if (theme.getNomTheme().equals(nomTheme)){
+                return theme;
             }
         }
         return null;
     }
-    public Theme getPremierThemeParent(Theme t){
-        Theme tmp = t.getThemeParent();
-        while (tmp.getThemeParent()!=null){
-            tmp=tmp.getThemeParent();
+    public Theme getTheme(int idTheme){
+        for (Theme theme:this.lesThemes){
+            if (theme.getIdTheme() == idTheme){
+                return theme;
+            }
         }
-        return tmp;
+        return null;
+    }
+    public Theme getPremierThemeParent(Theme themeBase){
+        Theme dernierTheme = themeBase;
+        int idParent = dernierTheme.getThemeParent();
+        while (idParent != 0){
+        dernierTheme = this.getTheme(idParent);
+        idParent = dernierTheme.getThemeParent();
+    }
+    return dernierTheme;
     }
     public void ajouterTheme(Theme t){
         this.lesThemes.add(t);
+    }
+    public boolean isSousTheme(Theme sousTheme, Theme theme){
+        int parent = sousTheme.getThemeParent();
+        while (parent != 0) {
+            if (parent == theme.getIdTheme()){
+                return true;
+            }
+            parent = this.getTheme(parent).getThemeParent();
+        }
+        return false;
     }
 
 }

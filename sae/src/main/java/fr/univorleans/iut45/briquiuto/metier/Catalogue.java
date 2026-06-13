@@ -54,13 +54,15 @@ public class Catalogue {
     }
     public void chargerBoiteParTheme(String nomTheme){
         
+        // pour recuperer les informations basique des boites et les informations du theme
         PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, T.idtheme as idthme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere FROM BOITE B JOIN THEME T ON B.idtheme = T.idtheme WHERE T.nomtheme = ?");
         ps.setString(1, nomTheme);
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
-            Theme theme = new Theme(rs.getInt("idtheme"), rs.getString("nomtheme"), null, null);
-            Boite boite = new Boite(rs.getString("numboite"), rs.getString("nomboite"), rs.getInt("annee"), rs.getInt("nbpieces"), theme,null);
-        
+            Theme theme = new Theme(rs.getInt("idtheme"), rs.getString("nomtheme"), rs.getInt("idtheme_pere"), null);
+            this.gthemes.ajouterTheme(theme);
+
+            // pour recuperer les informations des pieces de la boite
             PreparedStatement psPieces = this.laConnexion.prepareStatement("SELECT P.numpiece, P.nompiece, "+
                 "C.idcat as idcat, C.nomcat as nomcat, "+
                 "CL.idcoul as idcoul, CL.nomcoul as nomcoul, CL.RGB as RGB, CL.transparent as transparent, "+
@@ -75,8 +77,8 @@ public class Catalogue {
             ResultSet rsPieces = psPieces.executeQuery();
 
             Set<ContenuPiece> lesPieces = new HashSet<>();
-            int idCont;
-            int version;
+            int idCont = 0;
+            int version = 0;
 
             while (rsPieces.next()) {
                 idCont = rsPieces.getInt("idcont");
@@ -86,9 +88,16 @@ public class Catalogue {
                 Couleur couleur = new Couleur(rsPieces.getInt("idcoul"), rsPieces.getString("nomcoul"), rsPieces.getString("RGB"), rsPieces.getString("transparent").equals("t"));
                 ContenuPiece contenuPiece = new ContenuPiece(rsPieces.getString("en_supplement").equals("t"), rsPieces.getInt("quantitep"), piece, couleur);
                 lesPieces.add(contenuPiece);
+                this.gboites.ajouterContenuPiece(contenuPiece);
+                this.gboites.ajouterCategorie(categorie);
+                this.gboites.ajouterCouleur(couleur);
+                this.gboites.ajouterPiece(piece);
             }
-            Contenu contenu = new Contenu(idCont, version, lesPieces, new HashMap<>(), null, null, null);
-            PreparedStatement psFigurines = this.laConnexion.prepareStatement("SELECT F.idfig as idfig, F.nomfig as nomfig, F.nbparties as nbparties, CF.quantitef as quantitef"+
+            Contenu contenu = new Contenu(idCont, version, lesPieces, new HashMap<>(), new HashMap<>(), null, null);
+            
+            // pour recuperer les figurines contenue dans la boite
+            PreparedStatement psFigurines = this.laConnexion.prepareStatement("SELECT F.idfig as idfig, F.nomfig as nomfig, F.nbparties as nbparties, "+
+                                "CF.quantitef as quantitef "+
                                 "FROM BOITE B "+
                                 "JOIN CONTENU CO ON CO.numboite = B.numboite "+
                                 "JOIN CONTENIRF CF ON CF.idcont = CO.idcont "+
@@ -98,11 +107,42 @@ public class Catalogue {
             ResultSet rsFigurines = psFigurines.executeQuery();
             while (rsFigurines.next()){
                 Figurine figurine = new Figurine(rsFigurines.getInt("idfig"), rsFigurines.getString("nomfig"), rsFigurines.getInt("nbparties"));
-                contenu.ajouterFigurine(figurine, psFigurines.getInt("quantitef"));
+                contenu.ajouterFigurine(figurine, rsFigurines.getInt("quantitef"));
+                this.gboites.ajouterFigurine(figurine);
             }
 
-            
+            // pour recuperer les informations de la figurine rattachée au contenu
+            PreparedStatement psFigurineRattache = this.laConnexion.prepareStatement("SELECT F.idfig as idfig, F.nomfig as nomfig, F.nbparties as nbparties FROM CONTENU C JOIN FIGURINE F ON C.idfig = F.idfig WHERE numboite = ?");
+            psFigurineRattache.setString(1, rs.getString("numboite"));
+            ResultSet rsFigurineRattache = psFigurineRattache.executeQuery();
+            while (rsFigurineRattache.next()){
+                Figurine figurine = new Figurine(rsFigurineRattache.getInt("idfig"), rsFigurineRattache.getString("nomfig"), rsFigurineRattache.getInt("nbparties"));
+                contenu.setFigurineRattache(figurine);
+                this.gboites.ajouterFigurine(figurine);
+            }
+
+            // pour recuperer les informations des boites contenue dans la boite
+            PreparedStatement psBoites = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
+                                "CB.quantiteb as quantiteb, "+
+                                "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
+                                "FROM CONTENIRB CB "+
+                                "JOIN BOITE B ON CB.numboite = B.numboite "+
+                                "WHERE CB.idcont = ?");
+            psBoites.setInt(1, idCont);
+            ResultSet rsBoites = psBoites.executeQuery();
+
+            while (rsBoites.next()){
+                Theme themeBoiteContenu = new Theme(rsBoites.getInt("idtheme"), rsBoites.getString("nomtheme"), rsBoites.getInt("idtheme_pere"), null);
+                Boite boiteContenu = new Boite(rsBoites.getString("numboite"), rsBoites.getString("nomboite"), rsBoites.getInt("annee"), rsBoites.getInt("nbpieces"), themeBoiteContenu,null);
+                contenu.ajouterBoite(boiteContenu, rsBoites.getInt("quantiteb"));
+                this.gboites.ajouterBoite(boiteContenu);
+                this.gthemes.ajouterTheme(themeBoiteContenu);
+            } 
+            Boite boite = new Boite(rs.getString("numboite"), rs.getString("nomboite"), rs.getInt("annee"), rs.getInt("nbpieces"), theme,contenu);
+            contenu.setBoiteRattache(boite);
+            this.gboites.ajouterBoite(boite);
         }
+        
     }
 
     private void chargerBaseDeDonnees(ResultSet resultatRequette){ // <- toutes les informations d'une boite
