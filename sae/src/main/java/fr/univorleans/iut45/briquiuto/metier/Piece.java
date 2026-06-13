@@ -4,7 +4,7 @@ public class Piece{
     private String numPiece;
     private String nomPiece;
     private Categorie categorie;
-    public Piece(int numPiece, String nomPiece, Categorie categorie){
+    public Piece(String numPiece, String nomPiece, Categorie categorie){
         this.numPiece = numPiece;
         this.nomPiece = nomPiece;
         this.categorie = categorie;
@@ -33,6 +33,6 @@ public class Piece{
     }
     @Override
     public String toString(){
-        return "La piece: " + this.nomPiece + " num: " + this.numPiece + "Appartient a la catégorie : " + this.categorie;
+        return "La piece: " + this.nomPiece + " num: " + this.numPiece + " Appartient a la catégorie : " + this.categorie +"\n";
     }
 }
