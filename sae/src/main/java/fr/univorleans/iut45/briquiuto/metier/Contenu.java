@@ -42,6 +42,9 @@ public class Contenu{
     public Boite getBoiteRattachement(){
         return this.boiteRattachement;
     }
+    public Set<ContenuPiece> getContenuPieces(){
+        return this.lesPieces;
+    }
     public void ajouterFigurine(Figurine figurine, int quantite){
         this.lesFigurines.put(figurine, quantite);
     }

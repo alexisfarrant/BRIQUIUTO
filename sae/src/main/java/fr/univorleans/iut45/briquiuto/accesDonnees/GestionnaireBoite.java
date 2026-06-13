@@ -1,6 +1,9 @@
 package fr.univorleans.iut45.briquiuto.accesDonnees;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+
 import fr.univorleans.iut45.briquiuto.metier.Boite;
 import fr.univorleans.iut45.briquiuto.metier.BoiteComposee;
 import fr.univorleans.iut45.briquiuto.metier.Piece;
@@ -14,64 +17,64 @@ import fr.univorleans.iut45.briquiuto.metier.BoitePersonnalisee;
 
 
 public class GestionnaireBoite {
-    private List<Boite> lesBoites;
-    private List<Piece> lesPieces;
-    private List<Couleur> lesCouleurs;
-    private List<Figurine> lesFigurines;
-    private List<Contenu> lesContenus;
-    private List<ContenuPiece> lesContenusPieces;
-    private List<Categorie> lesCategories;
+    private Set<Boite> lesBoites;
+    private Set<Piece> lesPieces;
+    private Set<Couleur> lesCouleurs;
+    private Set<Figurine> lesFigurines;
+    private Set<Contenu> lesContenus;
+    private Set<ContenuPiece> lesContenusPieces;
+    private Set<Categorie> lesCategories;
 
 
     public GestionnaireBoite(){
-        this.lesBoites = new ArrayList<>();
-        this.lesPieces = new ArrayList<>();
-        this.lesCouleurs = new ArrayList<>();
-        this.lesFigurines = new ArrayList<>();
-        this.lesContenus = new ArrayList<>();
-        this.lesCategories = new ArrayList<>();
-        this.lesContenusPieces = new ArrayList<>();
+        this.lesBoites = new HashSet<>();
+        this.lesPieces = new HashSet<>();
+        this.lesCouleurs = new HashSet<>();
+        this.lesFigurines = new HashSet<>();
+        this.lesContenus = new HashSet<>();
+        this.lesCategories = new HashSet<>();
+        this.lesContenusPieces = new HashSet<>();
     }
-    public void setLesBoites(List<Boite> lesBoites){
+    public void setLesBoites(Set<Boite> lesBoites){
         this.lesBoites = lesBoites;
     }
-    public void setLesCategories(List<Categorie> lesCategories){
+    public void setLesCategories(Set<Categorie> lesCategories){
         this.lesCategories = lesCategories;
     }
-    public void setLesPieces(List<Piece> lesPieces) {
+    public void setLesPieces(Set<Piece> lesPieces) {
         this.lesPieces = lesPieces;
     }
-    public void setLesCouleurs(List<Couleur> lesCouleurs) {
+    public void setLesCouleurs(Set<Couleur> lesCouleurs) {
         this.lesCouleurs = lesCouleurs;
     }
-    public void setLesFigurines(List<Figurine> lesFigurines) {
+    public void setLesFigurines(Set<Figurine> lesFigurines) {
         this.lesFigurines = lesFigurines;
     }
-    public void setLesContenus(List<Contenu> lesContenus) {
+    public void setLesContenus(Set<Contenu> lesContenus) {
         this.lesContenus = lesContenus;
     }
-    public void setLesContenusPieces(List<ContenuPiece> lesContenusPieces){
+    public void setLesContenusPieces(Set<ContenuPiece> lesContenusPieces){
         this.lesContenusPieces = lesContenusPieces;
     }
-    public List<Piece> getLesPieces() {
+    public Set<Piece> getLesPieces() {
         return this.lesPieces;
     }
-    public List<Categorie> getLesCategories(){
+    public Set<Categorie> getLesCategories(){
         return this.lesCategories;
     }
-    public List<Couleur> getLesCouleurs() {
+    public Set<Couleur> getLesCouleurs() {
         return this.lesCouleurs;
     }
-    public List<Figurine> getLesFigurines() {
+    public Set<Figurine> getLesFigurines() {
         return this.lesFigurines;
     }
-    public List<Contenu> getLesContenus() {
+    public Set<Contenu> getLesContenus() {
         return this.lesContenus;
     }
-    public List<ContenuPiece> getLesContenusPieces() {
+    public Set<ContenuPiece> getLesContenusPieces() {
         return this.lesContenusPieces;
     }
-    public List<Boite> getAllBoites(){
+    public Set<Boite> getAllBoites(){
         return this.lesBoites;
     }
     public void ajouterBoite(Boite boite){
@@ -95,7 +98,9 @@ public class GestionnaireBoite {
     public void ajouterCategorie(Categorie categorie){
         this.lesCategories.add(categorie);
     }
-
+    public boolean isToutesLesPiecesExistante(Set<ContenuPiece> lesPieces){
+        return this.lesContenusPieces.containsAll(lesPieces);
+    }
     public List<Boite> getBoiteByNom(String nomBoite){
         List<Boite> resultat = new ArrayList<>();
         for (Boite boite: this.lesBoites){
