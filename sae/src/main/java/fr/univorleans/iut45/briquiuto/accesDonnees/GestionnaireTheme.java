@@ -8,8 +8,18 @@ public class GestionnaireTheme{
     public GestionnaireTheme(){
         this.lesThemes=new ArrayList<>();
     }
+    public List<Theme> getThemeAndSousThemes(Theme themeOriginal){
+        List<Theme> lesThemesEtSousThemes = new ArrayList<>();
+        for (Theme theme : lesThemes){
+            if (this.isSousTheme(theme, themeOriginal)){
+                lesThemesEtSousThemes.add(theme);
+            }
+        }
+        return lesThemesEtSousThemes;
+    }
+
     public Set<Theme> getAllTheme(){
-        HashSet<Theme> themes = new HashSet<>();
+        Set<Theme> themes = new HashSet<>();
         themes.addAll(this.lesThemes);
         return themes;
     }
