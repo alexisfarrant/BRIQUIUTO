@@ -1,9 +1,11 @@
 
+import fr.univorleans.iut45.briquiuto.metier.ConnexionMySQL;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import java.sql.*;
 
 
 /**
@@ -23,7 +25,14 @@ public class App extends Application {
     }
 
     public static void main(String[] args) {
-        launch();
+        try {
+            ConnexionMySQL connexion = new ConnexionMySQL();
+            connexion.connecter("localhost", "LEGO", "root", "secret");
+            launch();
+        } catch (Exception e) {
+            System.out.println("Erreur : " + e.getMessage());
+        }
+       
     }
 
 }
