@@ -6,12 +6,10 @@ public class Theme {
     private int idTheme;
     private String nomTheme;
     private int themeParent;
-    private List<Integer> sousTheme;
-    public Theme(int idTheme, String nomTheme, int themeParent, List<Integer> sousTheme){
+    public Theme(int idTheme, String nomTheme, int themeParent){
         this.idTheme = idTheme;
         this.nomTheme = nomTheme;
         this.themeParent = themeParent;
-        this.sousTheme = sousTheme;
     }
     public int getIdTheme(){
         return this.idTheme;
@@ -21,9 +19,6 @@ public class Theme {
     }
     public int getThemeParent(){
         return this.themeParent;
-    }
-    public List<Integer> getSousThemes(){
-        return this.sousTheme;
     }
     
     @Override
