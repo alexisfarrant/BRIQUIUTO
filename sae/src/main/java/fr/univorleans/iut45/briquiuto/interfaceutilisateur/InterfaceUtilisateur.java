@@ -1,5 +1,7 @@
-package fr.univorleans.iut45.briquiuto.metier;
+package fr.univorleans.iut45.briquiuto.interfaceutilisateur;
 import java.util.*;
+import fr.univorleans.iut45.briquiuto.metier.*;
+import fr.univorleans.iut45.briquiuto.accesDonnees.*;
 
 
 public class InterfaceUtilisateur {
