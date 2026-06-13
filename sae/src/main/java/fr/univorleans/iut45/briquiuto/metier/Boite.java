@@ -49,7 +49,7 @@ public class Boite {
     }
     @Override
     public String toString(){
-        return "La boite " + this.nomBoite + " num: " + this.numBoite + " sortie en " + this.annee + " avec " + this.nbPieces + " pieces contient: " + this.contenu; 
+        return "La boite " + this.nomBoite + " num: " + this.numBoite + " sortie en " + this.annee + " avec " + this.nbPieces + " pieces \ncontient:\n" + this.contenu; 
     }
 
 }

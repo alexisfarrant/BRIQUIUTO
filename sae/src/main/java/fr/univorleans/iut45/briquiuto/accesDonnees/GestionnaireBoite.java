@@ -30,6 +30,7 @@ public class GestionnaireBoite {
         this.lesFigurines = new ArrayList<>();
         this.lesContenus = new ArrayList<>();
         this.lesCategories = new ArrayList<>();
+        this.lesContenusPieces = new ArrayList<>();
     }
     public void setLesBoites(List<Boite> lesBoites){
         this.lesBoites = lesBoites;

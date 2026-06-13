@@ -33,6 +33,6 @@ public class Piece{
     }
     @Override
     public String toString(){
-        return "La piece: " + this.nomPiece + " num: " + this.numPiece + "Appartient a la catégorie : " + this.categorie;
+        return "La piece: " + this.nomPiece + " num: " + this.numPiece + " Appartient a la catégorie : " + this.categorie +"\n";
     }
 }

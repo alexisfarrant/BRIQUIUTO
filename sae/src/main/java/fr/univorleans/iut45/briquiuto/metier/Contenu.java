@@ -68,6 +68,6 @@ public class Contenu{
     }
     @Override
     public String toString(){
-        return "le contenu num: " + this.idCont + " en version " + this.version + " avec cette boite rattaché: " + this.boiteRattachement + " et cette figurine: " + this.figurineRattachement + " les pieces: " + this.lesPieces + " les figurines: " + this.lesFigurines + " et contient ces boites: " + this.boites + "\n";
+        return "le contenu num: " + this.idCont + " en version " + this.version + " avec cette boite rattaché: " + this.boiteRattachement.getNumBoite() + " et cette figurine: " + this.figurineRattachement + "\nles pieces:\n" + this.lesPieces + " les figurines: " + this.lesFigurines + " et contient ces boites: " + this.boites + "\n";
     }
 }
