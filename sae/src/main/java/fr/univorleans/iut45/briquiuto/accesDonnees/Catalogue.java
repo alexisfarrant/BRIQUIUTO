@@ -2,6 +2,7 @@ package fr.univorleans.iut45.briquiuto.accesDonnees;
 import java.util.List;
 
 import fr.univorleans.iut45.briquiuto.metier.*;
+import fr.univorleans.iut45.briquiuto.exception.*;
 
 import java.time.Year;
 import java.util.ArrayList;
@@ -9,6 +10,9 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.sql.*;
 import java.util.Set;
+import java.util.Map;
+
+import org.mariadb.jdbc.ServerPreparedStatement;
 public class Catalogue {
 
     GestionnaireTheme gthemes;
@@ -24,18 +28,48 @@ public class Catalogue {
 
     
     public List<Boite> rechercheBoiteParTheme(Theme theme){
-        return this.gboites.getBoiteByTheme(theme);
+        return this.gboites.getBoitesByTheme(theme);
     }
 
-    public void composerBoitePersonnalise(String nom, List<ContenuPiece> pieces) throws SQLException{
+    public List<ContenuPiece> getPiecesManquante(List<ContenuPiece> piecesPossedes, Boite boite){
+        Set<ContenuPiece> lesPiecesNecessaires = boite.getContenu().getContenuPieces();
+        List<ContenuPiece> piecesManquantes = new ArrayList<>();
+        for (ContenuPiece piece : lesPiecesNecessaires){
+            if (!piecesPossedes.contains(piece)){
+                piecesManquantes.add(piece);
+            }
+        }
+        return piecesManquantes;
+    }
+    public boolean estComplete(List<ContenuPiece> piecesPossedes, Boite boite){
+        return piecesPossedes.containsAll(boite.getContenu().getContenuPieces());
+    }
+
+    public void composerBoitePersonnalise(String nom, Set<ContenuPiece> pieces) throws SQLException, ExceptionBoiteDejaExistante, ExceptionPiecePasCharger{
         PreparedStatement psMaxNumBoite = laConnexion.prepareStatement("SELECT MAX(SUBSTR(numboite, 1, INSTR(numboite, '-') - 1)) as numMax FROM BOITE");
         ResultSet rsMaxNumBoite = psMaxNumBoite.executeQuery();
         PreparedStatement psMaxNumContenu = laConnexion.prepareStatement("SELECT MAX(SUBSTR(idcont, 1, INSTR(idcont, '-') - 1)) as numMax FROM CONTENU");
-        ResultSet rsMaxNumContenu = psMaxNumBoite.executeQuery();
-        Set<ContenuPiece> lesPieces = new HashSet<>(pieces);
-        Contenu contenu = new Contenu(rsMaxNumContenu.getInt("numMax")+1, 1, lesPieces, null, null, null, null);
-        BoitePersonnalisee nouv = new BoitePersonnalisee(""+rsMaxNumBoite.getInt("numMax")+1, nom, Year.now().getValue(), pieces.size(), null, contenu);
-        this.gboites.ajouterBoite(nouv);
+        ResultSet rsMaxNumContenu = psMaxNumContenu.executeQuery();
+        PreparedStatement psNomExistant = laConnexion.prepareStatement("SELECT nomboite FROM BOITE");
+        ResultSet rsNomExistant = psNomExistant.executeQuery();
+        boolean nomExistant = false;
+        while (rsNomExistant.next()){
+            if (rsNomExistant.getString("nomboite").equals(nom)){
+                nomExistant = true;
+            }
+        }
+        if (!gboites.isToutesLesPiecesExistante(pieces)){
+            throw new ExceptionPiecePasCharger();
+        }
+        if (!nomExistant){
+            Set<ContenuPiece> lesPieces = new HashSet<>(pieces);
+            Contenu contenu = new Contenu(rsMaxNumContenu.getInt("numMax")+1, 1, lesPieces, null, null, null, null);
+            BoitePersonnalisee nouv = new BoitePersonnalisee(""+rsMaxNumBoite.getInt("numMax")+1, nom, Year.now().getValue(), pieces.size(), null, contenu);
+            this.gboites.ajouterBoite(nouv);
+        }
+        else{
+            throw new ExceptionBoiteDejaExistante();
+        }
     }
 
     public String getResultat(String requete){
@@ -64,6 +98,8 @@ public class Catalogue {
         
     }
 
+
+    // methode a ne pas changer /!\
     private void construireBoite(ResultSet rs) throws SQLException{
         
         Theme theme = new Theme(rs.getInt("idtheme"), rs.getString("nomtheme"), rs.getInt("idtheme_pere"), null);
@@ -116,7 +152,9 @@ public class Catalogue {
             this.gboites.ajouterFigurine(figurine);
         }
 
-        // pour recuperer les informations de la figurine rattachée au contenu
+        /* 
+        (sert a rien pour l'instant une boite ne peut pas avoir de figurine rattaché peut etre voir pour faire une methode pour charger une figurine directement plus tard)
+         (pour recuperer les informations de la figurine rattachée au contenu)
         PreparedStatement psFigurineRattache = this.laConnexion.prepareStatement("SELECT F.idfig as idfig, F.nomfig as nomfig, F.nbparties as nbparties FROM CONTENU C JOIN FIGURINE F ON C.idfig = F.idfig WHERE numboite = ?");
         psFigurineRattache.setString(1, rs.getString("numboite"));
         ResultSet rsFigurineRattache = psFigurineRattache.executeQuery();
@@ -125,6 +163,7 @@ public class Catalogue {
             contenu.setFigurineRattache(figurine);
             this.gboites.ajouterFigurine(figurine);
         }
+        */
 
         // pour recuperer les informations des boites contenue dans la boite
         PreparedStatement psBoites = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
