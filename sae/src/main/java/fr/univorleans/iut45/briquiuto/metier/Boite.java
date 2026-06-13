@@ -9,6 +9,9 @@ public class Boite {
     private int annee;
     private int nbPieces;
     private Contenu contenu;
+
+    private boolean complete;
+
     public Boite(String numBoite, String nomBoite, int annee, int nbPieces, Theme theme, Contenu contenu){
         this.theme = theme;
         this.numBoite = numBoite;
@@ -16,6 +19,7 @@ public class Boite {
         this.annee = annee;
         this.nbPieces = nbPieces;
         this.contenu = contenu;
+        complete = false;
     }
     public Theme getTheme(){
         return this.theme;
@@ -35,6 +39,19 @@ public class Boite {
     public int getNbPieces(){
         return this.nbPieces;
     }
+
+    public boolean isComplete(){ return this.complete;}
+
+    public void marquerCompleteIncomplete(){
+
+        if (complete){
+            complete = false;
+        }else{
+            complete = true;
+        }
+        
+    }
+    
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}

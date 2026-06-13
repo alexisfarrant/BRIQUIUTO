@@ -1,4 +1,3 @@
-package fr.univorleans.iut45.briquiuto;
 
 import fr.univorleans.iut45.briquiuto.metier.ConnexionMySQL;
 import javafx.application.Application;
