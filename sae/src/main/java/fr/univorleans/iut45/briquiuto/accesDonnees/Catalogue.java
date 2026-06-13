@@ -26,12 +26,20 @@ public class Catalogue {
         this.laConnexion=laConnexion;
     }
 
+    public GestionnaireTheme getGestionnaireThemes() {
+        return this.gthemes;
+    }
+
+
+    public GestionnaireBoite getGestionnaireBoites() {
+        return this.gboites;
+    }
     
     public List<Boite> rechercheBoiteParTheme(Theme theme){
         return this.gboites.getBoitesByTheme(theme);
     }
 
-    public List<ContenuPiece> getPiecesManquante(List<ContenuPiece> piecesPossedes, Boite boite){
+    public List<ContenuPiece> getPiecesManquantes(List<ContenuPiece> piecesPossedes, Boite boite){
         Set<ContenuPiece> lesPiecesNecessaires = boite.getContenu().getContenuPieces();
         List<ContenuPiece> piecesManquantes = new ArrayList<>();
         for (ContenuPiece piece : lesPiecesNecessaires){
