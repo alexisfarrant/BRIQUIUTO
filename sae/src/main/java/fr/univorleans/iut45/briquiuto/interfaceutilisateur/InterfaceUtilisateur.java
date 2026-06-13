@@ -72,6 +72,7 @@ public class InterfaceUtilisateur {
             System.out.println("│ 7 : Marquer boîte (Complète/Incomplète) │");
             System.out.println("│ 8 : Liste des pièces manquantes         │");
             System.out.println("│ 9 : Composer une boîte personnalisée    │");
+            System.out.println("│ 10 : Charger les données                │");
             System.out.println("│ R : Retour au menu principal            │");
             System.out.println("╰─────────────────────────────────────────╯");
 
@@ -90,11 +91,11 @@ public class InterfaceUtilisateur {
         switch (choix) {
             case "1":
                 String nom = getMot("Quel est le nom de votre boîte ?");
-                System.out.println(this.monCatalogue.gboites.getBoiteByNom(nom));
+                System.out.println(this.monCatalogue.getGestionnaireBoites().getBoiteByNom(nom));
                 break;
             case "2":
                 String num = getMot("Quel est le numero de votre boîte ?");
-                boiteEnMemoire = this.monCatalogue.gboites.getBoiteByNum(num);
+                boiteEnMemoire = this.monCatalogue.getGestionnaireBoites().getBoiteByNum(num);
                 System.out.println(boiteEnMemoire);
                 break;
             case "3":
@@ -107,12 +108,39 @@ public class InterfaceUtilisateur {
             case "4":
 
                 String theme = getMot("Quel est le numero de votre theme ?");
-                Theme monTheme = this.monCatalogue.gthemes.getTheme(theme);
+                Theme monTheme = this.monCatalogue.getGestionnaireThemes().getTheme(theme);
                 afficherResultats(this.monCatalogue.rechercheBoiteParTheme(monTheme));
 
                 break;
-            case "5": //TODO  5 : Rechercher les boîtes via une pièce
-                System.err.println("à faire");
+            case "5":
+                String numPiece = getMot("Quel est le numero de votre pièce ?");
+                
+                Piece mapiece = null;
+                for (Piece p : monCatalogue.getGestionnaireBoites().getLesPieces()) {
+                    if (p.getNumPiece().equals(numPiece)) {
+                        mapiece = p;
+                        break;
+                    }
+                }
+
+                List<Boite> resultats = new ArrayList<>();
+
+                if (mapiece != null) {
+                    for (Boite boite : monCatalogue.getGestionnaireBoites().getAllBoites()) {
+                        if (boite.getContenu() != null && boite.getContenu().getContenuPieces() != null) {
+                            for (ContenuPiece cp : boite.getContenu().getContenuPieces()) {
+                                if (cp.getPiece().equals(mapiece)) {
+                                    resultats.add(boite);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                } else {
+                    System.out.println("Aucune pièce trouvée avec le numéro : " + numPiece);
+                }
+
+                afficherResultats(resultats);
                 break;
             case "6":
                 if (boiteEnMemoire != null) {
@@ -130,11 +158,49 @@ public class InterfaceUtilisateur {
                     System.out.println("Boîte marquée INCOMPLETE");
                 }
                 break;
-            case "8": //TODO 8 : Liste des pièces manquantes
-                System.err.println("à faire");
-                break;
-            case "9": //TODO 9 : Composer une boîte personnalisée  
-                System.err.println("à faire");
+            case "8":
+                if (boiteEnMemoire != null && boiteEnMemoire.getContenu() != null) {
+                    List<ContenuPiece> piecesPossedees = new ArrayList<>((Set<ContenuPiece>) boiteEnMemoire.getContenu().getContenuPieces());
+                    List<ContenuPiece> piecesManquantes = monCatalogue.getPiecesManquantes(piecesPossedees, boiteEnMemoire);
+                    afficherResultats(piecesManquantes);
+                } else {
+                    System.out.println("Vous n'avez pas pris de boîte ou la boîte n'a pas de contenu.");
+                }
+            break;
+            case "9":  
+                String nomBoite = getMot("Quel est le nom de votre boîte personnalisée ?");
+                String numBoite = getMot("Quel est le numero de votre boîte personnalisée ?"); 
+                String anneeBoite = getMot("Quel est l'année de votre boîte personnalisée ?");
+                String nbPiecesBoite = getMot("Combien de pièces contient votre boîte personnalisée ?");
+                String themeBoite = getMot("Quel est letheme ?");
+
+                Theme monThemeBoite = this.monCatalogue.getGestionnaireThemes().getTheme(themeBoite);
+                BoitePersonnalisee boitePerso = new BoitePersonnalisee(numBoite, nomBoite, Integer.parseInt(anneeBoite), Integer.parseInt(nbPiecesBoite), monThemeBoite, null);
+                
+                int nbPieces = Integer.parseInt(nbPiecesBoite);
+                int i = 0;
+                while (i < nbPieces) {
+                    String numPiecePerso = getMot("Quel est le numero de la pièce " + (i + 1) + " ?");
+                    Piece piecePerso = null;
+                    for (Piece p : monCatalogue.getGestionnaireBoites().getLesPieces()) {
+                        if (p.getNumPiece().equals(numPiecePerso)) {
+                            piecePerso = p;
+                            i++;
+                            break;
+                        }
+                    }
+                    if (piecePerso == null) {
+                        System.out.println("Pièce non trouvée.");
+                        break;
+                    }
+                }
+                
+                this.monCatalogue.getGestionnaireBoites().ajouterBoite(boitePerso);
+                System.out.println("Boîte personnalisée ajoutée : " + boitePerso);
+
+            break;
+            case "10":
+                System.out.println("Alexis je te laisse faire le code pour charger les données car jsp ce que tu veux faire ");
                 break;
             default:
                 System.out.println("Option inconnue.");
@@ -150,7 +216,8 @@ public class InterfaceUtilisateur {
             System.out.println("│ 1 : Ajouter une nouvelle boîte          │");
             System.out.println("│ 2 : Ajouter une pièce (avec catégorie)  │");
             System.out.println("│ 3 : Créer un thème ou sous-thème        │");
-            System.out.println("│ 4 : Mettre à jour le contenu d'une boîte│");
+            System.out.println("│ 4 : Sélectionner une boîte par numéro   │");
+            System.out.println("│ 5 : Mettre à jour le contenu d'une boîte│");
             System.out.println("│ R : Retour au menu principal            │");
             System.out.println("╰─────────────────────────────────────────╯");
 
@@ -167,30 +234,81 @@ public class InterfaceUtilisateur {
 
     private void traiterChoixAdministrateur(String choix) {
         switch (choix) {
-            case "1": // TODO 1: Ajouter une nouvelle boîte
+            case "1":
 
                 String nom = getMot("Quel est le nom de votre boîte ?");
                 String num = getMot("Quel est le numero de votre boîte ?");
                 int annee = Integer.parseInt(getMot("Quel est l'année de votre boîte ?"));
                 int nbPieces = Integer.parseInt(getMot("Combien de pièces contient votre boîte ?"));
                 String theme = getMot("Quel est le numero de votre theme ?");
-                Theme monTheme = this.monCatalogue.gthemes.getTheme(theme);
+                Theme monTheme = this.monCatalogue.getGestionnaireThemes().getTheme(theme);
                 Boite nouvelleBoite = new Boite(num, nom, annee, nbPieces, monTheme, null);
-                this.monCatalogue.gboites.ajouterBoite(nouvelleBoite);
+                this.monCatalogue.getGestionnaireBoites().ajouterBoite(nouvelleBoite);
                 System.out.println("Boîte ajoutée : " + nouvelleBoite);
                 boiteEnMemoire = nouvelleBoite;
 
                 break;
-            case "2": // TODO 2: Ajouter une pièce (avec catégorie)
-                System.out.println("à faire");
-                
+            case "2": 
+                String numPiece = getMot("Quel est le numero de votre pièce ?");
+                String nomPiece = getMot("Quel est le nom de votre pièce ?");
+                String categorie = getMot("Quel est la catégorie de votre pièce ?");
+                Categorie maCategorie = new Categorie(monCatalogue.getGestionnaireBoites().getLesCategories().size()+1,categorie);
+                Piece nouvellePiece = new Piece(numPiece, nomPiece, maCategorie);
+                this.monCatalogue.getGestionnaireBoites().ajouterPiece(nouvellePiece);
+                System.out.println("Pièce ajoutée : " + nouvellePiece);
+
                 break;
-            case "3": // TODO 3: Créer un thème ou sous-thème
-                System.out.println("à faire");
-                break; 
-            case "4": // TODO 4: Mettre à jour le contenu d'une boîte
-                System.err.println("à faire");
+            case "3":
+                String nomTheme = getMot("Quel est le nom de votre thème ?");
+                int numtheme = this.monCatalogue.getGestionnaireThemes().getAllTheme().size() + 1;
+                String siParent = null;
+                while (siParent == null || (!siParent.equals("oui") && !siParent.equals("non"))) {
+                    siParent = getMot("Est-ce un sous-thème ? (oui/non) : ");
+                }
+                if (siParent.equals("oui")) {
+                    String numThemeParent = getMot("Quel est le numero du thème parent ?");
+                    Theme themeParent = this.monCatalogue.getGestionnaireThemes().getTheme(numThemeParent);
+                    if (themeParent != null) {
+                        Theme nouveauSousTheme = new Theme(numtheme, nomTheme, themeParent.getIdTheme(), new ArrayList<>());
+                        themeParent.getSousThemes().add(nouveauSousTheme.getIdTheme());
+                        this.monCatalogue.getGestionnaireThemes().ajouterTheme(nouveauSousTheme);
+                        System.out.println("Sous-thème ajouté : " + nouveauSousTheme);
+                    } else {
+                        System.out.println("Thème parent non trouvé.");
+                    }
+                } else {
+                    Theme nouveauTheme = new Theme(numtheme, nomTheme, 0, new ArrayList<>());
+                    this.monCatalogue.getGestionnaireThemes().ajouterTheme(nouveauTheme);
+                    System.out.println("Thème ajouté : " + nouveauTheme);
+                }
+            break; 
+            case "4":
+
+                String num = getMot("Quel est le numero de votre boîte ?");
+                boiteEnMemoire = this.monCatalogue.getGestionnaireBoites().getBoiteByNum(num);
+                System.out.println(boiteEnMemoire);
                 break;
+
+            case "5": // TODO 5: Mettre à jour le contenu d'une boîte
+                if (boiteEnMemoire != null) {
+                    String laPiece = getMot("Quel est le numero de la pièce à ajouter au contenu ?");
+                    Piece piece = null;
+                    for (Piece p : monCatalogue.getGestionnaireBoites().getLesPieces()) {
+                        if (p.getNumPiece().equals(laPiece)) {
+                            piece = p;
+                            break;
+                        }
+                    }
+                    if (piece != null) {
+                        boiteEnMemoire.getContenu().ajouterPiece(piece, 1);
+                        System.out.println("Pièce ajoutée au contenu de la boîte : " + piece);
+                    } else {
+                        System.out.println("Pièce non trouvée.");
+                    }
+                } else {
+                    System.out.println("Vous n'avez pas pris de boîte.");
+                }
+            break;
             default:
                 System.out.println("Option inconnue.");
         }

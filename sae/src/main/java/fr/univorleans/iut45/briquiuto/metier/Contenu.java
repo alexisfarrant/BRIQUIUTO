@@ -57,6 +57,10 @@ public class Contenu{
     public void setBoiteRattache(Boite boite){
         this.boiteRattachement = boite;
     }
+    public void ajouterPiece(Piece piece, int quantite){
+        ContenuPiece contenuPiece = new ContenuPiece(false, quantite, piece, null);
+        this.lesPieces.add(contenuPiece);
+    }
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}
