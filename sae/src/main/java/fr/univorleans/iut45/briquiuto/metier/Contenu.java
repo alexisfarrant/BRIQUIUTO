@@ -61,6 +61,10 @@ public class Contenu{
         ContenuPiece contenuPiece = new ContenuPiece(false, quantite, piece, null);
         this.lesPieces.add(contenuPiece);
     }
+    public void ajouterPiece(Piece piece, int quantite, Couleur couleur){
+        ContenuPiece contenuPiece = new ContenuPiece(false, quantite, piece, couleur);
+        this.lesPieces.add(contenuPiece);
+    }
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}

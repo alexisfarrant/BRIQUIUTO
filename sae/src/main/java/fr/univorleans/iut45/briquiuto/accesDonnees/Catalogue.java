@@ -105,6 +105,87 @@ public class Catalogue {
         this.gboites.getBoiteByNum(idBoite).getContenu().ajouterFigurine(new Figurine(idFig, rsGetNomFigEtNbParties.getString("nomfig"), rsGetNomFigEtNbParties.getInt("nbparties")), quantiteFigurine);
     }
 
+    public void ajoutPiece(String idBoite, String idPiece, int idCoul) throws SQLException{
+        PreparedStatement psObtenirNumCont = laConnexion.prepareStatement("SELECT idcont FROM CONTENU WHERE numboite=?");
+        psObtenirNumCont.setString(1, idBoite);
+        ResultSet rsObtenirNumCont = psObtenirNumCont.executeQuery();
+        rsObtenirNumCont.next();
+        PreparedStatement psGetPieceExistante = laConnexion.prepareStatement("SELECT quantitep FROM CONTENIRP WHERE numpiece=? AND idcont = ? AND idcoul = ?");
+        psGetPieceExistante.setString(1, idPiece);
+        psGetPieceExistante.setInt(2, rsObtenirNumCont.getInt("idcont"));
+        psGetPieceExistante.setInt(3, idCoul);
+        ResultSet rsGetPieceExistante = psGetPieceExistante.executeQuery();
+        int quantitePiece = 1;
+        PreparedStatement ps;
+        if (rsGetPieceExistante.next()){
+            quantitePiece += rsGetPieceExistante.getInt("quantitep");
+            ps = laConnexion.prepareStatement("UPDATE CONTENIRP SET quantitep = ? WHERE numpiece = ? AND idcont = ? AND idcoul = ?");
+            ps.setInt(1,quantitePiece);
+            ps.setString(2, idPiece);
+            ps.setInt(3, rsObtenirNumCont.getInt("idcont"));
+            ps.setInt(4, idCoul);
+        }
+        else{
+            ps = laConnexion.prepareStatement("INSERT INTO CONTENIRP(idcont, numpiece, idcoul, en_supplement, quantitep) VALUES(?, ?, ?, 'F', ?)");
+            ps.setInt(1, rsObtenirNumCont.getInt("idcont"));
+            ps.setString(2, idPiece);
+            ps.setInt(3, idCoul);
+            ps.setInt(4, quantitePiece);
+        }
+        PreparedStatement getNomPieceEtCategorie = laConnexion.prepareStatement("SELECT nompiece, idcat FROM PIECE WHERE numpiece=?");
+        getNomPieceEtCategorie.setString(1, idPiece);
+        ResultSet rsNomPieceEtCategorie = getNomPieceEtCategorie.executeQuery();
+        rsNomPieceEtCategorie.next();
+        ps.executeUpdate();
+        Categorie laCategorie = null;
+        for (Categorie categorie : this.gboites.getLesCategories()){
+            if (categorie.getIdCat() == rsNomPieceEtCategorie.getInt("idcat")){
+                laCategorie = categorie;
+            }
+        }
+        Couleur laCouleur = null;
+        for (Couleur couleur : this.gboites.getLesCouleurs()){
+            if (couleur.getIdCoul() == idCoul){
+                laCouleur = couleur;
+            }
+        }
+        
+        this.gboites.getBoiteByNum(idBoite).getContenu().ajouterPiece(new Piece(idPiece, rsNomPieceEtCategorie.getString("nompiece"), laCategorie), quantitePiece, laCouleur);
+        
+    }
+
+    public void ajoutSousBoite(String idBoite, String idBoiteAAjouter) throws SQLException{
+        PreparedStatement psObtenirNumCont = laConnexion.prepareStatement("SELECT idcont FROM CONTENU WHERE numboite=?");
+        psObtenirNumCont.setString(1, idBoite);
+        ResultSet rsObtenirNumCont = psObtenirNumCont.executeQuery();
+        rsObtenirNumCont.next();
+        PreparedStatement psGetBoiteExistante = laConnexion.prepareStatement("SELECT quantiteb FROM CONTENIRB WHERE numboite=? AND idcont = ?");
+        psGetBoiteExistante.setString(1, idBoiteAAjouter);
+        psGetBoiteExistante.setInt(2, rsObtenirNumCont.getInt("idcont"));
+        ResultSet rsGetBoiteExistante = psGetBoiteExistante.executeQuery();
+        int quantiteBoite = 1;
+        PreparedStatement ps;
+        if (rsGetBoiteExistante.next()){
+            quantiteBoite += rsGetBoiteExistante.getInt("quantiteb");
+            ps = laConnexion.prepareStatement("UPDATE CONTENIRB SET quantiteb = ? WHERE numboite = ? AND idcont = ?");
+            ps.setInt(1,quantiteBoite);
+            ps.setString(2, idBoiteAAjouter);
+            ps.setInt(3, rsObtenirNumCont.getInt("idcont"));
+        }
+        else{
+            ps = laConnexion.prepareStatement("INSERT INTO CONTENIRB(idcont, numboite, quantiteb) VALUES(?, ?, ?)");
+            ps.setInt(1, rsObtenirNumCont.getInt("idcont"));
+            ps.setString(2, idBoiteAAjouter);
+            ps.setInt(3, quantiteBoite);
+        }
+        
+        ps.executeUpdate();
+        this.gboites.getBoiteByNum(idBoite).getContenu().ajouterBoite(this.gboites.getBoiteByNum(idBoiteAAjouter), 1);
+        
+    
+    }
+
+
     public void composerBoitePersonnalise(String nom, Set<ContenuPiece> pieces) throws SQLException, ExceptionBoiteDejaExistante, ExceptionPiecePasCharger{
         String numBoite = "";
         boolean existe = true;
