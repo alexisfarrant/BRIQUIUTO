@@ -25,13 +25,11 @@ public class BoiteTest {
     private Boite boite2;
     private Boite boite3;
 
-    
-
     @Test
     void testrechercherBoitesParTheme(){
         gthemes = new GestionnaireTheme();
         gboites = new GestionnaireBoite();
-        catalogue = new Catalogue(null); // pas de connexion BDD pour les tests
+        catalogue = new Catalogue(null);
         catalogue.setGestionnaireThemes(gthemes);
         catalogue.setGestionnaireBoites(gboites);
 
@@ -57,13 +55,35 @@ public class BoiteTest {
         assertFalse(resultat.contains(boite3));
 
         Theme themeJsp = new Theme(67, "jsp", 0);
-        List<Boite> resultat = catalogue.rechercherBoitesParTheme(themeJsp);
+        resultat = catalogue.rechercherBoitesParTheme(themeJsp);
         assertTrue(resultat.isEmpty());
     }
 
 
     @Test
-    void testcomposerBoitePersonnalisee(){
+    void testcomposerBoitePersonnalisee() throws Exception {
+        gthemes = new GestionnaireTheme();
+        gboites = new GestionnaireBoite();
+        catalogue = new Catalogue(null);
+        catalogue.setGestionnaireThemes(gthemes);
+        catalogue.setGestionnaireBoites(gboites);
+
+        themeStarWars = new Theme(1, "Star Wars", 0);
+        themeMandalorian = new Theme(2, "Mandalorian", 1);
+        themeNinjago = new Theme(3, "Ninjago", 0);
+
+        gthemes.ajouterTheme(themeStarWars);
+        gthemes.ajouterTheme(themeMandalorian);
+        gthemes.ajouterTheme(themeNinjago);
+
+        boite1 = new Boite("75192", "Millennium Falcon", 2017, 7541, themeStarWars, null);
+        boite2 = new Boite("75283", "Grogu", 2020, 286, themeMandalorian, null);
+        boite3 = new Boite("60314", "Garmadon", 2022, 296, themeNinjago, null);
+
+        gboites.ajouterBoite(boite1);
+        gboites.ajouterBoite(boite2);
+        gboites.ajouterBoite(boite3);
+
         Categorie cat = new Categorie(1, "Brique");
         Piece piece = new Piece("2007", "Brique 2x4", cat);
         Couleur couleur = new Couleur(1, "Rouge", "FF0000", false);
@@ -79,29 +99,26 @@ public class BoiteTest {
         assertNotNull(gboites.getBoiteByNom("maBoite"));
         assertFalse(gboites.getBoiteByNom("maBoite").isEmpty());
 
-        try{
-            catalogue.composerBoitePersonnalise("MaBoite", pieces);
-        }
-        catch( ExceptionBoiteDejaExistante e){ return "Tout est bon"}
+        // Remplacement du premier try-catch par un assertThrows
+        assertThrows(ExceptionBoiteDejaExistante.class, () -> {
+            catalogue.composerBoitePersonnalise("maBoite", pieces);
+        });
+    
+
+        Piece piece2 = new Piece("INCONNUE", "Piece inconnue", cat);
+        ContenuPiece cp2 = new ContenuPiece(false, 1, piece2, couleur);
+
+        Set<ContenuPiece> pieces2 = new HashSet<>();
+        pieces2.add(cp2);
+
+        // Remplacement du second try-catch par un assertThrows
+        assertThrows(ExceptionPiecePasCharger.class, () -> {
+            catalogue.composerBoitePersonnalise("boiteInvalide", pieces2);
+        });
     }
 
     @Test
-    void composerBoitePersonnalisee_pieceInexistantLeveException() {
-        Categorie cat = new Categorie(1, "Brique");
-        Piece piece = new Piece("INCONNUE", "Piece inconnue", cat);
-        Couleur couleur = new Couleur(1, "Rouge", "FF0000", false);
-        ContenuPiece cp = new ContenuPiece(false, 1, piece, couleur);
-
-
-        Set<ContenuPiece> pieces = new HashSet<>();
-        pieces.add(cp);
-
-        try{catalogue.composerBoitePersonnalise("BoiteInvalide", pieces)}
-        catch(ExceptionPiecePasCharger e){ return "test est bon"}
-    }
-
-    @Test
-    void boite_marquerCompleteIncomplete() {
+    void testmarquerCompleteIncomplete() {
         gthemes = new GestionnaireTheme();
         gboites = new GestionnaireBoite();
         catalogue = new Catalogue(null);
@@ -132,7 +149,7 @@ public class BoiteTest {
     }
 
     @Test
-    void boite_equals() {
+    void testequals() {
         gthemes = new GestionnaireTheme();
         gboites = new GestionnaireBoite();
         catalogue = new Catalogue(null);
