@@ -21,7 +21,6 @@ public class Catalogue {
     GestionnaireTheme gthemes;
     GestionnaireBoite gboites;
     ConnexionMySQL laConnexion;
-    Statement st;
 
     /**
      * Constructeur du catalogue, initialise les gestionnaires.
