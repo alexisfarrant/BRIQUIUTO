@@ -109,4 +109,47 @@ public class Contenu{
     public String toString(){
         return "le contenu num: " + this.idCont + " en version " + this.version + " avec cette boite rattaché: " + this.boiteRattachement.getNumBoite() + " et cette figurine: " + this.figurineRattachement + "\nles pieces:\n" + this.lesPieces + " les figurines: " + this.lesFigurines + " et contient ces boites: " + this.boites + "\n";
     }
+
+    public void retirerPiece(Piece piece, int quantite){
+        for (ContenuPiece contenuPiece : this.lesPieces) {
+            if (contenuPiece.getPiece().equals(piece)) {
+                int nouvelleQuantite = contenuPiece.getQuantitePiece() - quantite;
+                if (nouvelleQuantite <= 0) {
+                    this.lesPieces.remove(contenuPiece);
+                } else {
+                    this.lesPieces.remove(contenuPiece);
+                    ContenuPiece nouveauContenuPiece = new ContenuPiece(contenuPiece.isEnSupplement(), nouvelleQuantite, piece, contenuPiece.getCouleur());
+                    this.lesPieces.add(nouveauContenuPiece);
+                }
+                break;
+            }
+        }
+    }
+
+    public void retirerFigurine(Figurine figurine, int quantite){
+        if (this.lesFigurines.containsKey(figurine)) {
+            int nouvelleQuantite = this.lesFigurines.get(figurine) - quantite;
+            if (nouvelleQuantite <= 0) {
+                this.lesFigurines.remove(figurine);
+            } else {
+                this.lesFigurines.put(figurine, nouvelleQuantite);
+            }
+        }
+    }
+
+    public void retirerBoite(Boite boite, int quantite){
+        if (this.boites.containsKey(boite)) {
+            int nouvelleQuantite = this.boites.get(boite) - quantite;
+            if (nouvelleQuantite <= 0) {
+                this.boites.remove(boite);
+            } else {
+                this.boites.put(boite, nouvelleQuantite);
+            }
+        }
+    }
+
+    public void ajouterPiece(Piece piece, int quantite, Couleur couleur){
+        ContenuPiece contenuPiece = new ContenuPiece(false, quantite, piece, couleur);
+        this.lesPieces.add(contenuPiece);
+    }
 }
