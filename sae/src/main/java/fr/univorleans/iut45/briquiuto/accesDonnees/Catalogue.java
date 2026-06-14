@@ -25,6 +25,13 @@ public class Catalogue {
         this.laConnexion=laConnexion;
     }
     
+    public void setGestionnaireThemes(GestionnaireTheme gt) {
+    this.gthemes = gt;
+    }
+    public void setGestionnaireBoites(GestionnaireBoite gb) {
+    this.gboites = gb;
+    }
+
     public GestionnaireTheme getGestionnaireThemes() {
         return this.gthemes;
     }
