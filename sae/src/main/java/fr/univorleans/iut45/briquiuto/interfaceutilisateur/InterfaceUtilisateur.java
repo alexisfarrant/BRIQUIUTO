@@ -167,46 +167,34 @@ public class InterfaceUtilisateur {
                     System.out.println("Vous n'avez pas pris de boîte ou la boîte n'a pas de contenu.");
                 }
             break;
-            case "9":  
+            case "9":  //TODO : 9: Composer une boîte personnalisée (WIP)
                 String nomBoite = getMot("Quel est le nom de votre boîte personnalisée ?");
-                String numBoite = getMot("Quel est le numero de votre boîte personnalisée ?"); 
-                String anneeBoite = getMot("Quel est l'année de votre boîte personnalisée ?");
-                String nbPiecesBoite = getMot("Combien de pièces contient votre boîte personnalisée ?");
-                String themeBoite = getMot("Quel est letheme ?");
 
-                Theme monThemeBoite = this.monCatalogue.getGestionnaireThemes().getTheme(themeBoite);
-                BoitePersonnalisee boitePerso = new BoitePersonnalisee(numBoite, nomBoite, Integer.parseInt(anneeBoite), Integer.parseInt(nbPiecesBoite), monThemeBoite, null);
+                Map<String, List<Integer>> lesPieces = new HashMap<>(); 
+
+                String finMettrePieces = getMot("Voulez-vous mettre des pièces dans votre boîte personnalisée ? (oui/non) : ");
                 
-                int nbPieces = Integer.parseInt(nbPiecesBoite);
-                int i = 0;
-                while (i < nbPieces) {
-                    String numPiecePerso = getMot("Quel est le numero de la pièce " + (i + 1) + " ?");
-                    Piece piecePerso = null;
-                    for (Piece p : monCatalogue.getGestionnaireBoites().getLesPieces()) {
-                        if (p.getNumPiece().equals(numPiecePerso)) {
-                            piecePerso = p;
-                            i++;
-                            break;
-                        }
-                    }
-                    if (piecePerso == null) {
-                        System.out.println("Pièce non trouvée.");
-                        break;
-                    }
+                while (finMettrePieces.equals("oui")) {
+                    String numPieceBoite = getMot("Quel est le numero de votre pièce ?");
+                    int couleurPieceBoite = Integer.parseInt(getMot("Quelle couleur ?"));
+                    int quantitePieceBoite = Integer.parseInt(getMot("Combien de pièces ?"));
+
+                    lesPieces.putIfAbsent(numPieceBoite, new ArrayList<>());
+                    lesPieces.get(numPieceBoite).add(couleurPieceBoite);
+                    lesPieces.get(numPieceBoite).add(quantitePieceBoite);
+                    
+                    finMettrePieces = getMot("Voulez-vous mettre d'autres pièces dans votre boîte personnalisée ? (oui/non) : ");
                 }
+                
+                
                 
                 this.monCatalogue.getGestionnaireBoites().ajouterBoite(boitePerso);
                 System.out.println("Boîte personnalisée ajoutée : " + boitePerso);
 
             break;
             case "10":
-                // faire une option charger par theme (public void chargerBoiteParTheme(String nomTheme) throws SQLException)
-                // charger avec un identifiant de boite (public void chargerBoite(String idBoite) throws SQLException)
-                // charger avec une piece précise avec la couleur (public void chargerBoiteParPiece(String numPiece, int idCoul) throws SQLException)
-                // charger avec une piece précise (public void chargerBoiteParPiece(String idPiece) throws SQLException) (demande juste l'identifiant de la piece)
                 
-                // pour preciser ça charge dans les gestionnaires
-                System.out.println("Alexis je te laisse faire le code pour charger les données car jsp ce que tu veux faire ");
+                menuCharger();
                 break;
             default:
                 System.out.println("Option inconnue.");
@@ -235,6 +223,81 @@ public class InterfaceUtilisateur {
             }
 
             traiterChoixAdministrateur(choix);
+        }
+    }
+
+
+private void menuCharger() {
+        boolean retour = false;
+        while (!retour) {
+
+            // faire une option charger par theme (public void chargerBoiteParTheme(String nomTheme) throws SQLException)
+                // charger avec un identifiant de boite (public void chargerBoite(String idBoite) throws SQLException)
+                // charger avec une piece précise avec la couleur (public void chargerBoiteParPiece(String numPiece, int idCoul) throws SQLException)
+                // charger avec une piece précise (public void chargerBoiteParPiece(String idPiece) throws SQLException) (demande juste l'identifiant de la piece)
+                
+                // pour preciser ça charge dans les gestionnaires
+            System.out.println("\n╭─────────────────────────────────────────────╮");
+            System.out.println("│                  MENU CHARGER                 │");
+            System.out.println("╰───────────────────────────────────────────────╯");
+            System.out.println("│ 1 : Charger une boîte par thème               │");
+            System.out.println("│ 2 : Charger une boîte par identifiant         │");
+            System.out.println("│ 3 : Charger une boîte par pièce avec couleur  │");
+            System.out.println("│ 4 : Charger une boîte par pièce               │");
+            System.out.println("│ R : Retour au menu principal                  │");
+            System.out.println("╰───────────────────────────────────────────────╯");
+
+            String choix = getRequete("Votre choix : ");
+            
+            if (choix.equals("r")) {
+                retour = true;
+                continue;
+            }
+
+            traiterChoixCharger(choix);
+        }
+    }
+    private void traiterChoixCharger(String choix) {
+        switch (choix) {
+            case "1":
+                String nomTheme = getMot("Quel est le nom du thème ?");
+                try {
+                    this.monCatalogue.chargerBoiteParTheme(nomTheme);
+                    System.out.println("Boîtes chargées par thème : " + nomTheme);
+                } catch (Exception e) {
+                    System.out.println("Erreur lors du chargement des boîtes par thème : " + e.getMessage());
+                }
+                break;
+            case "2":
+                String idBoite = getMot("Quel est l'identifiant de la boîte ?");
+                try {
+                    this.monCatalogue.chargerBoite(idBoite);
+                    System.out.println("Boîte chargée avec l'identifiant : " + idBoite);
+                } catch (Exception e) {
+                    System.out.println("Erreur lors du chargement de la boîte : " + e.getMessage());
+                }
+                break;
+            case "3":
+                String numPiece = getMot("Quel est le numéro de la pièce ?");
+                int idCoul = Integer.parseInt(getMot("Quel est l'identifiant de la couleur ?"));
+                try {
+                    this.monCatalogue.chargerBoiteParPiece(numPiece, idCoul);
+                    System.out.println("Boîtes chargées par pièce : " + numPiece + " avec couleur ID : " + idCoul);
+                } catch (Exception e) {
+                    System.out.println("Erreur lors du chargement des boîtes par pièce et couleur : " + e.getMessage());
+                }
+                break;
+            case "4":
+                String idPiece = getMot("Quel est l'identifiant de la pièce ?");
+                try {
+                    this.monCatalogue.chargerBoiteParPiece(idPiece);
+                    System.out.println("Boîtes chargées par pièce avec identifiant : " + idPiece);
+                } catch (Exception e) {
+                    System.out.println("Erreur lors du chargement des boîtes par pièce : " + e.getMessage());
+                }
+                break;
+            default:
+                System.out.println("Option inconnue.");
         }
     }
 
