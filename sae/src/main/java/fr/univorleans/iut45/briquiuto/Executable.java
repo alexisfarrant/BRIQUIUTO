@@ -2,7 +2,7 @@ package fr.univorleans.iut45.briquiuto;
 
 import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
 import fr.univorleans.iut45.briquiuto.metier.ConnexionMySQL;
-
+import fr.univorleans.iut45.briquiuto.interfaceutilisateur.InterfaceUtilisateur;
 public class Executable {
     public static void main(String[] args) {
         try {
@@ -10,8 +10,8 @@ public class Executable {
             connexion.connecter("localhost", "LEGO", "root", "secret");
             System.out.println("Connexion réussie !");
             Catalogue catalogue = new Catalogue(connexion);
-            catalogue.chargerBoite("3054-1");
-            System.out.println(catalogue.getContenuBoitesGestionnaireBoite());
+            InterfaceUtilisateur interfaceUtilisateur = new InterfaceUtilisateur(catalogue);
+            interfaceUtilisateur.lancer();
         } catch (Exception e) {
             System.out.println("Erreur : " + e.getMessage());
         }
