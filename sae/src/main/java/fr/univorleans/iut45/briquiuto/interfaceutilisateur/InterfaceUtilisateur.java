@@ -22,7 +22,6 @@ public class InterfaceUtilisateur {
 
 
     public void lancer() {
-        this.monCatalogue.chargerBaseDeDonnees();
         while (!stop) {
             afficherMenuPrincipal();
             String choix = getRequete("Votre choix : ");
@@ -179,18 +178,19 @@ public class InterfaceUtilisateur {
                     int couleurPieceBoite = Integer.parseInt(getMot("Quelle couleur ?"));
                     int quantitePieceBoite = Integer.parseInt(getMot("Combien de pièces ?"));
 
-                    lesPieces.putIfAbsent(numPieceBoite, new ArrayList<>());
-                    lesPieces.get(numPieceBoite).add(couleurPieceBoite);
-                    lesPieces.get(numPieceBoite).add(quantitePieceBoite);
+                    List<Integer> infosPiece = new ArrayList<>();
+                    infosPiece.add(couleurPieceBoite);   
+                    infosPiece.add(quantitePieceBoite);  
+
+                    lesPieces.put(numPieceBoite, infosPiece);
                     
                     finMettrePieces = getMot("Voulez-vous mettre d'autres pièces dans votre boîte personnalisée ? (oui/non) : ");
                 }
                 
+                Set<ContenuPiece> contenusPieces = this.monCatalogue.getLesContenusPieces(lesPieces);
                 
+                monCatalogue.composerBoitePersonnalise(nomBoite, contenusPieces);
                 
-                this.monCatalogue.getGestionnaireBoites().ajouterBoite(boitePerso);
-                System.out.println("Boîte personnalisée ajoutée : " + boitePerso);
-
             break;
             case "10":
                 
@@ -339,15 +339,14 @@ private void menuCharger() {
                     String numThemeParent = getMot("Quel est le numero du thème parent ?");
                     Theme themeParent = this.monCatalogue.getGestionnaireThemes().getTheme(numThemeParent);
                     if (themeParent != null) {
-                        Theme nouveauSousTheme = new Theme(numtheme, nomTheme, themeParent.getIdTheme(), new ArrayList<>());
-                        themeParent.getSousThemes().add(nouveauSousTheme.getIdTheme());
+                        Theme nouveauSousTheme = new Theme(numtheme, nomTheme, themeParent.getIdTheme());
                         this.monCatalogue.getGestionnaireThemes().ajouterTheme(nouveauSousTheme);
                         System.out.println("Sous-thème ajouté : " + nouveauSousTheme);
                     } else {
                         System.out.println("Thème parent non trouvé.");
                     }
                 } else {
-                    Theme nouveauTheme = new Theme(numtheme, nomTheme, 0, new ArrayList<>());
+                    Theme nouveauTheme = new Theme(numtheme, nomTheme, 0);
                     this.monCatalogue.getGestionnaireThemes().ajouterTheme(nouveauTheme);
                     System.out.println("Thème ajouté : " + nouveauTheme);
                 }
