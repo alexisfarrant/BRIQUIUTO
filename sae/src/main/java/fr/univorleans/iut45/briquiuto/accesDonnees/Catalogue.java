@@ -61,8 +61,16 @@ public class Catalogue {
     }
 
     public void composerBoitePersonnalise(String nom, Set<ContenuPiece> pieces) throws SQLException, ExceptionBoiteDejaExistante, ExceptionPiecePasCharger{
-        PreparedStatement psMaxNumBoite = laConnexion.prepareStatement("SELECT MAX(SUBSTR(numboite, 1, INSTR(numboite, '-') - 1)) as numMax FROM BOITE");
-        ResultSet rsMaxNumBoite = psMaxNumBoite.executeQuery();
+        String numBoite = "";
+        boolean existe = true;
+        while (existe){
+            numBoite = java.util.UUID.randomUUID().toString().substring(0, 8) + "-1";
+            PreparedStatement ps = laConnexion.prepareStatement("SELECT COUNT(*) FROM BOITE WHERE numboite = ?");
+            ps.setString(1, numBoite);
+            ResultSet rs = ps.executeQuery();
+            rs.next();
+            existe = rs.getInt(1) > 0;
+        }
         PreparedStatement psMaxNumContenu = laConnexion.prepareStatement("SELECT MAX(SUBSTR(idcont, 1, INSTR(idcont, '-') - 1)) as numMax FROM CONTENU");
         ResultSet rsMaxNumContenu = psMaxNumContenu.executeQuery();
         PreparedStatement psNomExistant = laConnexion.prepareStatement("SELECT nomboite FROM BOITE");
@@ -78,10 +86,9 @@ public class Catalogue {
         }
         if (!nomExistant){
             Set<ContenuPiece> lesPieces = new HashSet<>(pieces);
-            rsMaxNumBoite.next();
             rsMaxNumContenu.next();
             Contenu contenu = new Contenu(rsMaxNumContenu.getInt("numMax")+1, 1, lesPieces, null, null, null, null);
-            BoitePersonnalisee nouv = new BoitePersonnalisee(""+rsMaxNumBoite.getInt("numMax")+1, nom, Year.now().getValue(), pieces.size(), null, contenu);
+            BoitePersonnalisee nouv = new BoitePersonnalisee(numBoite, nom, Year.now().getValue(), pieces.size(), null, contenu);
             contenu.setBoiteRattache(nouv);
             this.gboites.ajouterBoite(nouv);
             PreparedStatement psAjoutBoite = laConnexion.prepareStatement("INSERT INTO BOITE (numboite, nomboite, annee, nbpieces, idtheme) VALUES(?, ?, ?, ?, ?)");
