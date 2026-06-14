@@ -1,7 +1,10 @@
 package fr.univorleans.iut45.briquiuto.interfaceutilisateur;
+import java.sql.SQLException;
 import java.util.*;
 import fr.univorleans.iut45.briquiuto.metier.*;
 import fr.univorleans.iut45.briquiuto.accesDonnees.*;
+import fr.univorleans.iut45.briquiuto.exception.ExceptionBoiteDejaExistante;
+import fr.univorleans.iut45.briquiuto.exception.ExceptionPiecePasCharger;
 
 
 public class InterfaceUtilisateur {
@@ -21,7 +24,7 @@ public class InterfaceUtilisateur {
     }
 
 
-    public void lancer() {
+    public void lancer(){
         while (!stop) {
             afficherMenuPrincipal();
             String choix = getRequete("Votre choix : ");
@@ -40,7 +43,7 @@ public class InterfaceUtilisateur {
         System.out.println("╰─────────────────────────────────────────╯");
     }
 
-    private void traiterChoixPrincipal(String choix) {
+    private void traiterChoixPrincipal(String choix){
         switch (choix) {
             case "1":
                 menuUtilisateur();
@@ -56,7 +59,7 @@ public class InterfaceUtilisateur {
         }
     }
 
-    private void menuUtilisateur() {
+    private void menuUtilisateur(){
         boolean retour = false;
         while (!retour) {
             System.out.println("\n╭─────────────────────────────────────────╮");
@@ -86,7 +89,7 @@ public class InterfaceUtilisateur {
         }
     }
 
-    private void traiterChoixUtilisateur(String choix) {
+    private void traiterChoixUtilisateur(String choix){
         switch (choix) {
             case "1":
                 String nom = getMot("Quel est le nom de votre boîte ?");
@@ -189,7 +192,18 @@ public class InterfaceUtilisateur {
                 
                 Set<ContenuPiece> contenusPieces = this.monCatalogue.getLesContenusPieces(lesPieces);
                 
-                monCatalogue.composerBoitePersonnalise(nomBoite, contenusPieces);
+                try {
+                    monCatalogue.composerBoitePersonnalise(nomBoite, contenusPieces);
+                } catch (SQLException e) {
+                    System.out.println(e);
+                    System.out.println("Erreur SQL inatendue");
+                }
+                catch (ExceptionBoiteDejaExistante e) {
+                    System.out.println("Une boite du même nom existe déjà");
+                }catch (ExceptionPiecePasCharger e) {
+                    System.out.println("Une des pieces spécifiés n'est pas chargée en memoire");
+                }
+                
                 
             break;
             case "10":
