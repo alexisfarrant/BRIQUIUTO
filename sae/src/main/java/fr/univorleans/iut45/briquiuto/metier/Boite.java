@@ -1,7 +1,9 @@
 package fr.univorleans.iut45.briquiuto.metier;
 import java.util.Objects;
 
-
+/**
+ * Represente une boite lego avec son contenu et son theme.
+ */
 public class Boite {
     private Theme theme;
     private String numBoite;
@@ -9,9 +11,17 @@ public class Boite {
     private int annee;
     private int nbPieces;
     private Contenu contenu;
-
     private boolean complete;
 
+    /**
+     * Constructeur d'une boite.
+     * @param numBoite num unique de la boite
+     * @param nomBoite nom de la boite
+     * @param annee année de sortie
+     * @param nbPieces nb de pieces
+     * @param theme le theme de la boite
+     * @param contenu le contenu de la boite
+     */
     public Boite(String numBoite, String nomBoite, int annee, int nbPieces, Theme theme, Contenu contenu){
         this.theme = theme;
         this.numBoite = numBoite;
@@ -21,41 +31,39 @@ public class Boite {
         this.contenu = contenu;
         complete = false;
     }
-    public Theme getTheme(){
-        return this.theme;
-    }
-    public Contenu getContenu(){
-        return this.contenu;
-    }
-    public String getNumBoite(){
-        return this.numBoite;
-    }
-    public String getNomBoite(){
-        return this.nomBoite;
-    }
-    public int getAnnee(){
-        return this.annee;
-    }
-    public int getNbPieces(){
-        return this.nbPieces;
-    }
 
-    public void setContenu(Contenu contenu){
-        this.contenu = contenu;
-    }
+    /** @return le theme de la boite */
+    public Theme getTheme(){ return this.theme; }
 
-    public boolean isComplete(){ return this.complete;}
+    /** @return le contenu de la boite */
+    public Contenu getContenu(){ return this.contenu; }
 
+    /** @return le num de la boite */
+    public String getNumBoite(){ return this.numBoite; }
+
+    /** @return le nom de la boite */
+    public String getNomBoite(){ return this.nomBoite; }
+
+    /** @return l'année de sortie */
+    public int getAnnee(){ return this.annee; }
+
+    /** @return le nb de pieces */
+    public int getNbPieces(){ return this.nbPieces; }
+
+    /** @return true si la boite est complete */
+    public boolean isComplete(){ return this.complete; }
+
+    /**
+     * Bascule l'état de la boite entre complete et incomplete.
+     */
     public void marquerCompleteIncomplete(){
-
         if (complete){
             complete = false;
         }else{
             complete = true;
         }
-        
     }
-    
+
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}
@@ -64,13 +72,12 @@ public class Boite {
         Boite boite = (Boite) obj;
         return this.numBoite.equals(boite.numBoite);
     }
+
     @Override
-    public int hashCode(){
-        return Objects.hash(this.numBoite);
-    }
+    public int hashCode(){ return Objects.hash(this.numBoite); }
+
     @Override
     public String toString(){
-        return "La boite " + this.nomBoite + " num: " + this.numBoite + " sortie en " + this.annee + " avec " + this.nbPieces + " pieces \ncontient:\n" + this.contenu; 
+        return "La boite " + this.nomBoite + " num: " + this.numBoite + " sortie en " + this.annee + " avec " + this.nbPieces + " pieces \ncontient:\n" + this.contenu;
     }
-
 }
