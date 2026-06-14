@@ -200,6 +200,12 @@ public class InterfaceUtilisateur {
 
             break;
             case "10":
+                // faire une option charger par theme (public void chargerBoiteParTheme(String nomTheme) throws SQLException)
+                // charger avec un identifiant de boite (public void chargerBoite(String idBoite) throws SQLException)
+                // charger avec une piece précise avec la couleur (public void chargerBoiteParPiece(String numPiece, int idCoul) throws SQLException)
+                // charger avec une piece précise (public void chargerBoiteParPiece(String idPiece) throws SQLException) (demande juste l'identifiant de la piece)
+                
+                // pour preciser ça charge dans les gestionnaires
                 System.out.println("Alexis je te laisse faire le code pour charger les données car jsp ce que tu veux faire ");
                 break;
             default:
