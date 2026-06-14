@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 package fr.univorleans.iut45.briquiuto.metier;
-=======
->>>>>>> devBilal
 import java.util.Objects;
 
 public class ContenuPiece{
@@ -38,5 +35,9 @@ public class ContenuPiece{
     @Override
     public int hashCode(){
         return Objects.hash(this.getPiece().getNumPiece(),this.getCouleur().getIdCoul());
+    }
+    @Override
+    public String toString(){
+        return "\n"+this.piece + " est de couleur : " + this.couleur + " en " + this.quantitePiece + " exemplaires " + " piece summplementaires : " + this.enSupplement;
     }
 }
