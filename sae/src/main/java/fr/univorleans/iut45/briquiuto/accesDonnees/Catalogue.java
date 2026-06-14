@@ -17,7 +17,6 @@ public class Catalogue {
     GestionnaireTheme gthemes;
     GestionnaireBoite gboites;
     ConnexionMySQL laConnexion;
-    Statement st;
 
     public Catalogue(ConnexionMySQL laConnexion){
         this.gthemes = new GestionnaireTheme();
