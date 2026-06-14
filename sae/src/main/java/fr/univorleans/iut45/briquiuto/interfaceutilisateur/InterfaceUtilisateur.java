@@ -22,7 +22,6 @@ public class InterfaceUtilisateur {
 
 
     public void lancer() {
-        this.monCatalogue.chargerBaseDeDonnees();
         while (!stop) {
             afficherMenuPrincipal();
             String choix = getRequete("Votre choix : ");
