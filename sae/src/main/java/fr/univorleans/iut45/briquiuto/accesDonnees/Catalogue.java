@@ -218,6 +218,12 @@ public class Catalogue {
             throw new ExceptionPiecePasCharger();
         }
         if (!nomExistant){
+            PreparedStatement psVerifieTheme = laConnexion.prepareStatement("SELECT idtheme FROM THEME WHERE idtheme=0");
+            ResultSet rsVerifieTheme = psVerifieTheme.executeQuery();
+            if (! rsVerifieTheme.next()){
+                PreparedStatement psAjoutThemePerso = laConnexion.prepareStatement("INSERT INTO THEME (idtheme, nomtheme, idtheme_pere) VALUES (0, 'Personnalise', NULL)");
+                psAjoutThemePerso.executeUpdate();
+            }
             Set<ContenuPiece> lesPieces = new HashSet<>(pieces);
             rsMaxNumContenu.next();
             Contenu contenu = new Contenu(rsMaxNumContenu.getInt("numMax")+1, 1, lesPieces, null, null, null, null);
@@ -229,7 +235,7 @@ public class Catalogue {
             psAjoutBoite.setString(2, nouv.getNomBoite());
             psAjoutBoite.setInt(3, nouv.getAnnee());
             psAjoutBoite.setInt(4, nouv.getNbPieces());
-            psAjoutBoite.setNull(5, java.sql.Types.INTEGER);
+            psAjoutBoite.setInt(5, 0);
             psAjoutBoite.executeUpdate();
             PreparedStatement psAjoutContenu = laConnexion.prepareStatement("INSERT INTO CONTENU (idcont, version, numboite, idfig) VALUES(?, ?, ?, ?)");
             psAjoutContenu.setInt(1, contenu.getIdCont());
