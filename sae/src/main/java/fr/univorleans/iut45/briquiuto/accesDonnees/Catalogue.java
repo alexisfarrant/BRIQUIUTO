@@ -71,7 +71,7 @@ public class Catalogue {
             rs.next();
             existe = rs.getInt(1) > 0;
         }
-        PreparedStatement psMaxNumContenu = laConnexion.prepareStatement("SELECT MAX(SUBSTR(idcont, 1, INSTR(idcont, '-') - 1)) as numMax FROM CONTENU");
+        PreparedStatement psMaxNumContenu = laConnexion.prepareStatement("SELECT MAX(idcont) as numMax FROM CONTENU");
         ResultSet rsMaxNumContenu = psMaxNumContenu.executeQuery();
         PreparedStatement psNomExistant = laConnexion.prepareStatement("SELECT nomboite FROM BOITE");
         ResultSet rsNomExistant = psNomExistant.executeQuery();
@@ -133,19 +133,43 @@ public class Catalogue {
         ps.setInt(3, annee);
         ps.setInt(4, idTheme);
         ps.executeUpdate();
-        PreparedStatement psMaxNumContenu = laConnexion.prepareStatement("SELECT MAX(SUBSTR(idcont, 1, INSTR(idcont, '-') - 1)) as numMax FROM CONTENU");
+        PreparedStatement psMaxNumContenu = laConnexion.prepareStatement("SELECT MAX(idcont) as numMax FROM CONTENU");
         ResultSet rsMaxNumContenu = psMaxNumContenu.executeQuery();
         rsMaxNumContenu.next();
-        ps = this.laConnexion.prepareStatement("INSERT INTO CONTENU (idcont, version, numboite, idfig) VALUES(?, 1, ?, NULL");
+        ps = this.laConnexion.prepareStatement("INSERT INTO CONTENU (idcont, version, numboite, idfig) VALUES(?, 1, ?, NULL)");
         ps.setInt(1,rsMaxNumContenu.getInt("numMax")+1);
         ps.setString(2, numBoite);
         ps.executeUpdate();
-        Contenu contenu = new Contenu(rsMaxNumContenu.getInt("numMax")+1, 1, new HashSet<>(), new HashMap<>(), new HashMap<>(), null, null)
+        Contenu contenu = new Contenu(rsMaxNumContenu.getInt("numMax")+1, 1, new HashSet<>(), new HashMap<>(), new HashMap<>(), null, null);
         Boite boite = new Boite(numBoite, nomBoite, annee, 0, this.gthemes.getTheme(idTheme), contenu);
         contenu.setBoiteRattache(boite);
         this.gboites.ajouterBoite(boite);
 
     }
+
+    public void ajouterNouvellePieceEtCategorie(String nomPiece, int idCat) throws SQLException{
+        PreparedStatement psMaxNumPiece = laConnexion.prepareStatement("SELECT MAX(numpiece) as numMax FROM PIECE");
+        ResultSet rsMaxNumPiece = psMaxNumPiece.executeQuery();
+        rsMaxNumPiece.next();
+        PreparedStatement ps = laConnexion.prepareStatement("INSERT INTO PIECE (numpiece, nompiece, idcat) VALUES(?, ?, ?)");
+        ps.setInt(1,rsMaxNumPiece.getInt("numMax")+1);
+        ps.setString(2, nomPiece);
+        ps.setInt(3, idCat);
+        ps.executeUpdate();
+        this.gboites.ajouterPiece(new Piece(nomPiece, nomPiece, this.gboites.getCategorie(idCat)));
+
+    }
+
+    public void ajouterTheme(String nomTheme, int idThemePere) throws SQLException{
+        PreparedStatement psMaxNumTheme = laConnexion.prepareStatement("SELECT MAX(idTheme) as numMax FROM THEME");
+        ResultSet rsMaxNumTheme = psMaxNumTheme.executeQuery();
+        rsMaxNumTheme.next();
+        PreparedStatement ps = laConnexion.prepareStatement("INSERT INTO THEME (idtheme, nomtheme, idtheme_pere) VALUES(?, ?, ?)");
+        ps.setInt(1, rsMaxNumTheme.getInt("numMax")+1);
+        ps.setString(2, nomTheme);
+        ps.setInt(3, idThemePere);
+    }
+
     public void chargerBoiteParTheme(String nomTheme) throws SQLException{
         
         // pour recuperer les informations basique des boites et les informations du theme
@@ -160,7 +184,7 @@ public class Catalogue {
         }
         
     }
-    public void chargerBoiteParPiece(ContenuPiece piece) throws SQLException{
+    public void chargerBoiteParPiece(String numPiece, int idCoul) throws SQLException{
         
         // pour recuperer les informations basique des boites et les informations du theme
         PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
@@ -170,8 +194,25 @@ public class Catalogue {
             "JOIN CONTENU CO ON CO.numboite = B.numboite "+
             "JOIN CONTENIRP CP ON CP.idcont = CO.idcont "+
             "WHERE CP.numpiece = ? AND CP.idcoul = ?");
-        ps.setString(1, piece.getPiece().getNumPiece());
-        ps.setInt(2, piece.getCouleur().getIdCoul());
+        ps.setString(1, numPiece);
+        ps.setInt(2, idCoul);
+        ResultSet rs = ps.executeQuery();
+        while (rs.next()) {
+            this.construireBoite(rs);
+        }
+        
+    }
+    public void chargerBoiteParPiece(String idPiece) throws SQLException{
+        
+        // pour recuperer les informations basique des boites et les informations du theme
+        PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
+            "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
+            "FROM BOITE B "+
+            "JOIN THEME T ON B.idtheme = T.idtheme "+
+            "JOIN CONTENU CO ON CO.numboite = B.numboite "+
+            "JOIN CONTENIRP CP ON CP.idcont = CO.idcont "+
+            "WHERE CP.numpiece = ?");
+        ps.setString(1, idPiece);
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             this.construireBoite(rs);

@@ -56,6 +56,14 @@ public class GestionnaireBoite {
     public void setLesContenusPieces(Set<ContenuPiece> lesContenusPieces){
         this.lesContenusPieces = lesContenusPieces;
     }
+    public Categorie getCategorie(int idCat){
+        for (Categorie categorie : lesCategories){
+            if (categorie.getIdCat() == idCat){
+                return categorie;
+            }
+        }
+        return null;
+    }
     public Set<Piece> getLesPieces() {
         return this.lesPieces;
     }
