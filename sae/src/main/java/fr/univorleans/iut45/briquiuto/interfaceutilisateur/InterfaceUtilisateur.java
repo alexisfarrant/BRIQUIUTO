@@ -237,12 +237,13 @@ public class InterfaceUtilisateur {
             case "1":
 
                 String nom = getMot("Quel est le nom de votre boîte ?");
-                String num = getMot("Quel est le numero de votre boîte ?");
                 int annee = Integer.parseInt(getMot("Quel est l'année de votre boîte ?"));
                 int nbPieces = Integer.parseInt(getMot("Combien de pièces contient votre boîte ?"));
                 String theme = getMot("Quel est le numero de votre theme ?");
                 Theme monTheme = this.monCatalogue.getGestionnaireThemes().getTheme(theme);
-                Boite nouvelleBoite = new Boite(num, nom, annee, nbPieces, monTheme, null);
+                int numBoite = this.monCatalogue.getGestionnaireBoites().getAllBoites().size() + 1;
+                String numBoiteStr = String.valueOf(numBoite);
+                Boite nouvelleBoite = new Boite(numBoiteStr, nom, annee, nbPieces, monTheme, null);
                 this.monCatalogue.getGestionnaireBoites().ajouterBoite(nouvelleBoite);
                 System.out.println("Boîte ajoutée : " + nouvelleBoite);
                 boiteEnMemoire = nouvelleBoite;
@@ -289,29 +290,91 @@ public class InterfaceUtilisateur {
                 System.out.println(boiteEnMemoire);
                 break;
 
-            case "5": // TODO 5: Mettre à jour le contenu d'une boîte
-                if (boiteEnMemoire != null) {
-                    String laPiece = getMot("Quel est le numero de la pièce à ajouter au contenu ?");
-                    Piece piece = null;
-                    for (Piece p : monCatalogue.getGestionnaireBoites().getLesPieces()) {
-                        if (p.getNumPiece().equals(laPiece)) {
-                            piece = p;
-                            break;
+            case "5": // TODO 5: Mettre à jour le contenu d'une boîte (WIP)
+                String action = getMot("Voulez-vous ajouter ou retirer à la boîte ? (ajouter/retirer) : ");
+                String  type = getMot("Voulez-vous agir sur une pièce, une figurine ou une boîte ? (piece/figurine/boite) : ");
+                switch (type) {
+
+                    case "piece":
+                        if (boiteEnMemoire != null) {
+                            String laPiece = getMot("Quel est le numero de la pièce à " + action + " au contenu ?");
+                            Piece piece = null;
+                            for (Piece p : monCatalogue.getGestionnaireBoites().getLesPieces()) {
+                                if (p.getNumPiece().equals(laPiece)) {
+                                    piece = p;
+                                    break;
+                                }
+                            }
+                            if (piece != null) {
+                                if (action.equals("ajouter")) {
+                                    boiteEnMemoire.getContenu().ajouterPiece(piece, 1);
+                                    System.out.println("Pièce ajoutée au contenu de la boîte : " + piece);
+                                } else if (action.equals("retirer")) {
+                                    boiteEnMemoire.getContenu().retirerPiece(piece, 1);
+                                    System.out.println("Pièce retirée du contenu de la boîte : " + piece);
+                                } else {
+                                    System.out.println("Action inconnue.");
+                                }
+                            } else {
+                                System.out.println("Pièce non trouvée.");
+                            }
+                        } else {
+                            System.out.println("Vous n'avez pas pris de boîte.");
                         }
-                    }
-                    if (piece != null) {
-                        boiteEnMemoire.getContenu().ajouterPiece(piece, 1);
-                        System.out.println("Pièce ajoutée au contenu de la boîte : " + piece);
-                    } else {
-                        System.out.println("Pièce non trouvée.");
-                    }
-                } else {
-                    System.out.println("Vous n'avez pas pris de boîte.");
+                        break;
+                    case "figurine":
+                        if (boiteEnMemoire != null) {
+                            String laFigurine = getMot("Quel est le numero de la figurine à " + action + " au contenu ?");
+                            Figurine figurine = null;
+                            for (Figurine f : monCatalogue.getGestionnaireBoites().getLesFigurines()) {
+                                if (f.getIdFig().equals(laFigurine)) {
+                                    figurine = f;
+                                    break;
+                                }
+                            }
+                            if (figurine != null) {
+                                if (action.equals("ajouter")) {
+                                    boiteEnMemoire.getContenu().ajouterFigurine(figurine, 1);
+                                    System.out.println("Figurine ajoutée au contenu de la boîte : " + figurine);
+                                } else if (action.equals("retirer")) {
+                                    boiteEnMemoire.getContenu().retirerFigurine(figurine, 1);
+                                    System.out.println("Figurine retirée du contenu de la boîte : " + figurine);
+                                } else {
+                                    System.out.println("Action inconnue.");
+                                }
+                            } else {
+                                System.out.println("Figurine non trouvée.");
+                            }
+                        } else {
+                            System.out.println("Vous n'avez pas pris de boîte.");
+                        }
+                        break;
+                    case "boite":
+                        if (boiteEnMemoire != null) {
+                            String laBoite = getMot("Quel est le numero de la boîte à " + action + " au contenu ?");
+                            Boite boite = this.monCatalogue.getGestionnaireBoites().getBoiteByNum(laBoite);
+                            if (boite != null) {
+                                if (action.equals("ajouter")) {
+                                    boiteEnMemoire.getContenu().ajouterBoite(boite, 1);
+                                    System.out.println("Boîte ajoutée au contenu de la boîte : " + boite);
+                                } else if (action.equals("retirer")) {
+                                    boiteEnMemoire.getContenu().retirerBoite(boite, 1);
+                                    System.out.println("Boîte retirée du contenu de la boîte : " + boite);
+                                } else {
+                                    System.out.println("Action inconnue.");
+                                }
+                            } else {
+                                System.out.println("Boîte non trouvée.");
+                            }
+                        } else {
+                            System.out.println("Vous n'avez pas pris de boîte.");
+                        }
+                        break;
+
+                default:
+                    System.out.println("Option inconnue.");
                 }
-            break;
-            default:
-                System.out.println("Option inconnue.");
-        }
+            }
     }
 
     public String getRequete(String message) {
