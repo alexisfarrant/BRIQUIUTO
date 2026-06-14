@@ -194,6 +194,13 @@ public class Catalogue {
 
 
     public void composerBoitePersonnalise(String nom, Set<ContenuPiece> pieces) throws SQLException, ExceptionBoiteDejaExistante, ExceptionPiecePasCharger{
+        if (!gboites.isToutesLesPiecesExistante(pieces)){
+        throw new ExceptionPiecePasCharger();
+        }
+        if (!gboites.getBoiteByNom(nom).isEmpty()){
+            throw new ExceptionBoiteDejaExistante();
+        }
+        if (laConnexion == null) return;
         String numBoite = "";
         boolean existe = true;
         while (existe){
