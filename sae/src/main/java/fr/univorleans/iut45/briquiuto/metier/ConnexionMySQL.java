@@ -12,7 +12,7 @@ public class ConnexionMySQL {
 
 	public void connecter(String nomServeur, String nomBase, String nomLogin, String motDePasse) throws SQLException {
 		// si tout s'est bien passé la connexion n'est plus nulle
-		this.mysql=DriverManager.getConnection("jdbc:mysql://"+nomServeur+"/"+nomBase, nomLogin, motDePasse);
+		this.mysql=DriverManager.getConnection("jdbc:mariadb://"+nomServeur+"/"+nomBase, nomLogin, motDePasse);
 		this.connecte=this.mysql!=null;
 
 	}

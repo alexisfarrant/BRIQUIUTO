@@ -1,7 +1,4 @@
-<<<<<<< HEAD
 package fr.univorleans.iut45.briquiuto.metier;
-=======
->>>>>>> devBilal
 import java.util.Objects;
 public class Couleur{
     private int idCoul;
@@ -37,5 +34,9 @@ public class Couleur{
     @Override
     public int hashCode(){
         return Objects.hash(this.idCoul);
+    }
+    @Override
+    public String toString(){
+        return this.nomCoul + " transparent : " + this.transparent;
     }
 }
