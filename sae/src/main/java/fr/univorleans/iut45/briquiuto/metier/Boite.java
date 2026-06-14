@@ -40,6 +40,10 @@ public class Boite {
         return this.nbPieces;
     }
 
+    public void setContenu(Contenu contenu){
+        this.contenu = contenu;
+    }
+
     public boolean isComplete(){ return this.complete;}
 
     public void marquerCompleteIncomplete(){
