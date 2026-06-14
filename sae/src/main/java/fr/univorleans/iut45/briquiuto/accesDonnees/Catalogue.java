@@ -12,6 +12,10 @@ import java.sql.*;
 import java.util.Set;
 import java.util.Map;
 
+/**
+ * Classe principale qui gère le catalogue de boites lego.
+ * Elle fait le lien entre les gestionnaires en mémoire et la BDD.
+ */
 public class Catalogue {
 
     GestionnaireTheme gthemes;
@@ -19,32 +23,52 @@ public class Catalogue {
     ConnexionMySQL laConnexion;
     Statement st;
 
+    /**
+     * Constructeur du catalogue, initialise les gestionnaires.
+     * @param laConnexion la connexion MySQL (peut etre null en mode test)
+     */
     public Catalogue(ConnexionMySQL laConnexion){
         this.gthemes = new GestionnaireTheme();
         this.gboites = new GestionnaireBoite();
         this.laConnexion=laConnexion;
     }
     
+    /** setter pour le gestionnaire de themes (utile pour les tests) */
     public void setGestionnaireThemes(GestionnaireTheme gt) {
-    this.gthemes = gt;
-    }
-    public void setGestionnaireBoites(GestionnaireBoite gb) {
-    this.gboites = gb;
+        this.gthemes = gt;
     }
 
+    /** setter pour le gestionnaire de boites (utile pour les tests) */
+    public void setGestionnaireBoites(GestionnaireBoite gb) {
+        this.gboites = gb;
+    }
+
+    /** @return le gestionnaire de themes */
     public GestionnaireTheme getGestionnaireThemes() {
         return this.gthemes;
     }
 
-
+    /** @return le gestionnaire de boites */
     public GestionnaireBoite getGestionnaireBoites() {
         return this.gboites;
     }
 
+    /**
+     * Retourne les boites du theme donné (sans les sous-themes).
+     * @param theme le theme cherché
+     * @return liste des boites du theme
+     */
     public List<Boite> rechercheBoiteParTheme(Theme theme){
         return this.gboites.getBoitesByTheme(theme);
     }
 
+    /**
+     * Retourne les pieces manquantes d'une boite par rapport
+     * aux pieces que le collectionneur possede déjà.
+     * @param piecesPossedes pieces que l'utilisateur a
+     * @param boite la boite à vérifier
+     * @return liste des pieces manquantes
+     */
     public List<ContenuPiece> getPiecesManquantes(List<ContenuPiece> piecesPossedes, Boite boite){
         Set<ContenuPiece> lesPiecesNecessaires = boite.getContenu().getContenuPieces();
         List<ContenuPiece> piecesManquantes = new ArrayList<>();
@@ -55,10 +79,22 @@ public class Catalogue {
         }
         return piecesManquantes;
     }
+
+    /**
+     * Vérifie si le collectionneur possede toutes les pieces d'une boite.
+     * @param piecesPossedes pieces que l'utilisateur a
+     * @param boite la boite à vérifier
+     * @return true si la boite est complete
+     */
     public boolean estComplete(List<ContenuPiece> piecesPossedes, Boite boite){
         return piecesPossedes.containsAll(boite.getContenu().getContenuPieces());
     }
 
+    /**
+     * Recherche toutes les boites d'un theme et de ses sous-themes.
+     * @param themePrincipal le theme principal
+     * @return liste de toutes les boites du theme et sous-themes
+     */
     public List<Boite> rechercherBoitesParTheme(Theme themePrincipal){
         List<Boite> lesBoites = new ArrayList<>();
         for (Theme theme : this.gthemes.getThemeAndSousThemes(themePrincipal)){
@@ -66,6 +102,12 @@ public class Catalogue {
         }
         return lesBoites;
     }
+
+    /**
+     * Récupère les ContenuPiece correpondant à une map piece/couleur/quantité.
+     * @param lesPieces map avec numpiece -> [idcoul, quantite]
+     * @return set de ContenuPiece correspondants
+     */
     public Set<ContenuPiece> getLesContenusPieces(Map<String, List<Integer>> lesPieces){
         Set<ContenuPiece> lesContenusPieces = new HashSet<>();
         Set<ContenuPiece> toutLesContenusPieces = this.gboites.getLesContenusPieces();
@@ -79,6 +121,13 @@ public class Catalogue {
         return lesContenusPieces;
     }
 
+    /**
+     * Ajoute une figurine au contenu d'une boite (en BDD et en mémoire).
+     * Si la figurine est déjà dans la boite, on incremente juste la quantité.
+     * @param idBoite num de la boite
+     * @param idFig id de la figurine à ajouter
+     * @throws SQLException si pb avec la BDD
+     */
     public void ajoutFigurine(String idBoite, String idFig) throws SQLException{
         PreparedStatement psObtenirNumCont = laConnexion.prepareStatement("SELECT idcont FROM CONTENU WHERE numboite=?");
         psObtenirNumCont.setString(1, idBoite);
@@ -103,7 +152,6 @@ public class Catalogue {
             ps.setString(2, idFig);
             ps.setInt(3, quantiteFigurine);
         }
-        
         ps.executeUpdate();
         PreparedStatement psGetNomFigEtNbParties = laConnexion.prepareStatement("SELECT nomfig, nbparties FROM FIGURINE WHERE idfig=?");
         psGetNomFigEtNbParties.setString(1, idFig);
@@ -112,6 +160,14 @@ public class Catalogue {
         this.gboites.getBoiteByNum(idBoite).getContenu().ajouterFigurine(new Figurine(idFig, rsGetNomFigEtNbParties.getString("nomfig"), rsGetNomFigEtNbParties.getInt("nbparties")), quantiteFigurine);
     }
 
+    /**
+     * Ajoute une piece à une boite (en BDD et en mémoire).
+     * Si la piece existe déjà dans la boite avec la meme couleur, on incremente la quantité.
+     * @param idBoite num de la boite
+     * @param idPiece num de la piece
+     * @param idCoul id de la couleur
+     * @throws SQLException si pb avec la BDD
+     */
     public void ajoutPiece(String idBoite, String idPiece, int idCoul) throws SQLException{
         PreparedStatement psObtenirNumCont = laConnexion.prepareStatement("SELECT idcont FROM CONTENU WHERE numboite=?");
         psObtenirNumCont.setString(1, idBoite);
@@ -156,11 +212,16 @@ public class Catalogue {
                 laCouleur = couleur;
             }
         }
-        
         this.gboites.getBoiteByNum(idBoite).getContenu().ajouterPiece(new Piece(idPiece, rsNomPieceEtCategorie.getString("nompiece"), laCategorie), quantitePiece, laCouleur);
-        
     }
 
+    /**
+     * Ajoute une sous-boite dans une boite (pack).
+     * Si elle est déjà dedans, on incremente la quantité.
+     * @param idBoite la boite principale
+     * @param idBoiteAAjouter la boite à mettre dedans
+     * @throws SQLException si pb BDD
+     */
     public void ajoutSousBoite(String idBoite, String idBoiteAAjouter) throws SQLException{
         PreparedStatement psObtenirNumCont = laConnexion.prepareStatement("SELECT idcont FROM CONTENU WHERE numboite=?");
         psObtenirNumCont.setString(1, idBoite);
@@ -185,14 +246,20 @@ public class Catalogue {
             ps.setString(2, idBoiteAAjouter);
             ps.setInt(3, quantiteBoite);
         }
-        
         ps.executeUpdate();
         this.gboites.getBoiteByNum(idBoite).getContenu().ajouterBoite(this.gboites.getBoiteByNum(idBoiteAAjouter), 1);
-        
-    
     }
 
-
+    /**
+     * Crée une boite personnalisée à partir d'un ensemble de pieces.
+     * Vérifie que toutes les pieces existent et que le nom est pas déjà pris.
+     * Si pas de connexion (mode test), on fait juste l'ajout en mémoire.
+     * @param nom nom de la nouvelle boite
+     * @param pieces les pieces à mettre dedans
+     * @throws ExceptionBoiteDejaExistante si le nom existe déjà
+     * @throws ExceptionPiecePasCharger si une piece n'existe pas dans le catalogue
+     * @throws SQLException si pb BDD
+     */
     public void composerBoitePersonnalise(String nom, Set<ContenuPiece> pieces) throws SQLException, ExceptionBoiteDejaExistante, ExceptionPiecePasCharger{
         if (!gboites.isToutesLesPiecesExistante(pieces)){
             throw new ExceptionPiecePasCharger();
@@ -237,8 +304,16 @@ public class Catalogue {
             psAjoutPiece.setInt(5, piece.getQuantitePiece());
             psAjoutPiece.executeUpdate();
         }
-}
+    }
 
+    /**
+     * Ajoute une nouvelle boite vide dans la BDD et en mémoire.
+     * @param numBoite le num de la boite
+     * @param nomBoite le nom
+     * @param annee l'année de sortie
+     * @param idTheme l'id du theme
+     * @throws SQLException si pb BDD
+     */
     public void ajouterNouvelleBoite(String numBoite, String nomBoite, int annee, int idTheme) throws SQLException{
         PreparedStatement ps = this.laConnexion.prepareStatement("INSERT INTO BOITE (numboite, nomboite, annee, nbpieces, idtheme) VALUES(?, ?, ?, 0, ?)");
         ps.setString(1, numBoite);
@@ -257,9 +332,14 @@ public class Catalogue {
         Boite boite = new Boite(numBoite, nomBoite, annee, 0, this.gthemes.getTheme(idTheme), contenu);
         contenu.setBoiteRattache(boite);
         this.gboites.ajouterBoite(boite);
-
     }
 
+    /**
+     * Ajoute une nouvelle piece dans la BDD et en mémoire avec sa catégorie.
+     * @param nomPiece nom de la piece
+     * @param idCat id de la catégorie
+     * @throws SQLException si pb BDD
+     */
     public void ajouterNouvellePieceEtCategorie(String nomPiece, int idCat) throws SQLException{
         PreparedStatement psMaxNumPiece = laConnexion.prepareStatement("SELECT MAX(numpiece) as numMax FROM PIECE");
         ResultSet rsMaxNumPiece = psMaxNumPiece.executeQuery();
@@ -270,9 +350,14 @@ public class Catalogue {
         ps.setInt(3, idCat);
         ps.executeUpdate();
         this.gboites.ajouterPiece(new Piece(nomPiece, nomPiece, this.gboites.getCategorie(idCat)));
-
     }
 
+    /**
+     * Ajoute un nouveau theme dans la BDD et en mémoire.
+     * @param nomTheme nom du theme
+     * @param idThemePere id du theme parent (0 si c'est un theme principal)
+     * @throws SQLException si pb BDD
+     */
     public void ajouterTheme(String nomTheme, int idThemePere) throws SQLException{
         PreparedStatement psMaxNumTheme = laConnexion.prepareStatement("SELECT MAX(idTheme) as numMax FROM THEME");
         ResultSet rsMaxNumTheme = psMaxNumTheme.executeQuery();
@@ -284,9 +369,12 @@ public class Catalogue {
         this.gthemes.ajouterTheme(new Theme(rsMaxNumTheme.getInt("numMax")+1, nomTheme, idThemePere));
     }
 
+    /**
+     * Charge en mémoire toutes les boites d'un theme donné depuis la BDD.
+     * @param nomTheme le nom du theme
+     * @throws SQLException si pb BDD
+     */
     public void chargerBoiteParTheme(String nomTheme) throws SQLException{
-        
-        // pour recuperer les informations basique des boites et les informations du theme
         PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
             "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
             "FROM BOITE B JOIN THEME T ON B.idtheme = T.idtheme "+
@@ -296,11 +384,15 @@ public class Catalogue {
         while (rs.next()) {
             this.construireBoite(rs);
         }
-        
     }
+
+    /**
+     * Charge en mémoire les boites contenant une piece précise avec une couleur donnée.
+     * @param numPiece num de la piece
+     * @param idCoul id de la couleur
+     * @throws SQLException si pb BDD
+     */
     public void chargerBoiteParPiece(String numPiece, int idCoul) throws SQLException{
-        
-        // pour recuperer les informations basique des boites et les informations du theme
         PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
             "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
             "FROM BOITE B "+
@@ -314,11 +406,14 @@ public class Catalogue {
         while (rs.next()) {
             this.construireBoite(rs);
         }
-        
     }
+
+    /**
+     * Charge en mémoire les boites contenant une piece (toutes couleurs).
+     * @param idPiece num de la piece
+     * @throws SQLException si pb BDD
+     */
     public void chargerBoiteParPiece(String idPiece) throws SQLException{
-        
-        // pour recuperer les informations basique des boites et les informations du theme
         PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
             "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
             "FROM BOITE B "+
@@ -331,12 +426,14 @@ public class Catalogue {
         while (rs.next()) {
             this.construireBoite(rs);
         }
-        
     }
 
+    /**
+     * Charge une boite en mémoire depuis son num.
+     * @param idBoite le num de la boite
+     * @throws SQLException si pb BDD
+     */
     public void chargerBoite(String idBoite) throws SQLException{
-        
-        // pour recuperer les informations basique des boites et les informations du theme
         PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
             "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
             "FROM BOITE B JOIN THEME T ON B.idtheme = T.idtheme "+
@@ -346,20 +443,12 @@ public class Catalogue {
         while (rs.next()) {
             this.construireBoite(rs);
         }
-        
     }
 
-
-
-
-
-    // methode a ne pas changer /!\
+    // methode a ne pas changer \
     private void construireBoite(ResultSet rs) throws SQLException{
-        
         Theme theme = new Theme(rs.getInt("idtheme"), rs.getString("nomtheme"), rs.getInt("idtheme_pere"));
         this.gthemes.ajouterTheme(theme);
-
-        // pour recuperer les informations des pieces de la boite
         PreparedStatement psPieces = this.laConnexion.prepareStatement("SELECT P.numpiece, P.nompiece, "+
             "C.idcat as idcat, C.nomcat as nomcat, "+
             "CL.idcoul as idcoul, CL.nomcoul as nomcoul, CL.RGB as RGB, CL.transparent as transparent, "+
@@ -389,8 +478,6 @@ public class Catalogue {
             this.gboites.ajouterPiece(piece);
         }
         Contenu contenu = new Contenu(idCont, version, lesPieces, new HashMap<>(), new HashMap<>(), null, null);
-            
-        // pour recuperer les figurines contenue dans la boite
         PreparedStatement psFigurines = this.laConnexion.prepareStatement("SELECT F.idfig as idfig, F.nomfig as nomfig, F.nbparties as nbparties, "+
             "CF.quantitef as quantitef "+
             "FROM BOITE B "+
@@ -405,21 +492,6 @@ public class Catalogue {
             contenu.ajouterFigurine(figurine, rsFigurines.getInt("quantitef"));
             this.gboites.ajouterFigurine(figurine);
         }
-
-        /* 
-        (sert a rien pour l'instant une boite ne peut pas avoir de figurine rattaché peut etre voir pour faire une methode pour charger une figurine directement plus tard)
-         (pour recuperer les informations de la figurine rattachée au contenu)
-        PreparedStatement psFigurineRattache = this.laConnexion.prepareStatement("SELECT F.idfig as idfig, F.nomfig as nomfig, F.nbparties as nbparties FROM CONTENU C JOIN FIGURINE F ON C.idfig = F.idfig WHERE numboite = ?");
-        psFigurineRattache.setString(1, rs.getString("numboite"));
-        ResultSet rsFigurineRattache = psFigurineRattache.executeQuery();
-        while (rsFigurineRattache.next()){
-            Figurine figurine = new Figurine(rsFigurineRattache.getString("idfig"), rsFigurineRattache.getString("nomfig"), rsFigurineRattache.getInt("nbparties"));
-            contenu.setFigurineRattache(figurine);
-            this.gboites.ajouterFigurine(figurine);
-        }
-        */
-
-        // pour recuperer les informations des boites contenue dans la boite
         PreparedStatement psBoites = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
             "CB.quantiteb as quantiteb, "+
             "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
@@ -429,22 +501,20 @@ public class Catalogue {
             "WHERE CB.idcont = ?");
         psBoites.setInt(1, idCont);
         ResultSet rsBoites = psBoites.executeQuery();
-
         while (rsBoites.next()){
             Theme themeBoiteContenu = new Theme(rsBoites.getInt("idtheme"), rsBoites.getString("nomtheme"), rsBoites.getInt("idtheme_pere"));
             Boite boiteContenu = new Boite(rsBoites.getString("numboite"), rsBoites.getString("nomboite"), rsBoites.getInt("annee"), rsBoites.getInt("nbpieces"), themeBoiteContenu,null);
             contenu.ajouterBoite(boiteContenu, rsBoites.getInt("quantiteb"));
             this.gboites.ajouterBoite(boiteContenu);
             this.gthemes.ajouterTheme(themeBoiteContenu);
-        } 
+        }
         Boite boite = new Boite(rs.getString("numboite"), rs.getString("nomboite"), rs.getInt("annee"), rs.getInt("nbpieces"), theme,contenu);
         contenu.setBoiteRattache(boite);
         this.gboites.ajouterBoite(boite);
     }
+
+    /** @return string avec le contenu de toutes les boites en mémoire (pour debug) */
     public String getContenuBoitesGestionnaireBoite(){
         return this.gboites.getAllBoites().toString();
     }
-
-
-    
 }
