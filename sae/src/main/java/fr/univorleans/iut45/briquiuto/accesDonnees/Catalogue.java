@@ -59,6 +59,51 @@ public class Catalogue {
         }
         return lesBoites;
     }
+    public Set<ContenuPiece> getLesContenusPieces(Map<String, List<Integer>> lesPieces){
+        Set<ContenuPiece> lesContenusPieces = new HashSet<>();
+        Set<ContenuPiece> toutLesContenusPieces = this.gboites.getLesContenusPieces();
+        for (Map.Entry<String, List<Integer>> entry : lesPieces.entrySet()){
+            for (ContenuPiece contenuPiece : toutLesContenusPieces){
+                if (contenuPiece.getPiece().getNumPiece().equals(entry.getKey()) && contenuPiece.getCouleur().getIdCoul() == entry.getValue().get(0)){
+                    lesContenusPieces.add(new ContenuPiece(false, entry.getValue().get(1), contenuPiece.getPiece(), contenuPiece.getCouleur()));
+                }
+            }
+        }
+        return lesContenusPieces;
+    }
+
+    public void ajoutFigurine(String idBoite, String idFig) throws SQLException{
+        PreparedStatement psObtenirNumCont = laConnexion.prepareStatement("SELECT idcont FROM CONTENU WHERE numboite=?");
+        psObtenirNumCont.setString(1, idBoite);
+        ResultSet rsObtenirNumCont = psObtenirNumCont.executeQuery();
+        rsObtenirNumCont.next();
+        PreparedStatement psGetFigurineExistante = laConnexion.prepareStatement("SELECT quantitef FROM CONTENIRF WHERE idfig=? AND idcont = ?");
+        psGetFigurineExistante.setString(1, idFig);
+        psGetFigurineExistante.setInt(2, rsObtenirNumCont.getInt("idcont"));
+        ResultSet rsGetFigurineExistante = psGetFigurineExistante.executeQuery();
+        int quantiteFigurine = 1;
+        PreparedStatement ps;
+        if (rsGetFigurineExistante.next()){
+            quantiteFigurine += rsGetFigurineExistante.getInt("quantitef");
+            ps = laConnexion.prepareStatement("UPDATE CONTENIRF SET quantitef = ? WHERE idfig = ? AND idcont = ?");
+            ps.setInt(1,quantiteFigurine);
+            ps.setString(2, idFig);
+            ps.setInt(3, rsObtenirNumCont.getInt("idcont"));
+        }
+        else{
+            ps = laConnexion.prepareStatement("INSERT INTO CONTENIRF(idcont, idfig, quantitef) VALUES(?, ?, ?)");
+            ps.setInt(1, rsObtenirNumCont.getInt("idcont"));
+            ps.setString(2, idFig);
+            ps.setInt(3, quantiteFigurine);
+        }
+        
+        ps.executeUpdate();
+        PreparedStatement psGetNomFigEtNbParties = laConnexion.prepareStatement("SELECT nomfig, nbparties FROM FIGURINE WHERE idfig=?");
+        psGetNomFigEtNbParties.setString(1, idFig);
+        ResultSet rsGetNomFigEtNbParties = psGetNomFigEtNbParties.executeQuery();
+        rsGetNomFigEtNbParties.next();
+        this.gboites.getBoiteByNum(idBoite).getContenu().ajouterFigurine(new Figurine(idFig, rsGetNomFigEtNbParties.getString("nomfig"), rsGetNomFigEtNbParties.getInt("nbparties")), quantiteFigurine);
+    }
 
     public void composerBoitePersonnalise(String nom, Set<ContenuPiece> pieces) throws SQLException, ExceptionBoiteDejaExistante, ExceptionPiecePasCharger{
         String numBoite = "";
@@ -168,6 +213,7 @@ public class Catalogue {
         ps.setInt(1, rsMaxNumTheme.getInt("numMax")+1);
         ps.setString(2, nomTheme);
         ps.setInt(3, idThemePere);
+        this.gthemes.ajouterTheme(new Theme(rsMaxNumTheme.getInt("numMax")+1, nomTheme, idThemePere));
     }
 
     public void chargerBoiteParTheme(String nomTheme) throws SQLException{
