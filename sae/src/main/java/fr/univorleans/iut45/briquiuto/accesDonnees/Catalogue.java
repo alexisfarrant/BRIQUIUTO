@@ -200,6 +200,12 @@ public class Catalogue {
         if (!gboites.getBoiteByNom(nom).isEmpty()){
             throw new ExceptionBoiteDejaExistante();
         }
+        String numBoite = "PERSO-" + gboites.getAllBoites().size();
+        Contenu contenu = new Contenu(0, 1, new HashSet<>(pieces), new HashMap<>(), new HashMap<>(), null, null);
+        BoitePersonnalisee nouv = new BoitePersonnalisee(numBoite, nom, Year.now().getValue(), pieces.size(), null, contenu);
+        contenu.setBoiteRattache(nouv);
+        this.gboites.ajouterBoite(nouv);
+        if (laConnexion == null) return;
         if (laConnexion == null) return;
         String numBoite = "";
         boolean existe = true;

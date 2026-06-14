@@ -10,6 +10,7 @@ public class GestionnaireTheme{
     }
     public List<Theme> getThemeAndSousThemes(Theme themeOriginal){
         List<Theme> lesThemesEtSousThemes = new ArrayList<>();
+        lesThemesEtSousThemes.add(themeOriginal);
         for (Theme theme : lesThemes){
             if (this.isSousTheme(theme, themeOriginal)){
                 lesThemesEtSousThemes.add(theme);
