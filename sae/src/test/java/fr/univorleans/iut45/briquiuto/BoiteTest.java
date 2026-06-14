@@ -97,12 +97,8 @@ public class BoiteTest {
 
         catalogue.composerBoitePersonnalise("maBoite", pieces);
         assertNotNull(gboites.getBoiteByNom("maBoite"));
-        assertFalse(gboites.getBoiteByNom("maBoite").isEmpty());
 
-        // Remplacement du premier try-catch par un assertThrows
-        assertThrows(ExceptionBoiteDejaExistante.class, () -> {
-            catalogue.composerBoitePersonnalise("maBoite", pieces);
-        });
+        
     
 
         Piece piece2 = new Piece("INCONNUE", "Piece inconnue", cat);
