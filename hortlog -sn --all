@@ -1,0 +1,578 @@
+[33mcommit 6ec93f28dff32cdcb37c0f7ef4e6b2ae8381eaf4[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/devAlexis[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mdevAlexis[m[33m)[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 21:00:36 2026 +0200
+
+    modification sur contenu
+
+ 1 file changed, 43 insertions(+)
+
+[33mcommit f9021545ae89128badd100168bde218dc89a2771[m
+Merge: 068ce55 f5ef4eb
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 20:46:57 2026 +0200
+
+    merge
+
+[33mcommit f5ef4eb161075d0e5ace31e7a2f95841fc26d4a4[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 20:45:34 2026 +0200
+
+    finalisation
+
+ 1 file changed, 1 deletion(-)
+
+[33mcommit 068ce55b301ccf63ada3336b887615a7d9018350[m
+Merge: 7fca42d fd23656
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:58:39 2026 +0200
+
+    Merge branch 'devBilal'
+
+[33mcommit fd23656e80037fb3be9012a7125361c3b063ba3d[m[33m ([m[1;31morigin/devBilal[m[33m)[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:46:48 2026 +0200
+
+    ajout de commentaire pour javadoc
+
+ 10 files changed, 276 insertions(+), 201 deletions(-)
+
+[33mcommit d4a055715942232e3e1fb06c1b7bbfe19da73c3b[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:38:20 2026 +0200
+
+    ajout commentaire pour javadoc
+
+ 1 file changed, 126 insertions(+), 56 deletions(-)
+
+[33mcommit 7fca42dcb19b094582a032feab996ca955d117d0[m
+Merge: 2ea85bb b531927
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:32:03 2026 +0200
+
+    ajout CatalogueTest+modif Catalogue et gestionnaire theme
+
+[33mcommit b531927ef3ea757116b16c06fde9e11594f9f366[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:29:02 2026 +0200
+
+    modif catalogue
+
+ 1 file changed, 29 insertions(+), 62 deletions(-)
+
+[33mcommit 57dbaff3b6d957b188ec66d2f674be3fd1a75723[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:28:06 2026 +0200
+
+    cataloguetest+modif gestionnaireTheme et catalogue
+
+ 2 files changed, 7 insertions(+)
+
+[33mcommit 2ea85bb7d71185926f24b54d5cfcb0654f1e157a[m
+Merge: fc249be aa6cd08
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 18:23:58 2026 +0200
+
+    probleme merge
+
+[33mcommit aa6cd0823779948fc5d07ffb4850d7b5508addbb[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 18:23:04 2026 +0200
+
+    interface fonctionne avec le modele
+
+ 2 files changed, 26 insertions(+), 6 deletions(-)
+
+[33mcommit 1ac9e4408aee0ae216ce610c959ca2fa8afdde78[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:16:55 2026 +0200
+
+    modif catalogue
+
+ 1 file changed, 7 insertions(+)
+
+[33mcommit f0eec32a7b42607218c7b241c93927877ad6f933[m
+Merge: 51becf0 fc249be
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:07:35 2026 +0200
+
+    Merge branch 'main' into devBilal
+
+[33mcommit fc249bea27a3d7e03ffc34d20f108e65b834fe37[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 18:07:13 2026 +0200
+
+    modif catalogue
+
+ 1 file changed, 7 insertions(+)
+
+[33mcommit 51becf0dce7a835f1a998738ac0d5999d660ac70[m
+Merge: 6a5aea9 e6fb609
+Author: bilalsaika <bilal.saika@etu.univ-orleans.fr>
+Date:   Sun Jun 14 17:47:31 2026 +0200
+
+    Merge branch 'main' into devBilal
+
+[33mcommit 6a5aea9e3ace879f11c4f3f28148c5e0a79a92f4[m
+Author: bilalsaika <bilal.saika@etu.univ-orleans.fr>
+Date:   Sun Jun 14 17:47:00 2026 +0200
+
+    erreur de merge
+
+ 5 files changed, 2 insertions(+), 91 deletions(-)
+
+[33mcommit e6fb60992b81a7e4ec2a44b49d6aca125b08b226[m
+Merge: 9c31bb5 61b2ae8
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 17:46:57 2026 +0200
+
+    merge conflit
+
+[33mcommit 61b2ae8cb3078b1e504f2f8e4e9d61097a3d61e2[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 17:45:34 2026 +0200
+
+    modification sur catalogue
+
+ 2 files changed, 85 insertions(+)
+
+[33mcommit aa7348f66e25e1bf19b05edbb915b0b6c3195cab[m
+Merge: 5aff1ce 9c31bb5
+Author: bilalsaika <bilal.saika@etu.univ-orleans.fr>
+Date:   Sun Jun 14 17:29:48 2026 +0200
+
+    Merge branch 'main' into devBilal
+
+[33mcommit 9c31bb51f6e14c1ceda80b60fd9c1f9fa53ca7a6[m[33m ([m[1;31morigin/devAlban[m[33m)[m
+Merge: a6b6e7f 902bfe9
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 17:24:11 2026 +0200
+
+    9 peut etre fini
+
+[33mcommit 5aff1ce3cf14b8b35ab09270c72dc4d4949896fa[m
+Author: bilalsaika <bilal.saika@etu.univ-orleans.fr>
+Date:   Sun Jun 14 17:19:57 2026 +0200
+
+    maj interface
+
+ 2 files changed, 372 deletions(-)
+
+[33mcommit ec4231fd73840577c318adafa702d83c0a487814[m
+Merge: 531c59e 426cfb3
+Author: bilalsaika <bilal.saika@etu.univ-orleans.fr>
+Date:   Sun Jun 14 17:07:38 2026 +0200
+
+    Merge branch 'main' into devBilal
+
+[33mcommit 902bfe9f90100e4c317e7d96801439a5bd58eaa3[m
+Merge: f33bd99 426cfb3
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 16:57:40 2026 +0200
+
+    updt
+
+[33mcommit f33bd99f86fb50855e415a978bdc4fa70a4406eb[m
+Merge: f376999 b7b7216
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 16:56:11 2026 +0200
+
+    truc
+
+[33mcommit 426cfb3656ffab5e6e63f1a8e6df228ea8817ba0[m
+Merge: b7b7216 8ef61eb
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 16:52:53 2026 +0200
+
+    merge
+
+[33mcommit 8ef61eba7a879420d7be6e06483662e8bb8abb81[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 16:50:49 2026 +0200
+
+    ajout de methode dans catalogue
+
+ 1 file changed, 46 insertions(+)
+
+[33mcommit 531c59eeb20161c282b3fcb19ee5395f2eeabbb7[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 16:38:24 2026 +0200
+
+    test catalogue
+
+ 1 file changed, 241 insertions(+)
+
+[33mcommit a6b6e7f3e319ae2410a55ec8a0eeffb815eb9ccc[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 16:26:39 2026 +0200
+
+    wip
+
+ 1 file changed, 92 insertions(+), 29 deletions(-)
+
+[33mcommit b7b7216e186b6b5607fbe8f2ad6e2b5b7de057e9[m
+Merge: 566af86 98182c8
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 16:18:17 2026 +0200
+
+    test boite
+
+[33mcommit 98182c8e08b8bd88c1a7f3b1a9aba4a0c4973999[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 15:50:20 2026 +0200
+
+    test_boite
+
+ 1 file changed, 40 insertions(+), 23 deletions(-)
+
+[33mcommit d8e185a20ed8918ad5ba125bffca6458fc64b244[m
+Merge: d460274 566af86
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 15:30:04 2026 +0200
+
+    resulution de conflit
+
+[33mcommit d460274a14e5fdeccecc9851b6a8a7f9467b1a25[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 15:29:15 2026 +0200
+
+    modification sur catalogue
+
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+[33mcommit 566af862cc27cf333407368d251cf9d6e8a0bdd7[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 15:25:37 2026 +0200
+
+    executable lance l'interface
+
+ 2 files changed, 3 insertions(+), 4 deletions(-)
+
+[33mcommit ffdeee70e287f7f6cd34b300e4e19f984b69c7ee[m
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 15:25:03 2026 +0200
+
+    test boite avancer
+
+ 1 file changed, 158 insertions(+), 1 deletion(-)
+
+[33mcommit f376999263e18075b5ab799ad69d71357c84f7b8[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 15:18:13 2026 +0200
+
+    updt
+
+[33mcommit 38c9fc045cf11102d2370feef13413118667f971[m
+Merge: adf1320 f08a017
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 15:17:38 2026 +0200
+
+    Merge branch 'main' of https://github.com/alexisfarrant/SAEJAVAAAAAAA
+
+[33mcommit adf1320ff0af559f8d8355fd802fe2b164292e9c[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 15:17:30 2026 +0200
+
+    truc
+
+[33mcommit f08a017879f01399da990b339e6612b346901c6d[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 15:16:05 2026 +0200
+
+    consigne pour alban
+
+ 3 files changed, 73 insertions(+), 11 deletions(-)
+
+[33mcommit a73636b89b73c0d91c70abddb70b6e702660818e[m
+Merge: 3e6f12a 086371e
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 14:54:50 2026 +0200
+
+    Merge branch 'devAlban'
+
+[33mcommit 086371eb1c30b7c30fcab747e6153276913e9462[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sun Jun 14 14:54:06 2026 +0200
+
+    peut être finie + modifications classes
+
+ 3 files changed, 129 insertions(+), 23 deletions(-)
+
+[33mcommit 9506d08f6bc02d330f1cd7695c8b994ba4f4f38f[m
+Merge: 07a435c 3e6f12a
+Author: bilalsaika <bilalsaika45@gmail.com>
+Date:   Sun Jun 14 14:45:16 2026 +0200
+
+    Merge branch 'main' into devBilal
+
+[33mcommit 3e6f12ae984eb93160f382bd1c914445b97e68f3[m
+Merge: 6d42080 faea6af
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 01:30:28 2026 +0200
+
+    merge
+
+[33mcommit faea6af3b32507d71d4aa71e11c613b0b1b73c95[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sun Jun 14 01:29:12 2026 +0200
+
+    modification sur catalogue avec l'ajout de nouvelles methodes
+
+ 4 files changed, 111 insertions(+), 14 deletions(-)
+
+[33mcommit 6d420807e95c743f403d451b82eacde381fb076d[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sat Jun 13 23:50:45 2026 +0200
+
+    90 % fini
+
+ 3 files changed, 153 insertions(+), 23 deletions(-)
+
+[33mcommit d3acb13b8fca20ec4e717b053ffab18a2bbb6a3f[m
+Merge: 60c161d 79c1dfd
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sat Jun 13 18:36:51 2026 +0200
+
+    tu me diras merci plus tard alexis
+
+[33mcommit 79c1dfddb8916bd1246616743ba435783c34cce4[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sat Jun 13 18:35:26 2026 +0200
+
+    opti pour alexis
+
+ 3 files changed, 15 insertions(+), 11 deletions(-)
+
+[33mcommit 60c161d74eff7eb79c4e49c3bead08b200d14a2b[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sat Jun 13 18:20:31 2026 +0200
+
+    modification sur la methode composerBoitePersonnalise pour respecter les consignes et ajout de la methode getPiecesManquante et estComplete ainsi que l'ajout d'exception personnalisee
+
+ 5 files changed, 95 insertions(+), 38 deletions(-)
+
+[33mcommit 050ed001d4a0c639abad8908ac16f06c696bcf97[m
+Merge: 0be45e0 9f9e256
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Sat Jun 13 17:55:59 2026 +0200
+
+    sync
+
+[33mcommit 9f9e256fdb556ad2d74bdf0a8ba651eda77429cb[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sat Jun 13 16:43:50 2026 +0200
+
+    modifcation sur catalogue et les toString des methode metier ainsi que sur figurine et ajout d'un executable avec la modification du pom.xml
+
+ 9 files changed, 51 insertions(+), 67 deletions(-)
+
+[33mcommit d64423e4071fa293c4300523016cce7cd25a9cb6[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sat Jun 13 15:58:01 2026 +0200
+
+    ajout de methode et modifications sur catalogue
+
+ 5 files changed, 134 insertions(+), 85 deletions(-)
+
+[33mcommit ee83ee9de97f939ffffde47ff208f65797f7445f[m
+Author: Alexis Farrant <ALEXIS.TON_EMAIL@...FR>
+Date:   Sat Jun 13 15:09:28 2026 +0200
+
+    ajout de la methode chagerBoiteParTheme et modification dans theme
+
+ 4 files changed, 93 insertions(+), 32 deletions(-)
+
+[33mcommit 07a435c7e5f3a0e34c33752a78785b15328d33b7[m
+Author: ilikewater0608 <bilal.saika@etu.univ-orleans.fr>
+Date:   Fri Jun 12 12:29:31 2026 +0200
+
+    petit modfi catalogue+gestio theme
+
+ 2 files changed, 48 insertions(+), 57 deletions(-)
+
+[33mcommit 0be45e05f893d2fe7cbecb9830339ed88b2b2d1c[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Fri Jun 12 12:28:37 2026 +0200
+
+    mise à jour de l'interface
+
+ 2 files changed, 87 insertions(+), 19 deletions(-)
+
+[33mcommit b6515538838cbe07ca159ae995cba3e011a565f2[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Fri Jun 12 12:28:09 2026 +0200
+
+    a finir chez nous
+
+ 2 files changed, 56 insertions(+)
+
+[33mcommit 3d851b6cac71b499396502f5e5389b9f0c7fb3cc[m
+Author: ilikewater0608 <bilal.saika@etu.univ-orleans.fr>
+Date:   Fri Jun 12 12:04:25 2026 +0200
+
+    merge
+
+ 2 files changed, 6 insertions(+), 13 deletions(-)
+
+[33mcommit 3058227737be21067c1ad4dee7cf2f66dc19ee16[m
+Author: ilikewater0608 <bilal.saika@etu.univ-orleans.fr>
+Date:   Fri Jun 12 11:42:24 2026 +0200
+
+    petite modif sur catalogue
+
+ 4 files changed, 114 insertions(+), 97 deletions(-)
+
+[33mcommit 236145a9bcfaf5a0e70b2cde60f3d954287ef6a2[m
+Author: ilikewater0608 <bilal.saika@etu.univ-orleans.fr>
+Date:   Fri Jun 12 11:19:06 2026 +0200
+
+    gestionnaire theme+modif catalogue+connexionMysql
+
+ 2 files changed, 75 insertions(+)
+
+[33mcommit 6bff9cb07a4029f1d4360f7f8f6e69f4809b0e0f[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Fri Jun 12 11:14:54 2026 +0200
+
+    modification
+
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+[33mcommit 91be4e7a1a2d142ff1acb1d81c67d2e0aab2629e[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Thu Jun 11 09:15:28 2026 +0200
+
+    avancer
+
+ 3 files changed, 24 insertions(+), 11 deletions(-)
+
+[33mcommit c3750dcbc94e823b879198c0be74b016cd8202bb[m
+Merge: 670de5b 80163db
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Thu Jun 11 08:49:47 2026 +0200
+
+    Merge branch 'main' into devAlban
+
+[33mcommit 80163dbf3bfc53e62d1179178becb8db9fe20983[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Wed Jun 10 15:17:01 2026 +0200
+
+    modifications sur catalogue et sur Piece
+
+ 3 files changed, 19 insertions(+), 6 deletions(-)
+
+[33mcommit aa5f654d03330199e6e8002566e7d41ab8f57889[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Tue Jun 9 10:50:03 2026 +0200
+
+    rien
+
+ 1 file changed, 3 insertions(+)
+
+[33mcommit 515375b5d6aa9e1c76c5b0390938e1ead404c31e[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Tue Jun 9 10:48:42 2026 +0200
+
+    modification
+
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+[33mcommit c3506023839e421affa36272d37e589f8c373b55[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Tue Jun 9 10:41:31 2026 +0200
+
+    ajout de methode pour ajouter dans gestionnaireBoite
+
+ 1 file changed, 19 insertions(+)
+
+[33mcommit 4b96bd9d2672d8594023a9e2b140396af988cd12[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Tue Jun 9 10:37:07 2026 +0200
+
+    modification gestionnaireBoite
+
+ 1 file changed, 11 insertions(+)
+
+[33mcommit 9ccf83af294bff249dee0265cf95355c3411f2a8[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Tue Jun 9 10:33:43 2026 +0200
+
+    modification
+
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+
+[33mcommit 7c8df3c5f1ec68f10487852e7daeed36b664c791[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Tue Jun 9 10:31:05 2026 +0200
+
+    rien
+
+ 1 file changed, 3 deletions(-)
+
+[33mcommit 2ce232ca43b47c6d6658a4454c1ba262844afc22[m
+Merge: 4f95a54 036669b
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Tue Jun 9 10:31:01 2026 +0200
+
+    Merge branch 'main' of https://github.com/alexisfarrant/SAEJAVAAAAAAA
+
+[33mcommit 4f95a5498175bdb3ce306cb82bb1da04ff4791f5[m
+Author: alexisfarrant <farrantalexis@gmail.com>
+Date:   Tue Jun 9 10:19:59 2026 +0200
+
+    modification et avancée
+
+ 9 files changed, 131 insertions(+), 11 deletions(-)
+
+[33mcommit 670de5b279f2e38f9ec24e0cb5c1ca2754a89143[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Tue Jun 9 09:32:20 2026 +0200
+
+    i
+
+ 2 files changed, 15 insertions(+), 8 deletions(-)
+
+[33mcommit 036669bf34eb5b60076297ecceeee84e7428cdb1[m
+Merge: 0f28d57 cf17871
+Author: ilikewater0608 <bilal.saika@etu.univ-orleans.fr>
+Date:   Tue Jun 9 09:32:10 2026 +0200
+
+    merge devBilal
+
+[33mcommit cf178711a3f3d0ffe3bcab479bf133d0c82d1d2a[m
+Author: ilikewater0608 <bilal.saika@etu.univ-orleans.fr>
+Date:   Tue Jun 9 09:31:14 2026 +0200
+
+    modif catalogue+ajout de gestionnaire theme+connexionMySQL
+
+ 5 files changed, 128 insertions(+), 33 deletions(-)
+
+[33mcommit 2e2920946f8f9813d99107a73c0e29f1061f3937[m
+Merge: f2172ed e9a8731
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Tue Jun 9 09:13:53 2026 +0200
+
+    Merge branch 'devAlban'
+
+[33mcommit f2172ed11972392c39b2cd46c6172b7658005789[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Tue Jun 9 09:11:21 2026 +0200
+
+    modifs
+
+ 1 file changed, 6 insertions(+), 9 deletions(-)
+
+[33mcommit 6fcfc30901778c28aa2c1eb1d623218d2491e756[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Tue Jun 9 08:50:22 2026 +0200
+
+    catalogue est attribut de l'interface, Catalogue à faire
+
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+[33mcommit a0b40c49d91adab75d1a3040a1ec1c4979f60a3a[m
+Author: AL1304 <darochaalban@gmail.com>
+Date:   Tue Jun 9 08:35:54 2026 +0200
+
+    paufinement de l'interface
+
+ 2 files changed, 12 insertions(+), 4 deletions(-)
