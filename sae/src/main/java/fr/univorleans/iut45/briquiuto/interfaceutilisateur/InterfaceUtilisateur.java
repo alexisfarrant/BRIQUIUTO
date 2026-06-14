@@ -189,7 +189,7 @@ public class InterfaceUtilisateur {
                 
                 Set<ContenuPiece> contenusPieces = this.monCatalogue.getLesContenusPieces(lesPieces);
                 
-                monCatalogue.composerBoitePersonnalise(nomBoite, contenusPieces);
+                // monCatalogue.composerBoitePersonnalise(nomBoite, contenusPieces);
                 
             break;
             case "10":
