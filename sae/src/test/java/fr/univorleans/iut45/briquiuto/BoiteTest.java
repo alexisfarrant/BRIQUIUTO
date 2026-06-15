@@ -107,7 +107,6 @@ public class BoiteTest {
         Set<ContenuPiece> pieces2 = new HashSet<>();
         pieces2.add(cp2);
 
-        // Remplacement du second try-catch par un assertThrows
         assertThrows(ExceptionPiecePasCharger.class, () -> {
             catalogue.composerBoitePersonnalise("boiteInvalide", pieces2);
         });
