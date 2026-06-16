@@ -212,6 +212,7 @@ public class Catalogue {
                 laCouleur = couleur;
             }
         }
+        int idPieceInt = Integer.parseInt(idPiece);
         this.gboites.getBoiteByNum(idBoite).getContenu().ajouterPiece(new Piece(idPiece, rsNomPieceEtCategorie.getString("nompiece"), laCategorie), quantitePiece, laCouleur);
     }
 
@@ -372,11 +373,12 @@ public class Catalogue {
         ResultSet rsMaxNumPiece = psMaxNumPiece.executeQuery();
         rsMaxNumPiece.next();
         PreparedStatement ps = laConnexion.prepareStatement("INSERT INTO PIECE (numpiece, nompiece, idcat) VALUES(?, ?, ?)");
-        ps.setInt(1,rsMaxNumPiece.getInt("numMax")+1);
+        int nouveauNumPiece = rsMaxNumPiece.getInt("numMax") + 1;
+        ps.setInt(1,nouveauNumPiece);
         ps.setString(2, nomPiece);
         ps.setInt(3, idCat);
         ps.executeUpdate();
-        this.gboites.ajouterPiece(new Piece(nomPiece, nomPiece, this.gboites.getCategorie(idCat)));
+        this.gboites.ajouterPiece(new Piece(String.valueOf(nouveauNumPiece), nomPiece, this.gboites.getCategorie(idCat)));
     }
 
     /**
