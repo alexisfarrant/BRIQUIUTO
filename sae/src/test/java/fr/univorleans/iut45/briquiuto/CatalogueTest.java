@@ -3,9 +3,12 @@ package fr.univorleans.iut45.briquiuto;
 import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
 import fr.univorleans.iut45.briquiuto.metier.*;
 
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.sql.SQLException;
 import java.util.*;
 
 class CatalogueTest {
@@ -25,9 +28,11 @@ class CatalogueTest {
     private Boite boite2;  
     private Boite boite3;  
 
-    @Test
-    void testRechercherBoitesParTheme() {
-        catalogue = new Catalogue(null);
+    @BeforeEach
+    void connection(){
+        ConnexionMySQL connexion = new ConnexionMySQL();
+        connexion.connecter("servinfo-maria", "LEGO", "o22506000", "o22506000");
+        catalogue = new Catalogue(connexion);
 
         themesw = new Theme(1, "starwars", 0);
         themecw = new Theme(2, "clonewars", 1);   
@@ -52,6 +57,18 @@ class CatalogueTest {
         catalogue.getGestionnaireBoites().ajouterPiece(piece2);
         catalogue.getGestionnaireBoites().ajouterCouleur(rouge);
         catalogue.getGestionnaireBoites().ajouterCouleur(bleu);
+    }
+
+    @AfterAll
+    static void deconnection(){
+        if (connexion.isConnecte()){
+        connexion.close();
+    }
+    }
+
+    @Test
+    void testRechercherBoitesParTheme() throws SQLException, ClassNotFoundException{
+
 
         Set<ContenuPiece> pb1 = new HashSet<ContenuPiece>();
         pb1.add(cp1);
@@ -93,8 +110,7 @@ class CatalogueTest {
     }
 
     @Test
-    void testComposerBoitePersonnalisee() {
-        catalogue = new Catalogue(null);
+    void testComposerBoitePersonnalisee() throws SQLException, ClassNotFoundException{
 
         themesw = new Theme(1, "starwars", 0);
         themecw = new Theme(2, "clonewars", 1);   
@@ -172,9 +188,7 @@ class CatalogueTest {
     }
 
     @Test
-    void testGestionPiecesManquantesEtEtatBoite() {
-        catalogue = new Catalogue(null);
-
+    void testGestionPiecesManquantesEtEtatBoite() throws SQLException, ClassNotFoundException{
         themesw = new Theme(1, "starwars", 0);
         themecw = new Theme(2, "clonewars", 1);   
         themeville = new Theme(3, "ville", 0);
