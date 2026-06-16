@@ -6,7 +6,6 @@ import fr.univorleans.iut45.briquiuto.accesDonnees.GestionnaireTheme;
 import fr.univorleans.iut45.briquiuto.metier.*;
 import fr.univorleans.iut45.briquiuto.exception.*;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -27,10 +26,8 @@ public class BoiteTest {
     private Boite boite3;
 
         @BeforeEach
-    void connection(){
-        connectionMySQL connection = new connectionMySQL();
-        connection.connecter("servinfo-maria", "LEGO", "o22506000", "o22506000");
-        catalogue = new Catalogue(connection);
+    void connection() {
+        catalogue = new Catalogue(null);
         
         gthemes = new GestionnaireTheme();
         gboites = new GestionnaireBoite();
@@ -53,14 +50,6 @@ public class BoiteTest {
         gboites.ajouterBoite(boite2);
         gboites.ajouterBoite(boite3);
     }
-
-    @AfterAll
-    static void deconnection(){
-        if (connection.isConnecte()){
-        connection.close();
-    }
-    }
-
 
     @Test
     void testrechercherBoitesParTheme(){

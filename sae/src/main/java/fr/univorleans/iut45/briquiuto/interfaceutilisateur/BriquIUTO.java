@@ -63,8 +63,6 @@ public class BriquIUTO extends Application {
     public void start(Stage stage) {
         this.stage = stage;
         this.stage.setTitle("Briqu'IUT'O - Gestion de Lego");
-        
-        // Par défaut, on lance l'application sur l'écran de connexion
         this.modeConnexion();
         this.stage.show();
     }
@@ -159,37 +157,132 @@ public class BriquIUTO extends Application {
     // ==========================================
     // VUE 1 : ACCUEIL / CONNEXION / LOGIN VIEW
     // ==========================================
+    /**
+     * Crée l'écran de connexion.
+     * Structure : titre + formulaire d'authentification + boutons d'action
+     */
     private VBox centerConnexion() {
-        VBox v = new VBox(15);
-        v.setAlignment(Pos.CENTER);
-        v.setPadding(new Insets(30));
+        // STEP 1 : Conteneur principal
+        VBox container = new VBox(20);
+        container.setAlignment(Pos.CENTER);
+        container.setPadding(new Insets(50));
+        container.setStyle("-fx-background-color: #f5f5f5;");
 
-        Label title = new Label("Bienvenue, veuillez vous authentifier");
-        title.setFont(Font.font("Arial", 16));
+        // STEP 2 : Titre principal
+        Label title = new Label("Briqu'IUT'O");
+        title.setFont(Font.font("Arial", FontWeight.BOLD, 32));
+        title.setTextFill(Color.web("#333333"));
 
-        txtIdentifiant = new TextField();
-        txtIdentifiant.setPromptText("Identifiant (tapez 'admin' ou autre)");
-        txtIdentifiant.setMaxWidth(250);
+        Label subtitle = new Label("Authentification");
+        subtitle.setFont(Font.font("Arial", 14));
+        subtitle.setTextFill(Color.web("#666666"));
 
-        txtMotDePasse = new PasswordField();
-        txtMotDePasse.setPromptText("Mot de passe");
-        txtMotDePasse.setMaxWidth(250);
+        // STEP 3 : Formulaire d'authentification dans une boîte blanche
+        VBox formSection = creerFormulaireauthentification();
+
+        // STEP 4 : Boutons d'action
+        HBox buttonBox = new HBox(15);
+        buttonBox.setAlignment(Pos.CENTER);
 
         btnSeConnecter = new Button("Se connecter");
-        btnSeConnecter.setStyle("-fx-background-color: #0078D7; -fx-text-fill: white;");
-        // Logique d'aiguillage lors du clic
-        btnSeConnecter.setOnAction(e -> {
-            if (txtIdentifiant.getText().equalsIgnoreCase("admin")) {
-                modeAdministrateur();
-            } else {
-                modeCollectionneur();
-            }
+        btnSeConnecter.setPrefWidth(120);
+        btnSeConnecter.setPrefHeight(40);
+        btnSeConnecter.setStyle("-fx-background-color: #0078D7; -fx-text-fill: white; -fx-font-size: 14; -fx-font-weight: bold;");
+        btnSeConnecter.setOnAction(e -> authentifier());
+
+        Button btnReinitialiser = new Button("Réinitialiser");
+        btnReinitialiser.setPrefWidth(120);
+        btnReinitialiser.setPrefHeight(40);
+        btnReinitialiser.setStyle("-fx-background-color: #6c757d; -fx-text-fill: white; -fx-font-size: 14;");
+        btnReinitialiser.setOnAction(e -> {
+            txtIdentifiant.clear();
+            txtMotDePasse.clear();
         });
 
-        Button btnInscrire = new Button("S'inscrire");
+        buttonBox.getChildren().addAll(btnSeConnecter, btnReinitialiser);
 
-        v.getChildren().addAll(title, txtIdentifiant, txtMotDePasse, btnSeConnecter, btnInscrire);
-        return v;
+        // STEP 5 : Conseil pour tester
+        Label hint = new Label("💡 Astuce : Tapez 'admin' pour l'accès administrateur, sinon collectionneur");
+        hint.setFont(Font.font("Arial", 10));
+        hint.setTextFill(Color.web("#0078D7"));
+
+        // STEP 6 : Assemblage final
+        container.getChildren().addAll(title, subtitle, formSection, buttonBox, hint);
+        return container;
+    }
+
+    /**
+     * Crée le formulaire d'authentification (identifiant + mot de passe)
+     */
+    private VBox creerFormulaireauthentification() {
+        VBox form = new VBox(12);
+        form.setStyle("-fx-border-color: white; -fx-border-width: 1; -fx-background-color: white; -fx-padding: 25;");
+        form.setPrefWidth(300);
+
+        // Identifiant
+        Label lblIdentifiant = new Label("Identifiant :");
+        lblIdentifiant.setStyle("-fx-font-weight: bold;");
+        
+        txtIdentifiant = new TextField();
+        txtIdentifiant.setPromptText("Entrez votre identifiant");
+        txtIdentifiant.setPrefHeight(35);
+
+        // Mot de passe
+        Label lblMotDePasse = new Label("Mot de passe :");
+        lblMotDePasse.setStyle("-fx-font-weight: bold;");
+        
+        txtMotDePasse = new PasswordField();
+        txtMotDePasse.setPromptText("Entrez votre mot de passe");
+        txtMotDePasse.setPrefHeight(35);
+
+        form.getChildren().addAll(
+            lblIdentifiant, txtIdentifiant,
+            lblMotDePasse, txtMotDePasse
+        );
+        return form;
+    }
+
+    /**
+     * Méthode d'authentification
+     * Valide les données et oriente vers la bonne vue
+     */
+    private void authentifier() {
+        String identifiant = txtIdentifiant.getText().trim();
+        String motDePasse = txtMotDePasse.getText().trim();
+
+        // Validation 1 : Vérifier que l'identifiant n'est pas vide
+        if (identifiant.isEmpty()) {
+            afficherAlerte("Erreur", "Veuillez entrer votre identifiant");
+            return;
+        }
+
+        // Validation 2 : Vérifier que le mot de passe n'est pas vide
+        if (motDePasse.isEmpty()) {
+            afficherAlerte("Erreur", "Veuillez entrer votre mot de passe");
+            return;
+        }
+
+        // Logique d'aiguillage selon l'identifiant
+        if (identifiant.equalsIgnoreCase("admin")) {
+            modeAdministrateur();
+        } else {
+            modeCollectionneur();
+        }
+
+        // Nettoyer les champs après connexion
+        txtIdentifiant.clear();
+        txtMotDePasse.clear();
+    }
+
+    /**
+     * Affiche une boîte d'alerte générique
+     */
+    private void afficherAlerte(String titre, String message) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle(titre);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 
