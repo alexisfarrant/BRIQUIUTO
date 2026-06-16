@@ -3,12 +3,10 @@ package fr.univorleans.iut45.briquiuto;
 import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
 import fr.univorleans.iut45.briquiuto.metier.*;
 
-import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.sql.SQLException;
 import java.util.*;
 
 class CatalogueTest {
@@ -29,10 +27,8 @@ class CatalogueTest {
     private Boite boite3;  
 
     @BeforeEach
-    void connection(){
-        ConnexionMySQL connexion = new ConnexionMySQL();
-        connexion.connecter("servinfo-maria", "LEGO", "o22506000", "o22506000");
-        catalogue = new Catalogue(connexion);
+    void connection() {
+        catalogue = new Catalogue(null);
 
         themesw = new Theme(1, "starwars", 0);
         themecw = new Theme(2, "clonewars", 1);   
@@ -59,15 +55,8 @@ class CatalogueTest {
         catalogue.getGestionnaireBoites().ajouterCouleur(bleu);
     }
 
-    @AfterAll
-    static void deconnection(){
-        if (connexion.isConnecte()){
-        connexion.close();
-    }
-    }
-
     @Test
-    void testRechercherBoitesParTheme() throws SQLException, ClassNotFoundException{
+    void testRechercherBoitesParTheme() {
 
 
         Set<ContenuPiece> pb1 = new HashSet<ContenuPiece>();
@@ -110,7 +99,7 @@ class CatalogueTest {
     }
 
     @Test
-    void testComposerBoitePersonnalisee() throws SQLException, ClassNotFoundException{
+    void testComposerBoitePersonnalisee() {
 
         themesw = new Theme(1, "starwars", 0);
         themecw = new Theme(2, "clonewars", 1);   
@@ -188,7 +177,7 @@ class CatalogueTest {
     }
 
     @Test
-    void testGestionPiecesManquantesEtEtatBoite() throws SQLException, ClassNotFoundException{
+    void testGestionPiecesManquantesEtEtatBoite() {
         themesw = new Theme(1, "starwars", 0);
         themecw = new Theme(2, "clonewars", 1);   
         themeville = new Theme(3, "ville", 0);
