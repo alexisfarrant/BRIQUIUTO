@@ -6,6 +6,7 @@ import fr.univorleans.iut45.briquiuto.accesDonnees.GestionnaireTheme;
 import fr.univorleans.iut45.briquiuto.metier.*;
 import fr.univorleans.iut45.briquiuto.exception.*;
 
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,11 +26,14 @@ public class BoiteTest {
     private Boite boite2;
     private Boite boite3;
 
-    @Test
-    void testrechercherBoitesParTheme(){
+        @BeforeEach
+    void connection(){
+        connectionMySQL connection = new connectionMySQL();
+        connection.connecter("servinfo-maria", "LEGO", "o22506000", "o22506000");
+        catalogue = new Catalogue(connection);
+        
         gthemes = new GestionnaireTheme();
         gboites = new GestionnaireBoite();
-        catalogue = new Catalogue(null);
         catalogue.setGestionnaireThemes(gthemes);
         catalogue.setGestionnaireBoites(gboites);
 
@@ -48,7 +52,18 @@ public class BoiteTest {
         gboites.ajouterBoite(boite1);
         gboites.ajouterBoite(boite2);
         gboites.ajouterBoite(boite3);
+    }
 
+    @AfterAll
+    static void deconnection(){
+        if (connection.isConnecte()){
+        connection.close();
+    }
+    }
+
+
+    @Test
+    void testrechercherBoitesParTheme(){
         List<Boite> resultat = catalogue.rechercherBoitesParTheme(themeStarWars);
         assertTrue(resultat.contains(boite1));
         assertTrue(resultat.contains(boite2));
@@ -62,28 +77,6 @@ public class BoiteTest {
 
     @Test
     void testcomposerBoitePersonnalisee() throws Exception {
-        gthemes = new GestionnaireTheme();
-        gboites = new GestionnaireBoite();
-        catalogue = new Catalogue(null);
-        catalogue.setGestionnaireThemes(gthemes);
-        catalogue.setGestionnaireBoites(gboites);
-
-        themeStarWars = new Theme(1, "Star Wars", 0);
-        themeMandalorian = new Theme(2, "Mandalorian", 1);
-        themeNinjago = new Theme(3, "Ninjago", 0);
-
-        gthemes.ajouterTheme(themeStarWars);
-        gthemes.ajouterTheme(themeMandalorian);
-        gthemes.ajouterTheme(themeNinjago);
-
-        boite1 = new Boite("75192", "Millennium Falcon", 2017, 7541, themeStarWars, null);
-        boite2 = new Boite("75283", "Grogu", 2020, 286, themeMandalorian, null);
-        boite3 = new Boite("60314", "Garmadon", 2022, 296, themeNinjago, null);
-
-        gboites.ajouterBoite(boite1);
-        gboites.ajouterBoite(boite2);
-        gboites.ajouterBoite(boite3);
-
         Categorie cat = new Categorie(1, "Brique");
         Piece piece = new Piece("2007", "Brique 2x4", cat);
         Couleur couleur = new Couleur(1, "Rouge", "FF0000", false);
@@ -119,20 +112,6 @@ public class BoiteTest {
 
     @Test
     void testmarquerCompleteIncomplete() {
-        gthemes = new GestionnaireTheme();
-        gboites = new GestionnaireBoite();
-        catalogue = new Catalogue(null);
-        catalogue.setGestionnaireThemes(gthemes);
-        catalogue.setGestionnaireBoites(gboites);
-
-        themeStarWars = new Theme(1, "Star Wars", 0);
-        themeMandalorian = new Theme(2, "Mandalorian", 1);
-        themeNinjago = new Theme(3, "Ninjago", 0);
-
-        gthemes.ajouterTheme(themeStarWars);
-        gthemes.ajouterTheme(themeMandalorian);
-        gthemes.ajouterTheme(themeNinjago);
-
         boite1 = new Boite("75192", "Millennium Falcon", 2017, 7541, themeStarWars, null);
         boite2 = new Boite("75283", "Grogu", 2020, 286, themeMandalorian, null);
         boite3 = new Boite("60314", "Garmadon", 2022, 296, themeNinjago, null);
@@ -150,20 +129,6 @@ public class BoiteTest {
 
     @Test
     void testequals() {
-        gthemes = new GestionnaireTheme();
-        gboites = new GestionnaireBoite();
-        catalogue = new Catalogue(null);
-        catalogue.setGestionnaireThemes(gthemes);
-        catalogue.setGestionnaireBoites(gboites);
-
-        themeStarWars = new Theme(1, "Star Wars", 0);
-        themeMandalorian = new Theme(2, "Mandalorian", 1);
-        themeNinjago = new Theme(3, "Ninjago", 0);
-
-        gthemes.ajouterTheme(themeStarWars);
-        gthemes.ajouterTheme(themeMandalorian);
-        gthemes.ajouterTheme(themeNinjago);
-
         boite1 = new Boite("75192", "Millennium Falcon", 2017, 7541, themeStarWars, null);
         boite2 = new Boite("75283", "Grogu", 2020, 286, themeMandalorian, null);
         boite3 = new Boite("60314", "Garmadon", 2022, 296, themeNinjago, null);
