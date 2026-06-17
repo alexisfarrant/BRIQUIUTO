@@ -1,6 +1,7 @@
 package fr.univorleans.iut45.briquiuto.Controleurs;
 
 
+import fr.univorleans.iut45.briquiuto.interfaceutilisateur.BriquIutO;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Alert;
@@ -17,6 +18,6 @@ public class ControleurBoutonCollection implements EventHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        this.vue.modeCollection();
+        //this.vue.modeCollection();
     }
 }

@@ -5,7 +5,7 @@ import javafx.event.EventHandler;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 
-import fr.univorleans.iut45.briquiuto.metier.ConnexionAppli;
+import fr.univorleans.iut45.briquiuto.accesDonnees.ConnexionAppli;
 import fr.univorleans.iut45.briquiuto.interfaceutilisateur.BriquIutO;
 
 public class ControleurConnexion implements EventHandler<ActionEvent> {
