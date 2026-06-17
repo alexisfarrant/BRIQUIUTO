@@ -429,33 +429,46 @@ public class BriquIutO extends Application {
         VBox vbb = new VBox();
 
         HBox hba = new HBox();
-        TextField nomp = new TextField();
-        nomp.setPromptText("Numéro de la pièce");
-        Spinner<Integer> quantiteSpinner = new Spinner<>(1, 100, 1);
 
-        hba.getChildren().addAll(nomp, quantiteSpinner);
+        TextField nomp = new TextField();
+        nomp.setPromptText("Numéro pièce");
+        nomp.setPrefWidth(120);
+
+        TextField idCoulField = new TextField();
+        idCoulField.setPromptText("ID Couleur");
+        idCoulField.setPrefWidth(80);
+
+        Spinner<Integer> quantiteSpinner = new Spinner<>(1, 100, 1);
+        quantiteSpinner.setPrefWidth(80);
+
+        hba.getChildren().addAll(nomp, idCoulField, quantiteSpinner);
         hba.setSpacing(10);
 
         HBox hbb = new HBox();
         Button bout1 = new Button("Ajouter");
+
         ControleurBoutonAjouterPiece monControleur = new ControleurBoutonAjouterPiece(
             nomp, 
+            idCoulField,
             quantiteSpinner, 
             taMaJ,
             this.monCatalogue
         );
         bout1.setOnAction(monControleur);
-        Button bout2 = new Button("Supprimer");
+        nomp.setOnAction(monControleur);
+        idCoulField.setOnAction(monControleur);
 
+        Button bout2 = new Button("Supprimer");
         ControleurBoutonSupprimerPiece monControleurSupprimer = new ControleurBoutonSupprimerPiece(
             nomp, 
+            idCoulField,
             quantiteSpinner, 
             taMaJ,
             this.monCatalogue
         );
         bout2.setOnAction(monControleurSupprimer);
 
-        hbb.getChildren().addAll(bout1,bout2);
+        hbb.getChildren().addAll(bout1, bout2);
         hbb.setSpacing(10);
 
         vbb.getChildren().addAll(hba,hbb);
