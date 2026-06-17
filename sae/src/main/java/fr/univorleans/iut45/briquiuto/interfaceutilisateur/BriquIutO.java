@@ -48,7 +48,7 @@ public class BriquIutO extends Application {
     public void start(Stage primaryStage) {
         BorderPane root = new BorderPane();
         root.setTop(titre());
-        root.setCenter(pageConnection());
+        root.setCenter(pageAccueil());
         Scene scene = laScene(root);
         primaryStage.setTitle("Briqu'IUT'O");
         primaryStage.setScene(scene);
@@ -60,9 +60,10 @@ public class BriquIutO extends Application {
         BorderPane banniere = this.titre();
         banniere.setStyle("-fx-background-color: lightblue");
         fenetre.setTop(banniere);
-        StackPane pageCo = pageConnection();
-        fenetre.setCenter(pageCo);
-        fenetre.setMargin(pageCo, new Insets(5));
+        GridPane pageAccueil = pageAccueil();
+        //StackPane pageCo = pageConnection();
+        fenetre.setCenter(pageAccueil);
+        //fenetre.setMargin(pageCo, new Insets(5));
         return new Scene(p, 700, 450);
     }  
     private BorderPane titre(){
@@ -111,5 +112,16 @@ public class BriquIutO extends Application {
         p.setMargin(authentification, new Insets(100));
         p.getChildren().add(authentification);
         return p;
+    }
+
+    private GridPane pageAccueil(){
+        GridPane gridPane = new GridPane();
+        VBox accueil = new VBox();
+        Text fonctionnalite = new Text("Fonctionnalités");
+        accueil.getChildren().add(fonctionnalite);
+
+
+        gridPane.getChildren().add(accueil);
+        return gridPane;
     }
 }
