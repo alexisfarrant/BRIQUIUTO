@@ -30,4 +30,4 @@ CREATE TABLE PIECEMANQUANTE (
 
 ALTER TABLE COLLECTION ADD FOREIGN KEY (idutilisateur) REFERENCES UTILISATEUR(identifiant);
 
-INSERT INTO UTILISATEUR(identifiant, motdepasse, role) VALUES('admin', 'adminlego', 'admin');
+INSERT INTO UTILISATEUR(identifiant, motdepasse, role) VALUES('admin', '1179056', 'admin');
