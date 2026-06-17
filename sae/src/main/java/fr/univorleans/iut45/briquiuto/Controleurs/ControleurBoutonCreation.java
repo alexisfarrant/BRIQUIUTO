@@ -9,9 +9,10 @@ import fr.univorleans.iut45.briquiuto.accesDonnees.ConnexionAppli;
 import fr.univorleans.iut45.briquiuto.interfaceutilisateur.BriquIutO;
 
 public class ControleurBoutonCreation implements EventHandler<ActionEvent> {
+
     private BriquIutO vue;
 
-    public ControleurBoutonCreation(BriquIutO vue){
+    public ControleurBoutonCreation( BriquIutO vue){
         this.vue = vue;
     }
 
