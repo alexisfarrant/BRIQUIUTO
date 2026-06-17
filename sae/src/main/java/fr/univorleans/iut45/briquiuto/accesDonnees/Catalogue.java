@@ -57,6 +57,15 @@ public class Catalogue {
         return this.gboites;
     }
 
+    public String getNomPieceByNum(String numPiece){
+        for (Piece piece : this.gboites.getLesPieces()){
+            if (piece.getNumPiece().equals(numPiece)){
+                return piece.getNomPiece();
+            }
+        }
+        return null;
+    }
+
     /**
      * Retourne les boites du theme donné (sans les sous-themes).
      * @param theme le theme cherché
