@@ -476,7 +476,12 @@ public class BriquIutO extends Application {
 
     }
 
-    
+    public GridPane pageImporterPar(String critere){
+        Text parCritere = new Text("Par" + critere);
+        parCritere.setStyle("-fx-font-size: 32px; -fx-font-weight: bold;");
+        accueil.getChildren().add(parCritere);
+        
+    }
 
     public void modeCreerBoite(){
         this.root.setTop(this.titre("Créez votre Boîte", true, false));
