@@ -6,17 +6,20 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Spinner;
+import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
 
 public class ControleurBoutonAjouterPiece implements EventHandler<ActionEvent> {
 
     private TextField textFieldNomPiece;
     private Spinner<Integer> spinnerQuantite;
     private TextArea textAreaLesPieces;
+    private Catalogue catalogue;
 
-    public ControleurBoutonAjouterPiece(TextField textFieldNomPiece, Spinner<Integer> spinnerQuantite, TextArea textAreaLesPieces) {
+    public ControleurBoutonAjouterPiece(TextField textFieldNomPiece, Spinner<Integer> spinnerQuantite, TextArea textAreaLesPieces, Catalogue catalogue) {
         this.textFieldNomPiece = textFieldNomPiece;
         this.spinnerQuantite = spinnerQuantite;
         this.textAreaLesPieces = textAreaLesPieces;
+        this.catalogue = catalogue;
     }
 
     @Override
@@ -41,8 +44,24 @@ public class ControleurBoutonAjouterPiece implements EventHandler<ActionEvent> {
             return;
         }
 
+        if (saisiePiece.length() > 20) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Erreur de saisie");
+            alert.setHeaderText(null);
+            alert.setContentText("Le numéro de la pièce ne peut pas dépasser 20 chiffres.");
+            alert.showAndWait();
+            return;
+        }
+
+        String numPieceFormate = String.format("%20s", saisiePiece).replace(' ', '0');
+
+        String nomPiece = this.catalogue.getNomPieceByNum(numPieceFormate);
+        if (nomPiece == null) {
+            nomPiece = "Nom inconnu";
+        }
+
         int nouvelleQuantite = this.spinnerQuantite.getValue();
-        String prefixeRecherche = "Numéro de la pièce : " + saisiePiece + ", Quantité : ";
+        String prefixeRecherche = "Numéro : " + numPieceFormate + " (" + nomPiece + "), Quantité : ";
         String texteActuel = this.textAreaLesPieces.getText();
         boolean pieceTrouvee = false;
         
