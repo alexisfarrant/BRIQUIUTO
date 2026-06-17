@@ -18,7 +18,7 @@ public class ControleurBoutonAccueil implements EventHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        //this.vue.modeAccueil();
+        this.vue.modeAccueil();
         
     }
 }
