@@ -26,7 +26,10 @@ public class BriquIutO extends Application {
     private Button boutonMenu;
     private TextField tfIdentifiant;
     private PasswordField pfMdp;
-    
+    private Button boutonRecherche;
+    private Button boutonCreerBoite;
+    private Button boutonImporterBoite;
+
     public static void main(String[] args) {
         launch(args);
     }
@@ -52,6 +55,7 @@ public class BriquIutO extends Application {
         Scene scene = laScene(root);
         primaryStage.setTitle("Briqu'IUT'O");
         primaryStage.setScene(scene);
+        primaryStage.setMaximized(true);
         primaryStage.show();
     }
 
@@ -115,13 +119,103 @@ public class BriquIutO extends Application {
     }
 
     private GridPane pageAccueil(){
+        int tailleBoutonImage = 400;
+        int taillePoliceBouton = tailleBoutonImage/8;
+        int espacementLettresOmbres = taillePoliceBouton/8;
+        int paddingBoutons = tailleBoutonImage/2;
+
+        String styleNormal = 
+        "-fx-background-color: transparent; " +
+        "-fx-border-color: black; " +
+        "-fx-border-width: 5px; " +
+        "-fx-border-radius: 5px; " +
+        "-fx-background-radius: 5px; " +
+        "-fx-padding: 0;";
+
+        String styleSurvole = 
+        "-fx-background-color: #f0f0f0; " +
+        "-fx-border-color: #ff8c00; " +
+        "-fx-border-width: 5px; " +
+        "-fx-border-radius: 5px; " +
+        "-fx-background-radius: 5px; " +
+        "-fx-padding: 0;";
+
         GridPane gridPane = new GridPane();
         VBox accueil = new VBox();
         Text fonctionnalite = new Text("Fonctionnalités");
+        fonctionnalite.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
         accueil.getChildren().add(fonctionnalite);
+        HBox choix = new HBox();
 
+
+        // les boutons
+        this.boutonRecherche = new Button();
+        ImageView imgRecherche = new ImageView("file:img/logoRecherche.jpeg");
+        imgRecherche.setFitHeight(tailleBoutonImage);
+        imgRecherche.setFitWidth(tailleBoutonImage);
+        Text texteRecherche = new Text("Recherche");
+        texteRecherche.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        Text texteRecherche2 = new Text("Recherche");
+        texteRecherche2.setStyle("-fx-fill: white; -fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        StackPane.setMargin(texteRecherche, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane.setMargin(texteRecherche2, new javafx.geometry.Insets(tailleBoutonImage/1.7 - espacementLettresOmbres, 0, 0, espacementLettresOmbres));
+        StackPane conteneurBoutonRecherche = new StackPane(imgRecherche, texteRecherche, texteRecherche2);
+        conteneurBoutonRecherche.setAlignment(Pos.CENTER);
+        conteneurBoutonRecherche.setPickOnBounds(true);
+        this.boutonRecherche.setGraphic(conteneurBoutonRecherche);
+        this.boutonRecherche.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonRecherche.setStyle(styleNormal);
+        this.boutonRecherche.setOnMouseEntered(e -> conteneurBoutonRecherche.setStyle(styleSurvole));
+        this.boutonRecherche.setOnMouseExited(e -> conteneurBoutonRecherche.setStyle(styleNormal));
+
+        this.boutonCreerBoite = new Button();
+        ImageView imgCreerBoite = new ImageView("file:img/logoCreerUneBoite.png");
+        imgCreerBoite.setFitHeight(tailleBoutonImage);
+        imgCreerBoite.setFitWidth(tailleBoutonImage/4*5);
+        Text texteCreerBoite = new Text("Créer une boite");
+        texteCreerBoite.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        Text texteCreerBoite2 = new Text("Créer une boite");
+        texteCreerBoite2.setStyle("-fx-fill: white; -fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        StackPane.setMargin(texteCreerBoite, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane.setMargin(texteCreerBoite2, new javafx.geometry.Insets(tailleBoutonImage/1.7 - espacementLettresOmbres, 0, 0, espacementLettresOmbres));
+        StackPane conteneurBoutonCreerBoite = new StackPane(imgCreerBoite, texteCreerBoite, texteCreerBoite2);
+        conteneurBoutonCreerBoite.setAlignment(Pos.CENTER);
+        this.boutonCreerBoite.setGraphic(conteneurBoutonCreerBoite);
+        this.boutonCreerBoite.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonCreerBoite.setStyle(styleNormal);
+        this.boutonCreerBoite.setOnMouseEntered(e -> conteneurBoutonCreerBoite.setStyle(styleSurvole));
+        this.boutonCreerBoite.setOnMouseExited(e -> conteneurBoutonCreerBoite.setStyle(styleNormal));
+
+
+        this.boutonImporterBoite = new Button();
+        ImageView imgImporteBoite = new ImageView("file:img/logoImporterUneBoite.png");
+        imgImporteBoite.setFitHeight(tailleBoutonImage);
+        imgImporteBoite.setFitWidth(tailleBoutonImage);
+        Text texteImporter = new Text("Importer des\nboites");
+        texteImporter.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        texteImporter.setTextAlignment(TextAlignment.CENTER);
+        Text texteImporter2 = new Text("Importer des\nboites");
+        texteImporter2.setStyle("-fx-fill: white; -fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        texteImporter2.setTextAlignment(TextAlignment.CENTER);
+        StackPane.setMargin(texteImporter, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane.setMargin(texteImporter2, new javafx.geometry.Insets(tailleBoutonImage/1.7 - espacementLettresOmbres, 0, 0, espacementLettresOmbres));
+        StackPane conteneurBoutonImporterBoite = new StackPane(imgImporteBoite, texteImporter, texteImporter2);
+        conteneurBoutonImporterBoite.setAlignment(Pos.CENTER);
+        this.boutonImporterBoite.setGraphic(conteneurBoutonImporterBoite);
+        this.boutonImporterBoite.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonImporterBoite.setStyle(styleNormal);
+        this.boutonImporterBoite.setOnMouseEntered(e -> conteneurBoutonImporterBoite.setStyle(styleSurvole));
+        this.boutonImporterBoite.setOnMouseExited(e -> conteneurBoutonImporterBoite.setStyle(styleNormal));
+
+
+        choix.getChildren().addAll(this.boutonRecherche, this.boutonCreerBoite, this.boutonImporterBoite);
+        choix.setAlignment(Pos.CENTER);
+        choix.setSpacing(paddingBoutons);
+        accueil.getChildren().add(choix);
+        
 
         gridPane.getChildren().add(accueil);
+        gridPane.setAlignment(Pos.CENTER);
         return gridPane;
     }
 }
