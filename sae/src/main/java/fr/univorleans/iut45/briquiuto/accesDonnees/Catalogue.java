@@ -26,10 +26,15 @@ public class Catalogue {
      * Constructeur du catalogue, initialise les gestionnaires.
      * @param laConnexion la connexion MySQL (peut etre null en mode test)
      */
-    public Catalogue(ConnexionMySQL laConnexion){
+    public Catalogue(){
+        try {
+            this.laConnexion = new ConnexionMySQL();
+            this.laConnexion.connecter("servinfo-maria", "LEGO", "o22501394","o22501394");
+        } catch (Exception e) {
+            System.out.println("connexion n'a pas pu être effectuée");
+        }
         this.gthemes = new GestionnaireTheme();
         this.gboites = new GestionnaireBoite();
-        this.laConnexion=laConnexion;
     }
     
     /** setter pour le gestionnaire de themes (utile pour les tests) */
