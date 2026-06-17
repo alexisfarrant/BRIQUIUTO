@@ -109,15 +109,36 @@ public class GestionnaireBoite {
     public boolean isToutesLesPiecesExistante(Set<ContenuPiece> lesPieces){
         return this.lesContenusPieces.containsAll(lesPieces);
     }
-    public List<Boite> getBoiteByNom(String nomBoite){
+    public List<Boite> getBoiteByNomLike(String nomBoite){
         List<Boite> resultat = new ArrayList<>();
         for (Boite boite: this.lesBoites){
-            if (boite.getNomBoite().equals(nomBoite)){
+            if (boite.getNomBoite().contains(nomBoite)){
                 resultat.add(boite);
             }
         }
         return resultat;
     }
+    public List<Boite> getBoiteByNbPieces(int nbPieces){
+        List<Boite> resultat = new ArrayList<>();
+        for (Boite boite : this.lesBoites){
+            if (boite.getNbPieces() == nbPieces){
+                resultat.add(boite);
+            }
+        }
+        return resultat;
+    }
+
+    public List<Boite> getBoiteByAnnee(int annee){
+        List<Boite> resultat = new ArrayList<>();
+        for (Boite boite : this.lesBoites){
+            if (boite.getAnnee() == annee){
+                resultat.add(boite);
+            }
+        }
+        return resultat;
+    }
+
+
     public Boite getBoiteByNum(String numBoite){
         for (Boite boite: this.lesBoites){
             if (boite.getNumBoite().equals(numBoite)){
@@ -153,6 +174,27 @@ public class GestionnaireBoite {
         }
         return resultat;
     }
+
+    public List<Boite> getBoitesByNomTheme(String nomTheme){
+        List<Boite> resultat = new ArrayList<>();
+        for (Boite boite: this.lesBoites){
+            if (boite.getTheme().getNomTheme().equals(nomTheme)){
+                resultat.add(boite);
+            }
+        }
+        return resultat;
+    }
+
+    public List<Boite> getBoitesByNomPiece(String nomPiece){
+        List<Boite> resultat = new ArrayList<>();
+        for (Boite boite: this.lesBoites){
+            if (boite.contientPiece(nomPiece)){
+                resultat.add(boite);
+            }
+        }
+        return resultat;
+    }
+
     public List<Boite> getBoitesByTheme(Theme theme){
         List<Boite> resultat = new ArrayList<>();
         for (Boite boite: this.lesBoites){

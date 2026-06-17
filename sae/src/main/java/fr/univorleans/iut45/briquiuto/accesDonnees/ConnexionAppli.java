@@ -68,6 +68,14 @@ public class ConnexionAppli {
         return this.identifiant;
     }
 
+    public void setIdentifiant(String identifiant){
+        this.identifiant = identifiant;
+    }
+
+    public void setRole(String role){
+        this.role = role;
+    }
+
     public String getRole(){
         return this.role;
     }

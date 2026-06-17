@@ -35,6 +35,8 @@ public class Boite {
     /** @return le theme de la boite */
     public Theme getTheme(){ return this.theme; }
 
+    public String getNomTheme(){ return this.theme.getNomTheme();}
+
     /** @return le contenu de la boite */
     public Contenu getContenu(){ return this.contenu; }
 
@@ -47,8 +49,12 @@ public class Boite {
     /** @return l'année de sortie */
     public int getAnnee(){ return this.annee; }
 
+    public String getStrAnnee(){ return this.annee+""; }
+
     /** @return le nb de pieces */
     public int getNbPieces(){ return this.nbPieces; }
+
+    public String getNombrePieces(){ return this.nbPieces+""; }
 
     /** @return true si la boite est complete */
     public boolean isComplete(){ return this.complete; }
@@ -62,6 +68,13 @@ public class Boite {
         }else{
             this.complete = true;
         }
+    }
+
+    public boolean contientPiece(String nomPiece){
+        if (this.contenu != null){
+            return this.contenu.contientPiece(nomPiece);
+        }
+        return false;
     }
 
     @Override

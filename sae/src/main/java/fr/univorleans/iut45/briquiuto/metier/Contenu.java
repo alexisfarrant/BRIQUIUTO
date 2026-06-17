@@ -93,6 +93,17 @@ public class Contenu{
         this.lesPieces.add(contenuPiece);
     }
 
+    public boolean contientPiece(String nomPiece){
+        for (ContenuPiece contenuPiece : this.lesPieces){
+            if (contenuPiece.getPiece().getNomPiece().equals(nomPiece)){
+                return true;
+            }
+        }
+        return false;
+    }
+
+
+
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}

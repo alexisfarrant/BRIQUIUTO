@@ -6,6 +6,7 @@ import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 
@@ -25,26 +26,68 @@ public class ControleurImporter implements EventHandler<ActionEvent> {
     @Override
     public void handle(ActionEvent actionEvent) {
         String parametre = this.vue.getPromptTextParametre();
-        String text = this.vue.getTextParemetre();
+        String text = this.vue.getTextParametre();
+        Boolean bienImportee = false;
         switch (parametre) {
-            case "thème":
+            case "Choisir un nom de thème":
                 try {
                     this.modele.chargerBoiteParTheme(text);
+                    bienImportee = true;
                 } catch (Exception e) {
-                    System.out.println("probleme pour charger les boites");
+                    Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Tentative d'importation échoué");
+                    alert.setHeaderText("Importation échoué");
+                    alert.setContentText("Le thème est mauvais ou n'existe pas");
+                    alert.showAndWait();
                 }
                 break;
-            case "brique":
-                this.vue.modeImporterParBrique();
+            case "Choisir un nom de pièce":
+                try {
+                    this.modele.chargerBoiteParPiece(text);
+                    bienImportee = true;
+                } catch (Exception e) {
+                    Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Tentative d'importation échoué");
+                    alert.setHeaderText("Importation échoué");
+                    alert.setContentText("Le nom de la pièce est mauvais ou la pièce n'existe pas");
+                    alert.showAndWait();
+                }
                 break;
-            case "num":
-                this.vue.modeImporterParNum();
+            case "Choisir un numéro de boite":
+                try {
+                    this.modele.chargerBoite(text);
+                    Alert alert = new Alert(AlertType.INFORMATION);
+                    bienImportee = true;
+                } catch (Exception e) {
+                    Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Tentative d'importation échoué");
+                    alert.setHeaderText("Importation échoué");
+                    alert.setContentText("Le numéro de la boite est mauvais ou la boite n'existe pas");
+                    alert.showAndWait();
+                }
                 break;
-            case "pièce":
-                this.vue.modeImporterParPiece();
+            case "Choisir un nom de pièce ":
+                try {
+                    String nomCoul = this.vue.getTextParametre2();
+                    this.modele.chargerBoiteParPiece(text, nomCoul);
+                    bienImportee = true;
+                } catch (Exception e) {
+                    Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Tentative d'importation échoué");
+                    alert.setHeaderText("Importation échoué");
+                    alert.setContentText("Le nom de la pièce ou de la couleur est mauvais ou n'existe pas");
+                    alert.showAndWait();
+                }
                 break;
             default:
                 break;
+        }
+        if (bienImportee){
+            Alert alert = new Alert(AlertType.INFORMATION);
+            alert.setTitle("Notification d'importation");
+            alert.setHeaderText("Les boites ont bien étés importés");
+            alert.setContentText(this.modele.getGestionnaireBoites().getAllBoites().size()+ " sont chargés");
+            alert.showAndWait();
         }
         this.vue.modeAccueil();
         
