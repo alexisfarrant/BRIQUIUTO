@@ -28,7 +28,7 @@ class CatalogueTest {
 
     @BeforeEach
     void connection() {
-        catalogue = new Catalogue(null);
+        catalogue = new Catalogue();
 
         themesw = new Theme(1, "starwars", 0);
         themecw = new Theme(2, "clonewars", 1);   
