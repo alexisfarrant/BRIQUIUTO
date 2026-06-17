@@ -400,6 +400,42 @@ tableResultats.setStyle(
     return laPage;
     }
 
+    private GridPane pageCreation(){
+        GridPane laPage = new GridPane();
+
+
+        VBox vBoxPrincipale = new VBox();
+
+        TextField nomb = new TextField();
+        nomb.setPromptText("Nom de la boîte");
+
+        HBox mainHBox = new HBox();
+
+        VBox vba = new VBox();
+        Text enTtLis = new Text("Liste pièces");
+        TextArea taMaJ = new TextArea();
+        taMaJ.setEditable(false);
+        vba.getChildren().addAll(enTtLis,taMaJ);
+
+        VBox vbb = new VBox();
+
+        TextField nomp = new TextField();
+        nomp.setPromptText("Numéro de la pièce");
+        HBox hbb = new HBox();
+        Button bout1 = new Button("Ajouter");
+        Button bout2 = new Button("Supprimer");
+
+        hbb.getChildren().addAll(bout1,bout2);
+        vbb.getChildren().addAll(nomp,hbb);
+
+        mainHBox.getChildren().addAll(vba,vbb);
+
+        vBoxPrincipale.getChildren().addAll(nomb,mainHBox);
+
+        laPage.getChildren().add(vBoxPrincipale);
+        return laPage;
+    }
+
     public GridPane pageImporter(){
         return new GridPane();
     }
@@ -414,7 +450,7 @@ tableResultats.setStyle(
     this.pfMdp.clear();
     this.root.setTop(titre("Authentification",false,false));
     this.root.setCenter(pageConnection());
-}
+    }
 
     public void modeAccueil(){
         this.root.setTop(this.titre("Accueil", false, true));
