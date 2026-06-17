@@ -21,19 +21,28 @@ public class ControleurBoutonAjouterPiece implements EventHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        if (this.textFieldNomPiece.getText().trim().isEmpty()) {
+        String saisiePiece = this.textFieldNomPiece.getText().trim();
+
+        if (saisiePiece.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Avertissement");
             alert.setHeaderText(null);
-            alert.setContentText("Veuillez entrer le nom de la pièce.");
+            alert.setContentText("Veuillez entrer le numéro de la pièce.");
             alert.showAndWait();
             return;
         }
 
-        String nomPiece = this.textFieldNomPiece.getText().trim();
+        if (!saisiePiece.matches("\\d+")) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Erreur de saisie");
+            alert.setHeaderText(null);
+            alert.setContentText("Le numéro de la pièce doit être composé uniquement de chiffres.");
+            alert.showAndWait();
+            return;
+        }
+
         int nouvelleQuantite = this.spinnerQuantite.getValue();
-        
-        String prefixeRecherche = "Nom de la pièce : " + nomPiece + ", Quantité : ";
+        String prefixeRecherche = "Numéro de la pièce : " + saisiePiece + ", Quantité : ";
         String texteActuel = this.textAreaLesPieces.getText();
         boolean pieceTrouvee = false;
         
