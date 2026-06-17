@@ -401,7 +401,7 @@ public class BriquIutO extends Application {
 
         HBox hbb = new HBox();
         
-
+    }
 
     public void modeAccueil(){
         this.root.setTop(this.titreAccueil());
