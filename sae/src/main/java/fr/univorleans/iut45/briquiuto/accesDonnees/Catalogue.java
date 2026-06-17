@@ -211,6 +211,7 @@ public class Catalogue {
                 laCouleur = couleur;
             }
         }
+        int idPieceInt = Integer.parseInt(idPiece);
         this.gboites.getBoiteByNum(idBoite).getContenu().ajouterPiece(new Piece(idPiece, rsNomPieceEtCategorie.getString("nompiece"), laCategorie), quantitePiece, laCouleur);
     }
 
@@ -260,75 +261,48 @@ public class Catalogue {
      * @throws SQLException si pb BDD
      */
     public void composerBoitePersonnalise(String nom, Set<ContenuPiece> pieces) throws SQLException, ExceptionBoiteDejaExistante, ExceptionPiecePasCharger{
-        String numBoite = "";
-        boolean existe = true;
-        while (existe){
-            numBoite = java.util.UUID.randomUUID().toString().substring(0, 8) + "-1";
-            PreparedStatement ps = laConnexion.prepareStatement("SELECT COUNT(*) FROM BOITE WHERE numboite = ?");
-            ps.setString(1, numBoite);
-            ResultSet rs = ps.executeQuery();
-            rs.next();
-            existe = rs.getInt(1) > 0;
+        if (!gboites.isToutesLesPiecesExistante(pieces)){
+        throw new ExceptionPiecePasCharger();
         }
+        if (!gboites.getBoiteByNom(nom).isEmpty()){
+            throw new ExceptionBoiteDejaExistante();
+        }
+
+        String numBoite = "PERSO-" + gboites.getAllBoites().size();
+        Contenu contenu = new Contenu(0, 1, new HashSet<>(pieces), new HashMap<>(), new HashMap<>(), null, null);
+        BoitePersonnalisee nouv = new BoitePersonnalisee(numBoite, nom, Year.now().getValue(), pieces.size(), null, contenu);
+        contenu.setBoiteRattache(nouv);
+        this.gboites.ajouterBoite(nouv);
+
+        if (laConnexion == null) return;
+
         PreparedStatement psMaxNumContenu = laConnexion.prepareStatement("SELECT MAX(idcont) as numMax FROM CONTENU");
         ResultSet rsMaxNumContenu = psMaxNumContenu.executeQuery();
-        PreparedStatement psNomExistant = laConnexion.prepareStatement("SELECT nomboite FROM BOITE");
-        ResultSet rsNomExistant = psNomExistant.executeQuery();
-        boolean nomExistant = false;
-        while (rsNomExistant.next()){
-            if (rsNomExistant.getString("nomboite").equals(nom)){
-                nomExistant = true;
-            }
-        }
-        if (!gboites.isToutesLesPiecesExistante(pieces)){
-            throw new ExceptionPiecePasCharger();
-        }
-        if (!nomExistant){
-            PreparedStatement psVerifieTheme = laConnexion.prepareStatement("SELECT idtheme FROM THEME WHERE idtheme=0");
-            ResultSet rsVerifieTheme = psVerifieTheme.executeQuery();
-            if (! rsVerifieTheme.next()){
-                PreparedStatement psAjoutThemePerso = laConnexion.prepareStatement("INSERT INTO THEME (idtheme, nomtheme, idtheme_pere) VALUES (0, 'Personnalise', NULL)");
-                psAjoutThemePerso.executeUpdate();
-            }
-            Set<ContenuPiece> lesPieces = new HashSet<>(pieces);
-            rsMaxNumContenu.next();
-            Contenu contenu = new Contenu(rsMaxNumContenu.getInt("numMax")+1, 1, lesPieces, null, null, null, null);
-            BoitePersonnalisee nouv = new BoitePersonnalisee(numBoite, nom, Year.now().getValue(), pieces.size(), null, contenu);
-            contenu.setBoiteRattache(nouv);
-            this.gboites.ajouterBoite(nouv);
-            PreparedStatement psAjoutBoite = laConnexion.prepareStatement("INSERT INTO BOITE (numboite, nomboite, annee, nbpieces, idtheme) VALUES(?, ?, ?, ?, ?)");
-            psAjoutBoite.setString(1, nouv.getNumBoite());
-            psAjoutBoite.setString(2, nouv.getNomBoite());
-            psAjoutBoite.setInt(3, nouv.getAnnee());
-            psAjoutBoite.setInt(4, nouv.getNbPieces());
-            psAjoutBoite.setNull(5, java.sql.Types.INTEGER);
-            psAjoutBoite.setInt(5, 0);
-            psAjoutBoite.executeUpdate();
-            PreparedStatement psAjoutContenu = laConnexion.prepareStatement("INSERT INTO CONTENU (idcont, version, numboite, idfig) VALUES(?, ?, ?, ?)");
-            psAjoutContenu.setInt(1, contenu.getIdCont());
-            psAjoutContenu.setInt(2, contenu.getVersion());
-            psAjoutContenu.setString(3, nouv.getNumBoite());
-            psAjoutContenu.setNull(4, java.sql.Types.VARCHAR);
-            psAjoutContenu.executeUpdate();
-            PreparedStatement psAjoutPiece = laConnexion.prepareStatement("INSERT INTO CONTENIRP (idcont, numpiece, idcoul, en_supplement, quantitep) VALUES(?, ?, ?, ?, ?)");
+        rsMaxNumContenu.next();
 
-            for (ContenuPiece piece : pieces){
-                psAjoutPiece.setInt(1, contenu.getIdCont());
-                psAjoutPiece.setString(2, piece.getPiece().getNumPiece());
-                psAjoutPiece.setInt(3, piece.getCouleur().getIdCoul());
-                if (piece.isEnSupplement()){
-                    psAjoutPiece.setString(4, "T");
-                }
-                else{
-                    psAjoutPiece.setString(4, "F");
-                }
-                psAjoutPiece.setInt(5, piece.getQuantitePiece());
-                psAjoutPiece.executeUpdate();
-            }
+        PreparedStatement psAjoutBoite = laConnexion.prepareStatement("INSERT INTO BOITE (numboite, nomboite, annee, nbpieces, idtheme) VALUES(?, ?, ?, ?, ?)");
+        psAjoutBoite.setString(1, nouv.getNumBoite());
+        psAjoutBoite.setString(2, nouv.getNomBoite());
+        psAjoutBoite.setInt(3, nouv.getAnnee());
+        psAjoutBoite.setInt(4, nouv.getNbPieces());
+        psAjoutBoite.setNull(5, java.sql.Types.INTEGER);
+        psAjoutBoite.executeUpdate();
 
-        }
-        else{
-            throw new ExceptionBoiteDejaExistante();
+        PreparedStatement psAjoutContenu = laConnexion.prepareStatement("INSERT INTO CONTENU (idcont, version, numboite, idfig) VALUES(?, ?, ?, ?)");
+        psAjoutContenu.setInt(1, rsMaxNumContenu.getInt("numMax")+1);
+        psAjoutContenu.setInt(2, 1);
+        psAjoutContenu.setString(3, nouv.getNumBoite());
+        psAjoutContenu.setNull(4, java.sql.Types.VARCHAR);
+        psAjoutContenu.executeUpdate();
+
+        PreparedStatement psAjoutPiece = laConnexion.prepareStatement("INSERT INTO CONTENIRP (idcont, numpiece, idcoul, en_supplement, quantitep) VALUES(?, ?, ?, ?, ?)");
+        for (ContenuPiece piece : pieces){
+            psAjoutPiece.setInt(1, rsMaxNumContenu.getInt("numMax")+1);
+            psAjoutPiece.setString(2, piece.getPiece().getNumPiece());
+            psAjoutPiece.setInt(3, piece.getCouleur().getIdCoul());
+            psAjoutPiece.setString(4, piece.isEnSupplement() ? "T" : "F");
+            psAjoutPiece.setInt(5, piece.getQuantitePiece());
+            psAjoutPiece.executeUpdate();
         }
     }
     
@@ -372,11 +346,12 @@ public class Catalogue {
         ResultSet rsMaxNumPiece = psMaxNumPiece.executeQuery();
         rsMaxNumPiece.next();
         PreparedStatement ps = laConnexion.prepareStatement("INSERT INTO PIECE (numpiece, nompiece, idcat) VALUES(?, ?, ?)");
-        ps.setInt(1,rsMaxNumPiece.getInt("numMax")+1);
+        int nouveauNumPiece = rsMaxNumPiece.getInt("numMax") + 1;
+        ps.setInt(1,nouveauNumPiece);
         ps.setString(2, nomPiece);
         ps.setInt(3, idCat);
         ps.executeUpdate();
-        this.gboites.ajouterPiece(new Piece(nomPiece, nomPiece, this.gboites.getCategorie(idCat)));
+        this.gboites.ajouterPiece(new Piece(String.valueOf(nouveauNumPiece), nomPiece, this.gboites.getCategorie(idCat)));
     }
 
     /**
