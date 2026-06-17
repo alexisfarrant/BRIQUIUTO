@@ -57,10 +57,10 @@ public class Boite {
      * Bascule l'état de la boite entre complete et incomplete.
      */
     public void marquerCompleteIncomplete(){
-        if (complete){
-            complete = false;
+        if (this.complete){
+            this.complete = false;
         }else{
-            complete = true;
+            this.complete = true;
         }
     }
 
