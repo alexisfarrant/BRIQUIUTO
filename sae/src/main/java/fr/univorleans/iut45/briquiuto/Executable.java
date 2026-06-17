@@ -7,10 +7,7 @@ import javafx.application.Application;
 public class Executable {
     public static void main(String[] args) {
         try {
-            ConnexionMySQL connexion = new ConnexionMySQL();
-            connexion.connecter("servinfo-maria", "LEGO", "o22506000", "o22506000");
-            System.out.println("Connexion réussie !");
-            Catalogue catalogue = new Catalogue(connexion);
+            Catalogue catalogue = new Catalogue();
             Application.launch(BriquIutO.class, args);
         } catch (Exception e) {
             System.out.println("Erreur : " + e.getMessage());
