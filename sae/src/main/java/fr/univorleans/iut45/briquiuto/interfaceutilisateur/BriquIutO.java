@@ -441,10 +441,19 @@ public class BriquIutO extends Application {
         ControleurBoutonAjouterPiece monControleur = new ControleurBoutonAjouterPiece(
             nomp, 
             quantiteSpinner, 
-            taMaJ
+            taMaJ,
+            this.monCatalogue
         );
         bout1.setOnAction(monControleur);
         Button bout2 = new Button("Supprimer");
+
+        ControleurBoutonSupprimerPiece monControleurSupprimer = new ControleurBoutonSupprimerPiece(
+            nomp, 
+            quantiteSpinner, 
+            taMaJ,
+            this.monCatalogue
+        );
+        bout2.setOnAction(monControleurSupprimer);
 
         hbb.getChildren().addAll(bout1,bout2);
         hbb.setSpacing(10);
