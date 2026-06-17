@@ -27,7 +27,7 @@ public class BoiteTest {
 
         @BeforeEach
     void connection() {
-        catalogue = new Catalogue(null);
+        catalogue = new Catalogue();
         
         gthemes = new GestionnaireTheme();
         gboites = new GestionnaireBoite();

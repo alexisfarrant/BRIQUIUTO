@@ -32,6 +32,10 @@ public class BriquIutO extends Application {
     private Button boutonMenu;
     private Button boutonCollection;
     private Button boutonMaison;
+    private Button boutonImporterTheme;
+    private Button boutonImporterBrique;
+    private Button boutonImporterNum;
+    private Button boutonImporterPiece;
     private TextField tfIdentifiant;
     private PasswordField pfMdp;
     private Button boutonRecherche;
@@ -106,6 +110,7 @@ public class BriquIutO extends Application {
         imgLogo.setPreserveRatio(true);
         Label title = new Label(texte);
         title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
+        title.setTextAlignment(TextAlignment.CENTER);
         this.boutonMenu=new Button();
         ImageView imgMenu = new ImageView("file:img/boutonMenu.png");
         this.boutonMenu.setGraphic(imgMenu);
@@ -151,6 +156,7 @@ public class BriquIutO extends Application {
             "-fx-min-height: 40px; -fx-max-height: 40px;" +
             "-fx-padding: 0;"
             );
+            this.boutonMaison.setOnAction(new ControleurBoutonAccueil(this));
             banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMaison, espaceApres, this.boutonMenu);
         }
         else{
@@ -315,6 +321,7 @@ public class BriquIutO extends Application {
         conteneurBoutonImporterBoite.setStyle(styleNormal);
         this.boutonImporterBoite.setOnMouseEntered(e -> conteneurBoutonImporterBoite.setStyle(styleSurvole));
         this.boutonImporterBoite.setOnMouseExited(e -> conteneurBoutonImporterBoite.setStyle(styleNormal));
+        this.boutonImporterBoite.setOnAction(new ControleurBoutonImporterBoite(this));
 
 
         choix.getChildren().addAll(this.boutonRecherche, this.boutonCreerBoite, this.boutonImporterBoite);
@@ -400,12 +407,115 @@ public class BriquIutO extends Application {
         return laPage;
     }
 
-    public GridPane pageImporter(){
-        return new GridPane();
+    public TilePane pageImporter(){
+        TilePane page = new TilePane();
+        page.setPrefColumns(2);
+        page.setPrefRows(2);
+        page.setHgap(40);
+        page.setVgap(40);
+        page.setAlignment(Pos.CENTER);
+        page.setTileAlignment(Pos.CENTER);
+        int tailleBoutonImage = 300;
+        int taillePoliceBouton = tailleBoutonImage/8;
+        int espacementLettresOmbres = taillePoliceBouton/8;
+        int paddingBoutons = tailleBoutonImage/2;
+
+        int largeurCarre = (tailleBoutonImage * 2) + 40 + 300;
+        page.setMaxWidth(largeurCarre);
+
+        String styleNormal = 
+        "-fx-background-color: transparent; " +
+        "-fx-border-color: black; " +
+        "-fx-border-width: 5px; " +
+        "-fx-border-radius: 5px; " +
+        "-fx-background-radius: 5px; " +
+        "-fx-padding: 0;";
+
+        String styleSurvole = 
+        "-fx-background-color: #f0f0f0; " +
+        "-fx-border-color: #ff8c00; " +
+        "-fx-border-width: 5px; " +
+        "-fx-border-radius: 5px; " +
+        "-fx-background-radius: 5px; " +
+        "-fx-padding: 0;";
+
+        // bouton theme
+        this.boutonImporterTheme = new Button();
+        ImageView imgTheme = new ImageView("file:img/logoTheme.png");
+        imgTheme.setFitHeight(tailleBoutonImage);
+        imgTheme.setFitWidth(tailleBoutonImage);
+        Text texteRecherche = new Text("Par thème");
+        texteRecherche.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        StackPane.setMargin(texteRecherche, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane conteneurBoutonImporterTheme = new StackPane(imgTheme, texteRecherche);
+        conteneurBoutonImporterTheme.setAlignment(Pos.CENTER);
+        conteneurBoutonImporterTheme.setPickOnBounds(true);
+        this.boutonImporterTheme.setGraphic(conteneurBoutonImporterTheme);
+        this.boutonImporterTheme.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonImporterTheme.setStyle(styleNormal);
+        this.boutonImporterTheme.setOnMouseEntered(e -> conteneurBoutonImporterTheme.setStyle(styleSurvole));
+        this.boutonImporterTheme.setOnMouseExited(e -> conteneurBoutonImporterTheme.setStyle(styleNormal));
+
+        // bouton brique
+        this.boutonImporterBrique = new Button();
+        ImageView imgBrique = new ImageView("file:img/logoBrique.png");
+        imgBrique.setFitHeight(tailleBoutonImage);
+        imgBrique.setFitWidth(tailleBoutonImage);
+        Text texteBrique = new Text("Par brique");
+        texteBrique.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        StackPane.setMargin(texteBrique, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane conteneurBoutonImporterBrique = new StackPane(imgBrique, texteBrique);
+        conteneurBoutonImporterBrique.setAlignment(Pos.CENTER);
+        conteneurBoutonImporterBrique.setPickOnBounds(true);
+        this.boutonImporterBrique.setGraphic(conteneurBoutonImporterBrique);
+        this.boutonImporterBrique.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonImporterBrique.setStyle(styleNormal);
+        this.boutonImporterBrique.setOnMouseEntered(e -> conteneurBoutonImporterBrique.setStyle(styleSurvole));
+        this.boutonImporterBrique.setOnMouseExited(e -> conteneurBoutonImporterBrique.setStyle(styleNormal));
+
+        // bouton num
+        this.boutonImporterNum = new Button();
+        ImageView imgNum = new ImageView("file:img/logoId.png");
+        imgNum.setFitHeight(tailleBoutonImage);
+        imgNum.setFitWidth(tailleBoutonImage);
+        Text texteNum = new Text("Par num");
+        texteNum.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        StackPane.setMargin(texteNum, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane conteneurBoutonImporterNum = new StackPane(imgNum, texteNum);
+        conteneurBoutonImporterNum.setAlignment(Pos.CENTER);
+        conteneurBoutonImporterNum.setPickOnBounds(true);
+        this.boutonImporterNum.setGraphic(conteneurBoutonImporterNum);
+        this.boutonImporterNum.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonImporterNum.setStyle(styleNormal);
+        this.boutonImporterNum.setOnMouseEntered(e -> conteneurBoutonImporterNum.setStyle(styleSurvole));
+        this.boutonImporterNum.setOnMouseExited(e -> conteneurBoutonImporterNum.setStyle(styleNormal));
+
+        // bouton piece
+        this.boutonImporterPiece = new Button();
+        ImageView imgPiece = new ImageView("file:img/logoPiece.png");
+        imgPiece.setFitHeight(tailleBoutonImage);
+        imgPiece.setFitWidth(tailleBoutonImage);
+        Text textePiece = new Text("Par piece");
+        textePiece.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        StackPane.setMargin(textePiece, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane conteneurBoutonImporterPiece = new StackPane(imgPiece, textePiece);
+        conteneurBoutonImporterPiece.setAlignment(Pos.CENTER);
+        conteneurBoutonImporterPiece.setPickOnBounds(true);
+        this.boutonImporterPiece.setGraphic(conteneurBoutonImporterPiece);
+        this.boutonImporterPiece.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonImporterPiece.setStyle(styleNormal);
+        this.boutonImporterPiece.setOnMouseEntered(e -> conteneurBoutonImporterPiece.setStyle(styleSurvole));
+        this.boutonImporterPiece.setOnMouseExited(e -> conteneurBoutonImporterPiece.setStyle(styleNormal));
+
+        page.getChildren().addAll(this.boutonImporterTheme, this.boutonImporterBrique, this.boutonImporterNum, this.boutonImporterPiece);
+        return page;
+
     }
 
+    
+
     public void modeCreerBoite(){
-        this.root.setTop(this.titre("Créez votre\nBoîte", true, false));
+        this.root.setTop(this.titre("Créez votre Boîte", true, false));
         this.root.setCenter(this.pageCreation());
     }
 
