@@ -36,9 +36,8 @@ public class ConnexionAppli {
     }
     public boolean sinscrire(String identifiant, String motDePasse){
         try{
-            PreparedStatement ps = this.laConnexion.prepareStatement("SELECT role FROM UTILISATEUR WHERE identifiant = ? AND motdepasse = ?");
+            PreparedStatement ps = this.laConnexion.prepareStatement("SELECT role FROM UTILISATEUR WHERE identifiant = ?");
             ps.setString(1, identifiant);
-            ps.setString(2, motDePasse);
             ResultSet rs = ps.executeQuery();
             if (!rs.next()){
                 this.role = "utilisateur";
