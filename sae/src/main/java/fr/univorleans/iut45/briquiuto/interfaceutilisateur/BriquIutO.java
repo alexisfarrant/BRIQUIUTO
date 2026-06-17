@@ -42,6 +42,7 @@ public class BriquIutO extends Application {
     private BorderPane root;
     private GridPane pageAccueil;
     private StackPane pageAuthentification;
+    private Catalogue monCatalogue;
     
     public static void main(String[] args) {
         launch(args);
@@ -291,6 +292,7 @@ public class BriquIutO extends Application {
         conteneurBoutonCreerBoite.setStyle(styleNormal);
         this.boutonCreerBoite.setOnMouseEntered(e -> conteneurBoutonCreerBoite.setStyle(styleSurvole));
         this.boutonCreerBoite.setOnMouseExited(e -> conteneurBoutonCreerBoite.setStyle(styleNormal));
+        this.boutonCreerBoite.setOnAction(new ControleurBoutonCreation(this));
 
 
         this.boutonImporterBoite = new Button();
@@ -348,6 +350,7 @@ public class BriquIutO extends Application {
         nomp.setPromptText("Nom de la pièce");
 
         HBox hbb = new HBox();
+        return laPage;
     }
 
     public GridPane pageImporter(){
