@@ -30,10 +30,15 @@ import java.util.ArrayList;
 
 public class BriquIutO extends Application {
     private Button boutonMenu;
+    private Button boutonCollection;
     private TextField tfIdentifiant;
     private PasswordField pfMdp;
+    private Button boutonRecherche;
+    private Button boutonCreerBoite;
+    private Button boutonImporterBoite;
     private ConnexionAppli connexionAppli;
-    private Stage stage= new Stage();
+    private Stage stage = new Stage();
+    private BorderPane root;
     
     public static void main(String[] args) {
         launch(args);
@@ -50,36 +55,45 @@ public class BriquIutO extends Application {
     @Override
     public void init() {
 
+        this.connexionAppli = new ConnexionAppli();
     }
 
     @Override
-    public void start(Stage stage) {
-        this.stage=stage;
-        BorderPane root = new BorderPane();
-        root.setStyle("-fx-background-color: white;");
-        root.setTop(titre());
-        root.setCenter(pageConnection());
-        Scene scene = laScene(root);
-        stage.setTitle("Briqu'IUT'O");
-        stage.setScene(scene);
-        stage.show();
+    public void start(Stage primaryStage) {
+        this.stage = primaryStage;
+        
+        this.root = new BorderPane();
+        this.root.setStyle("-fx-background-color: white;");
+        
+        this.root.setTop(titreAuthentification());
+        this.root.setCenter(pageConnection()); 
+        
+        Scene scene = new Scene(this.root);
+        
+        primaryStage.setTitle("Briqu'IUT'O");
+        primaryStage.setScene(scene);
+        primaryStage.setMaximized(true);
+        primaryStage.show();
     }
 
     private Scene laScene(Pane p){
         BorderPane fenetre = new BorderPane();
-        HBox banniere = this.titre();
+        HBox banniere = this.titreAuthentification();
+        
         fenetre.setTop(banniere);
-        StackPane pageCo = pageConnection();
-        fenetre.setCenter(pageCo);
-        fenetre.setMargin(pageCo, new Insets(5));
+        //StackPane pageCo = pageConnection();
+        //fenetre.setCenter(pageCo);
+        //fenetre.setMargin(pageCo, new Insets(5));
         return new Scene(p, 700, 450);
+        
     }  
-    private HBox titre() {
+
+    private HBox titreAuthentification() {
     HBox banniere = new HBox();
     banniere.setAlignment(Pos.CENTER_LEFT);
     banniere.setStyle(
         "-fx-background-color: #FCE2A6;" +
-        "-fx-padding: 15px 30px 15px 30px;"
+        "-fx-padding: 50px 30px 50px 30px;"
     );
     ImageView imgLogo = new ImageView("file:img/logo.png");
     imgLogo.setFitHeight(55); 
@@ -102,7 +116,54 @@ public class BriquIutO extends Application {
     HBox.setHgrow(espaceDroite, Priority.ALWAYS);
     banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMenu);
     return banniere;
-}
+    }
+
+    private HBox titreAccueil() {
+        HBox banniere = new HBox();
+        banniere.setAlignment(Pos.CENTER_LEFT);
+        banniere.setStyle(
+        "-fx-background-color: #FCE2A6;" +
+        "-fx-padding: 50px 30px 50px 30px;"
+        );
+        ImageView imgLogo = new ImageView("file:img/logo.png");
+        imgLogo.setFitHeight(55); 
+        imgLogo.setPreserveRatio(true);
+        Label title = new Label("Accueil");
+        title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
+        this.boutonMenu=new Button();
+        ImageView imgMenu = new ImageView("file:img/boutonMenu.png");
+        this.boutonMenu.setGraphic(imgMenu);
+        this.boutonMenu.setStyle(
+        "-fx-background-color: white;" +
+        "-fx-background-radius: 50%;" +
+        "-fx-min-width: 40px; -fx-max-width: 40px;" +
+        "-fx-min-height: 40px; -fx-max-height: 40px;" +
+        "-fx-padding: 0;"
+        );
+        this.boutonCollection=new Button();
+        ImageView imgCollection = new ImageView("file:img/logoCollection.png");
+        imgCollection.setFitHeight(100);
+        imgCollection.setFitWidth(100);
+        this.boutonCollection.setGraphic(imgCollection);
+        this.boutonCollection.setStyle(
+        "-fx-background-color: white;" +
+        "-fx-background-radius: 50%;" +
+        "-fx-min-width: 40px; -fx-max-width: 40px;" +
+        "-fx-min-height: 40px; -fx-max-height: 40px;" +
+        "-fx-padding: 0;"
+        );
+        Region espaceGauche = new Region();
+        Region espaceDroite = new Region();
+        Region espaceApresCollection = new Region();
+        espaceApresCollection.setMinWidth(80);
+        espaceApresCollection.setPrefWidth(80);
+        HBox.setHgrow(espaceGauche, Priority.ALWAYS);
+        HBox.setHgrow(espaceDroite, Priority.ALWAYS);
+        banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonCollection, espaceApresCollection, this.boutonMenu);
+        return banniere;
+        }
+
+    
 
     private StackPane pageConnection(){ //**Saisir des préventions d'alertes+Bouton griser tant que tf pas remplis */
         StackPane p = new StackPane();
@@ -128,7 +189,7 @@ public class BriquIutO extends Application {
         "-fx-border-radius: 25px;"+
         "-fx-padding: 0;"
         );
-        // boutonConnecter.setOnAction(new ControleurConnexion(this.connexionAppli, this));
+        boutonConnecter.setOnAction(new ControleurConnexion(this.connexionAppli, this));
         rep.getChildren().add(inscrire);
         rep.getChildren().add(boutonConnecter);
         authentification.getChildren().add(bienvenue);
@@ -168,13 +229,108 @@ public class BriquIutO extends Application {
     }
 
     private GridPane pageAccueil(){
+        int tailleBoutonImage = 400;
+        int taillePoliceBouton = tailleBoutonImage/8;
+        int espacementLettresOmbres = taillePoliceBouton/8;
+        int paddingBoutons = tailleBoutonImage/2;
+
+        String styleNormal = 
+        "-fx-background-color: transparent; " +
+        "-fx-border-color: black; " +
+        "-fx-border-width: 5px; " +
+        "-fx-border-radius: 5px; " +
+        "-fx-background-radius: 5px; " +
+        "-fx-padding: 0;";
+
+        String styleSurvole = 
+        "-fx-background-color: #f0f0f0; " +
+        "-fx-border-color: #ff8c00; " +
+        "-fx-border-width: 5px; " +
+        "-fx-border-radius: 5px; " +
+        "-fx-background-radius: 5px; " +
+        "-fx-padding: 0;";
+
         GridPane gridPane = new GridPane();
         VBox accueil = new VBox();
         Text fonctionnalite = new Text("Fonctionnalités");
+        fonctionnalite.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
         accueil.getChildren().add(fonctionnalite);
+        HBox choix = new HBox();
 
+
+        // les boutons
+        this.boutonRecherche = new Button();
+        ImageView imgRecherche = new ImageView("file:img/logoRecherche.jpeg");
+        imgRecherche.setFitHeight(tailleBoutonImage);
+        imgRecherche.setFitWidth(tailleBoutonImage);
+        Text texteRecherche = new Text("Recherche");
+        texteRecherche.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        Text texteRecherche2 = new Text("Recherche");
+        texteRecherche2.setStyle("-fx-fill: white; -fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        StackPane.setMargin(texteRecherche, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane.setMargin(texteRecherche2, new javafx.geometry.Insets(tailleBoutonImage/1.7 - espacementLettresOmbres, 0, 0, espacementLettresOmbres));
+        StackPane conteneurBoutonRecherche = new StackPane(imgRecherche, texteRecherche, texteRecherche2);
+        conteneurBoutonRecherche.setAlignment(Pos.CENTER);
+        conteneurBoutonRecherche.setPickOnBounds(true);
+        this.boutonRecherche.setGraphic(conteneurBoutonRecherche);
+        this.boutonRecherche.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonRecherche.setStyle(styleNormal);
+        this.boutonRecherche.setOnMouseEntered(e -> conteneurBoutonRecherche.setStyle(styleSurvole));
+        this.boutonRecherche.setOnMouseExited(e -> conteneurBoutonRecherche.setStyle(styleNormal));
+
+        this.boutonCreerBoite = new Button();
+        ImageView imgCreerBoite = new ImageView("file:img/logoCreerUneBoite.png");
+        imgCreerBoite.setFitHeight(tailleBoutonImage);
+        imgCreerBoite.setFitWidth(tailleBoutonImage/4*5);
+        Text texteCreerBoite = new Text("Créer une boite");
+        texteCreerBoite.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        Text texteCreerBoite2 = new Text("Créer une boite");
+        texteCreerBoite2.setStyle("-fx-fill: white; -fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        StackPane.setMargin(texteCreerBoite, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane.setMargin(texteCreerBoite2, new javafx.geometry.Insets(tailleBoutonImage/1.7 - espacementLettresOmbres, 0, 0, espacementLettresOmbres));
+        StackPane conteneurBoutonCreerBoite = new StackPane(imgCreerBoite, texteCreerBoite, texteCreerBoite2);
+        conteneurBoutonCreerBoite.setAlignment(Pos.CENTER);
+        this.boutonCreerBoite.setGraphic(conteneurBoutonCreerBoite);
+        this.boutonCreerBoite.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonCreerBoite.setStyle(styleNormal);
+        this.boutonCreerBoite.setOnMouseEntered(e -> conteneurBoutonCreerBoite.setStyle(styleSurvole));
+        this.boutonCreerBoite.setOnMouseExited(e -> conteneurBoutonCreerBoite.setStyle(styleNormal));
+
+
+        this.boutonImporterBoite = new Button();
+        ImageView imgImporteBoite = new ImageView("file:img/logoImporterUneBoite.png");
+        imgImporteBoite.setFitHeight(tailleBoutonImage);
+        imgImporteBoite.setFitWidth(tailleBoutonImage);
+        Text texteImporter = new Text("Importer des\nboites");
+        texteImporter.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        texteImporter.setTextAlignment(TextAlignment.CENTER);
+        Text texteImporter2 = new Text("Importer des\nboites");
+        texteImporter2.setStyle("-fx-fill: white; -fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
+        texteImporter2.setTextAlignment(TextAlignment.CENTER);
+        StackPane.setMargin(texteImporter, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
+        StackPane.setMargin(texteImporter2, new javafx.geometry.Insets(tailleBoutonImage/1.7 - espacementLettresOmbres, 0, 0, espacementLettresOmbres));
+        StackPane conteneurBoutonImporterBoite = new StackPane(imgImporteBoite, texteImporter, texteImporter2);
+        conteneurBoutonImporterBoite.setAlignment(Pos.CENTER);
+        this.boutonImporterBoite.setGraphic(conteneurBoutonImporterBoite);
+        this.boutonImporterBoite.setStyle("-fx-background-color: transparent; ");
+        conteneurBoutonImporterBoite.setStyle(styleNormal);
+        this.boutonImporterBoite.setOnMouseEntered(e -> conteneurBoutonImporterBoite.setStyle(styleSurvole));
+        this.boutonImporterBoite.setOnMouseExited(e -> conteneurBoutonImporterBoite.setStyle(styleNormal));
+
+
+        choix.getChildren().addAll(this.boutonRecherche, this.boutonCreerBoite, this.boutonImporterBoite);
+        choix.setAlignment(Pos.CENTER);
+        choix.setSpacing(paddingBoutons);
+        accueil.getChildren().add(choix);
+        
 
         gridPane.getChildren().add(accueil);
+        gridPane.setAlignment(Pos.CENTER);
         return gridPane;
+    }
+
+    public void modeAccueil(){
+        this.root.setTop(this.titreAccueil());
+        this.root.setCenter(this.pageAccueil());
     }
 }
