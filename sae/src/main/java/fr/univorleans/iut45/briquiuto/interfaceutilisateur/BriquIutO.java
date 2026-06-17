@@ -31,6 +31,14 @@ public class BriquIutO extends Application {
         launch(args);
     }
 
+    public String getIdentifiant(){
+        return this.tfIdentifiant.getText();
+    }
+
+    public String getMotDePasse(){
+        return this.pfMdp.getText();
+    }
+
     @Override
     public void init() {
 
@@ -40,7 +48,7 @@ public class BriquIutO extends Application {
     public void start(Stage primaryStage) {
         BorderPane root = new BorderPane();
         root.setTop(titre());
-        root.setCenter(pageConnection());
+        root.setCenter(pageAccueil());
         Scene scene = laScene(root);
         primaryStage.setTitle("Briqu'IUT'O");
         primaryStage.setScene(scene);
@@ -52,9 +60,10 @@ public class BriquIutO extends Application {
         BorderPane banniere = this.titre();
         banniere.setStyle("-fx-background-color: lightorange");
         fenetre.setTop(banniere);
-        StackPane pageCo = pageConnection();
-        fenetre.setCenter(pageCo);
-        fenetre.setMargin(pageCo, new Insets(5));
+        GridPane pageAccueil = pageAccueil();
+        //StackPane pageCo = pageConnection();
+        fenetre.setCenter(pageAccueil);
+        //fenetre.setMargin(pageCo, new Insets(5));
         return new Scene(p, 700, 450);
     }  
     private BorderPane titre(){
@@ -75,33 +84,44 @@ public class BriquIutO extends Application {
         Text bienvenue = new Text("Bienvenue, veuillez vous\nauthentifier ");
         bienvenue.maxHeight(500);
         bienvenue.setTextAlignment(TextAlignment.CENTER);
-        TextField id = new TextField();
-        id.setPromptText("Identifiant");
-        PasswordField mdp = new PasswordField();
-        mdp.setPromptText("Mot de passe");
+        this.tfIdentifiant = new TextField();
+        this.tfIdentifiant.setPromptText("Identifiant");
+        this.pfMdp = new PasswordField();
+        this.pfMdp.setPromptText("Mot de passe");
         HBox rep = new HBox(16);
         Button Connecter = new Button("Se connecter");
         Button inscrire = new Button("S'inscrire");
         rep.getChildren().add(inscrire);
         rep.getChildren().add(Connecter);
         authentification.getChildren().add(bienvenue);
-        authentification.getChildren().add(id);
-        authentification.getChildren().add(mdp);
+        authentification.getChildren().add(this.tfIdentifiant);
+        authentification.getChildren().add(this.pfMdp);
         authentification.getChildren().add(rep);
-        mdp.setMaxWidth(200);
-        id.setMaxWidth(200);
-        id.setPrefWidth(200);
-        mdp.setPrefWidth(200);
+        this.pfMdp.setMaxWidth(200);
+        this.tfIdentifiant.setMaxWidth(200);
+        this.tfIdentifiant.setPrefWidth(200);
+        this.pfMdp.setPrefWidth(200);
         Connecter.setPrefWidth(117);
         inscrire.setPrefWidth(117);
         Connecter.setMaxWidth(250);
         inscrire.setMaxWidth(250);
         authentification.setAlignment(Pos.CENTER);
         rep.setAlignment(Pos.CENTER);
-        Connecter.disableProperty().bind(id.textProperty().isEmpty().or(mdp.textProperty().isEmpty()));
-        inscrire.disableProperty().bind(id.textProperty().isEmpty().or(mdp.textProperty().isEmpty()));
+        Connecter.disableProperty().bind(this.tfIdentifiant.textProperty().isEmpty().or(this.pfMdp.textProperty().isEmpty()));
+        inscrire.disableProperty().bind(this.tfIdentifiant.textProperty().isEmpty().or(this.pfMdp.textProperty().isEmpty()));
         p.setMargin(authentification, new Insets(100));
         p.getChildren().add(authentification);
         return p;
+    }
+
+    private GridPane pageAccueil(){
+        GridPane gridPane = new GridPane();
+        VBox accueil = new VBox();
+        Text fonctionnalite = new Text("Fonctionnalités");
+        accueil.getChildren().add(fonctionnalite);
+
+
+        gridPane.getChildren().add(accueil);
+        return gridPane;
     }
 }
