@@ -18,7 +18,7 @@ import javafx.scene.control.ButtonBar.ButtonData ;
 import java.util.List;
 import javax.swing.ButtonGroup;
 
-import fr.univorleans.iut45.briquiuto.Controleurs.ControleurConnexion;
+import fr.univorleans.iut45.briquiuto.Controleurs.*;
 import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
 import fr.univorleans.iut45.briquiuto.accesDonnees.ConnexionAppli;
 
@@ -31,6 +31,7 @@ import java.util.ArrayList;
 public class BriquIutO extends Application {
     private Button boutonMenu;
     private Button boutonCollection;
+    private Button boutonMaison;
     private TextField tfIdentifiant;
     private PasswordField pfMdp;
     private Button boutonRecherche;
@@ -163,6 +164,52 @@ public class BriquIutO extends Application {
         return banniere;
         }
 
+        private HBox titreCreerBoite() {
+        HBox banniere = new HBox();
+        banniere.setAlignment(Pos.CENTER_LEFT);
+        banniere.setStyle(
+        "-fx-background-color: #FCE2A6;" +
+        "-fx-padding: 50px 30px 50px 30px;"
+        );
+        ImageView imgLogo = new ImageView("file:img/logo.png");
+        imgLogo.setFitHeight(55); 
+        imgLogo.setPreserveRatio(true);
+        Label title = new Label("Créez votre\nBoîte");
+        title.setTextAlignment(TextAlignment.CENTER);
+        title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
+        this.boutonMenu=new Button();
+        ImageView imgMenu = new ImageView("file:img/boutonMenu.png");
+        this.boutonMenu.setGraphic(imgMenu);
+        this.boutonMenu.setStyle(
+        "-fx-background-color: white;" +
+        "-fx-background-radius: 50%;" +
+        "-fx-min-width: 40px; -fx-max-width: 40px;" +
+        "-fx-min-height: 40px; -fx-max-height: 40px;" +
+        "-fx-padding: 0;"
+        );
+        this.boutonMaison=new Button();
+        ImageView imgMaison = new ImageView("file:img/logoMaison.png");
+        imgMaison.setFitHeight(100);
+        imgMaison.setFitWidth(100);
+        this.boutonMaison.setGraphic(imgMaison);
+        this.boutonMaison.setStyle(
+        "-fx-background-color: white;" +
+        "-fx-background-radius: 50%;" +
+        "-fx-min-width: 40px; -fx-max-width: 40px;" +
+        "-fx-min-height: 40px; -fx-max-height: 40px;" +
+        "-fx-padding: 0;"
+        );
+        Region espaceGauche = new Region();
+        Region espaceDroite = new Region();
+        Region espaceApresMaison = new Region();
+        espaceApresMaison.setMinWidth(80);
+        espaceApresMaison.setPrefWidth(80);
+        HBox.setHgrow(espaceGauche, Priority.ALWAYS);
+        HBox.setHgrow(espaceDroite, Priority.ALWAYS);
+        banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMaison, espaceApresMaison, this.boutonMenu);
+        return banniere;
+        }
+
     
 
     private StackPane pageConnection(){ //**Saisir des préventions d'alertes+Bouton griser tant que tf pas remplis */
@@ -190,6 +237,7 @@ public class BriquIutO extends Application {
         "-fx-padding: 0;"
         );
         boutonConnecter.setOnAction(new ControleurConnexion(this.connexionAppli, this));
+        inscrire.setOnAction(new ControleurInscription(this.connexionAppli, this));
         rep.getChildren().add(inscrire);
         rep.getChildren().add(boutonConnecter);
         authentification.getChildren().add(bienvenue);
