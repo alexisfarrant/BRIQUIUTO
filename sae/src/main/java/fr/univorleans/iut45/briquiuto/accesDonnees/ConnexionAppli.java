@@ -25,7 +25,7 @@ public class ConnexionAppli {
         try{
             PreparedStatement ps = this.laConnexion.prepareStatement("SELECT role FROM UTILISATEUR WHERE identifiant = ? AND motdepasse = ?");
             ps.setString(1, identifiant);
-            ps.setString(2, motDePasse);
+            ps.setString(2, this.hach(motDePasse));
             ResultSet rs = ps.executeQuery();
             if (rs.next()){
                 this.role = rs.getString("role");
@@ -50,7 +50,7 @@ public class ConnexionAppli {
                 this.identifiant = identifiant;
                 PreparedStatement psInsert = this.laConnexion.prepareStatement("INSERT INTO UTILISATEUR(identifiant, motdepasse, role) VALUES(?, ?, 'utilisateur')");
                 psInsert.setString(1, identifiant);
-                psInsert.setString(2, motDePasse);
+                psInsert.setString(2, this.hach(motDePasse));
                 psInsert.executeUpdate();
                 return true;
             }
@@ -69,5 +69,13 @@ public class ConnexionAppli {
 
     public String getRole(){
         return this.role;
+    }
+
+    public String hach(String motDePasse){
+        long empreinte = 0;
+        for (int i = 0; i < motDePasse.length(); i++) {
+            empreinte += motDePasse.charAt(i) * 1249;
+        }
+        return empreinte + "";
     }
 }
