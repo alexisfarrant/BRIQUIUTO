@@ -597,7 +597,6 @@ public class BriquIutO extends Application {
         accueil.getChildren().add(parCritere);
         gridPane.getChildren().add(accueil);
         return gridPane;
-        
     }
 
     public void modeCreerBoite(){
