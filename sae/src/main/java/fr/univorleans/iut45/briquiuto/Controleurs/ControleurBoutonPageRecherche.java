@@ -8,13 +8,11 @@ import javafx.scene.control.Button;
 import fr.univorleans.iut45.briquiuto.accesDonnees.ConnexionAppli;
 import fr.univorleans.iut45.briquiuto.interfaceutilisateur.BriquIutO;
 
-public class ControleurBoutonRecherche implements EventHandler<ActionEvent> {
+public class ControleurBoutonPageRecherche implements EventHandler<ActionEvent> {
 
-    private ConnexionAppli modele;
     private BriquIutO vue;
 
-    public ControleurBoutonRecherche(ConnexionAppli modele, BriquIutO vue){
-        this.modele = modele;
+    public ControleurBoutonPageRecherche(BriquIutO vue){
         this.vue = vue;
     }
 
