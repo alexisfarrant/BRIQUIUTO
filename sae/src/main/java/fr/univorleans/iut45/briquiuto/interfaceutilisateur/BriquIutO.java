@@ -339,28 +339,64 @@ public class BriquIutO extends Application {
 
         HBox mainHBox = new HBox();
 
-        VBox vba = new VBox();
-        Text enTtLis = new Text("Liste pièces");
+        TitledPane vba = new TitledPane();
+        vba.setText("Liste pièces");
         TextArea taMaJ = new TextArea();
         taMaJ.setEditable(false);
-        vba.getChildren().addAll(enTtLis,taMaJ);
+        vba.setCollapsible(false);
+        vba.setContent(taMaJ);
 
         VBox vbb = new VBox();
 
+        HBox hba = new HBox();
         TextField nomp = new TextField();
         nomp.setPromptText("Numéro de la pièce");
+        Spinner<Integer> quantiteSpinner = new Spinner<>(1, 100, 1);
+
+        hba.getChildren().addAll(nomp, quantiteSpinner);
+        hba.setSpacing(10);
+
         HBox hbb = new HBox();
         Button bout1 = new Button("Ajouter");
+        ControleurBoutonAjouterPiece monControleur = new ControleurBoutonAjouterPiece(
+            nomp, 
+            quantiteSpinner, 
+            taMaJ
+        );
+        bout1.setOnAction(monControleur);
         Button bout2 = new Button("Supprimer");
 
         hbb.getChildren().addAll(bout1,bout2);
-        vbb.getChildren().addAll(nomp,hbb);
+        hbb.setSpacing(10);
+
+        vbb.getChildren().addAll(hba,hbb);
+        vbb.setSpacing(10);
+        vbb.setPadding(new Insets(10));
 
         mainHBox.getChildren().addAll(vba,vbb);
+        mainHBox.setSpacing(10);
+        mainHBox.setPadding(new Insets(10));
 
-        vBoxPrincipale.getChildren().addAll(nomb,mainHBox);
+
+        Button bout3 = new Button("Terminer");
+        bout3.setAlignment(Pos.CENTER);
+
+
+        vBoxPrincipale.getChildren().addAll(nomb,mainHBox,bout3);
+        vBoxPrincipale.setSpacing(10);
+        vBoxPrincipale.setPadding(new Insets(10));
+        vBoxPrincipale.setAlignment(Pos.CENTER);
+        vBoxPrincipale.setMaxHeight(800);
+        vBoxPrincipale.setMaxWidth(1200);
 
         laPage.getChildren().add(vBoxPrincipale);
+        laPage.setAlignment(Pos.TOP_CENTER);
+        laPage.setHgap(10);
+        laPage.setVgap(10);
+        laPage.setPadding(new Insets(10));
+        
+        vBoxPrincipale.setStyle("-fx-background-color: #ffffff; -fx-border-color: #ff8c00; -fx-border-width: 5px; -fx-border-radius: 5px; -fx-background-radius: 5px;");
+
         return laPage;
     }
 
