@@ -40,6 +40,9 @@ public class BriquIutO extends Application {
     private ConnexionAppli connexionAppli;
     private Stage stage = new Stage();
     private BorderPane root;
+    private GridPane pageAccueil;
+    private StackPane pageAuthentification;
+    private Catalogue monCatalogue;
     
     public static void main(String[] args) {
         launch(args);
@@ -57,6 +60,7 @@ public class BriquIutO extends Application {
     public void init() {
 
         this.connexionAppli = new ConnexionAppli();
+        this.monCatalogue = new Catalogue();
     }
 
     @Override
@@ -66,7 +70,7 @@ public class BriquIutO extends Application {
         this.root = new BorderPane();
         this.root.setStyle("-fx-background-color: white;");
         
-        this.root.setTop(titreAuthentification());
+        this.root.setTop(titre("Briqu’IUT’O", false, false));
         this.root.setCenter(pageConnection()); 
         
         Scene scene = new Scene(this.root);
@@ -79,7 +83,7 @@ public class BriquIutO extends Application {
 
     private Scene laScene(Pane p){
         BorderPane fenetre = new BorderPane();
-        HBox banniere = this.titreAuthentification();
+        HBox banniere = this.titre("Briqu’IUT’O", false, false);
         
         fenetre.setTop(banniere);
         //StackPane pageCo = pageConnection();
@@ -89,126 +93,72 @@ public class BriquIutO extends Application {
         
     }  
 
-    private HBox titreAuthentification() {
-    HBox banniere = new HBox();
-    banniere.setAlignment(Pos.CENTER_LEFT);
-    banniere.setStyle(
+    private HBox titre(String texte, boolean isBoutonMaison, boolean isBoutonCollection ) {
+    
+        HBox banniere = new HBox();
+        banniere.setAlignment(Pos.CENTER_LEFT);
+        banniere.setStyle(
         "-fx-background-color: #FCE2A6;" +
         "-fx-padding: 50px 30px 50px 30px;"
-    );
-    ImageView imgLogo = new ImageView("file:img/logo.png");
-    imgLogo.setFitHeight(55); 
-    imgLogo.setPreserveRatio(true);
-    Label title = new Label("Briqu'IUT'O");
-    title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
-    this.boutonMenu=new Button();
-    ImageView imgMenu = new ImageView("file:img/boutonMenu.png");
-    this.boutonMenu.setGraphic(imgMenu);
-    this.boutonMenu.setStyle(
+        );
+        ImageView imgLogo = new ImageView("file:img/logo.png");
+        imgLogo.setFitHeight(55); 
+        imgLogo.setPreserveRatio(true);
+        Label title = new Label(texte);
+        title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
+        this.boutonMenu=new Button();
+        ImageView imgMenu = new ImageView("file:img/boutonMenu.png");
+        this.boutonMenu.setGraphic(imgMenu);
+        this.boutonMenu.setStyle(
         "-fx-background-color: white;" +
         "-fx-background-radius: 50%;" +
         "-fx-min-width: 40px; -fx-max-width: 40px;" +
         "-fx-min-height: 40px; -fx-max-height: 40px;" +
         "-fx-padding: 0;"
-    );
-    Region espaceGauche = new Region();
-    Region espaceDroite = new Region();
-    HBox.setHgrow(espaceGauche, Priority.ALWAYS);
-    HBox.setHgrow(espaceDroite, Priority.ALWAYS);
-    banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMenu);
-    return banniere;
+        );
+        Region espaceGauche = new Region();
+        Region espaceDroite = new Region();
+        Region espaceApres = new Region();
+        espaceApres.setMinWidth(80);
+        espaceApres.setPrefWidth(80);
+        HBox.setHgrow(espaceGauche, Priority.ALWAYS);
+        HBox.setHgrow(espaceDroite, Priority.ALWAYS);
+        if (isBoutonCollection){
+            this.boutonCollection=new Button();
+            ImageView imgCollection = new ImageView("file:img/logoCollection.png");
+            imgCollection.setFitHeight(100);
+            imgCollection.setFitWidth(100);
+            this.boutonCollection.setGraphic(imgCollection);
+            this.boutonCollection.setStyle(
+            "-fx-background-color: white;" +
+            "-fx-background-radius: 50%;" +
+            "-fx-min-width: 40px; -fx-max-width: 40px;" +
+            "-fx-min-height: 40px; -fx-max-height: 40px;" +
+            "-fx-padding: 0;"
+            );
+            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonCollection, espaceApres, this.boutonMenu);
+        }
+        else if (isBoutonMaison){
+            this.boutonMaison=new Button();
+            ImageView imgMaison = new ImageView("file:img/logoMaison.png");
+            imgMaison.setFitHeight(100);
+            imgMaison.setFitWidth(100);
+            this.boutonMaison.setGraphic(imgMaison);
+            this.boutonMaison.setStyle(
+            "-fx-background-color: white;" +
+            "-fx-background-radius: 50%;" +
+            "-fx-min-width: 40px; -fx-max-width: 40px;" +
+            "-fx-min-height: 40px; -fx-max-height: 40px;" +
+            "-fx-padding: 0;"
+            );
+            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMaison, espaceApres, this.boutonMenu);
+        }
+        else{
+            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, espaceApres, this.boutonMenu);
+        }
+        return banniere;
     }
 
-    private HBox titreAccueil() {
-        HBox banniere = new HBox();
-        banniere.setAlignment(Pos.CENTER_LEFT);
-        banniere.setStyle(
-        "-fx-background-color: #FCE2A6;" +
-        "-fx-padding: 50px 30px 50px 30px;"
-        );
-        ImageView imgLogo = new ImageView("file:img/logo.png");
-        imgLogo.setFitHeight(55); 
-        imgLogo.setPreserveRatio(true);
-        Label title = new Label("Accueil");
-        title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
-        this.boutonMenu=new Button();
-        ImageView imgMenu = new ImageView("file:img/boutonMenu.png");
-        this.boutonMenu.setGraphic(imgMenu);
-        this.boutonMenu.setStyle(
-        "-fx-background-color: white;" +
-        "-fx-background-radius: 50%;" +
-        "-fx-min-width: 40px; -fx-max-width: 40px;" +
-        "-fx-min-height: 40px; -fx-max-height: 40px;" +
-        "-fx-padding: 0;"
-        );
-        this.boutonCollection=new Button();
-        ImageView imgCollection = new ImageView("file:img/logoCollection.png");
-        imgCollection.setFitHeight(100);
-        imgCollection.setFitWidth(100);
-        this.boutonCollection.setGraphic(imgCollection);
-        this.boutonCollection.setStyle(
-        "-fx-background-color: white;" +
-        "-fx-background-radius: 50%;" +
-        "-fx-min-width: 40px; -fx-max-width: 40px;" +
-        "-fx-min-height: 40px; -fx-max-height: 40px;" +
-        "-fx-padding: 0;"
-        );
-        Region espaceGauche = new Region();
-        Region espaceDroite = new Region();
-        Region espaceApresCollection = new Region();
-        espaceApresCollection.setMinWidth(80);
-        espaceApresCollection.setPrefWidth(80);
-        HBox.setHgrow(espaceGauche, Priority.ALWAYS);
-        HBox.setHgrow(espaceDroite, Priority.ALWAYS);
-        banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonCollection, espaceApresCollection, this.boutonMenu);
-        return banniere;
-        }
-
-        private HBox titreCreerBoite() {
-        HBox banniere = new HBox();
-        banniere.setAlignment(Pos.CENTER_LEFT);
-        banniere.setStyle(
-        "-fx-background-color: #FCE2A6;" +
-        "-fx-padding: 50px 30px 50px 30px;"
-        );
-        ImageView imgLogo = new ImageView("file:img/logo.png");
-        imgLogo.setFitHeight(55); 
-        imgLogo.setPreserveRatio(true);
-        Label title = new Label("Créez votre\nBoîte");
-        title.setTextAlignment(TextAlignment.CENTER);
-        title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
-        this.boutonMenu=new Button();
-        ImageView imgMenu = new ImageView("file:img/boutonMenu.png");
-        this.boutonMenu.setGraphic(imgMenu);
-        this.boutonMenu.setStyle(
-        "-fx-background-color: white;" +
-        "-fx-background-radius: 50%;" +
-        "-fx-min-width: 40px; -fx-max-width: 40px;" +
-        "-fx-min-height: 40px; -fx-max-height: 40px;" +
-        "-fx-padding: 0;"
-        );
-        this.boutonMaison=new Button();
-        ImageView imgMaison = new ImageView("file:img/logoMaison.png");
-        imgMaison.setFitHeight(100);
-        imgMaison.setFitWidth(100);
-        this.boutonMaison.setGraphic(imgMaison);
-        this.boutonMaison.setStyle(
-        "-fx-background-color: white;" +
-        "-fx-background-radius: 50%;" +
-        "-fx-min-width: 40px; -fx-max-width: 40px;" +
-        "-fx-min-height: 40px; -fx-max-height: 40px;" +
-        "-fx-padding: 0;"
-        );
-        Region espaceGauche = new Region();
-        Region espaceDroite = new Region();
-        Region espaceApresMaison = new Region();
-        espaceApresMaison.setMinWidth(80);
-        espaceApresMaison.setPrefWidth(80);
-        HBox.setHgrow(espaceGauche, Priority.ALWAYS);
-        HBox.setHgrow(espaceDroite, Priority.ALWAYS);
-        banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMaison, espaceApresMaison, this.boutonMenu);
-        return banniere;
-        }
 
     
 
@@ -343,7 +293,7 @@ public class BriquIutO extends Application {
         conteneurBoutonCreerBoite.setStyle(styleNormal);
         this.boutonCreerBoite.setOnMouseEntered(e -> conteneurBoutonCreerBoite.setStyle(styleSurvole));
         this.boutonCreerBoite.setOnMouseExited(e -> conteneurBoutonCreerBoite.setStyle(styleNormal));
-        this.boutonCreerBoite.setOnAction(new ControleurCreerBoite(this));
+        this.boutonCreerBoite.setOnAction(new ControleurBoutonCreation(this));
 
 
         this.boutonImporterBoite = new Button();
@@ -414,8 +364,22 @@ public class BriquIutO extends Application {
         return laPage;
     }
 
+    public GridPane pageImporter(){
+        return new GridPane();
+    }
+
+    public void modeCreerBoite(){
+        this.root.setTop(this.titre("Créez votre\nBoîte", true, false));
+        this.root.setCenter(this.pageCreation());
+    }
+
     public void modeAccueil(){
-        this.root.setTop(this.titreAccueil());
+        this.root.setTop(this.titre("Accueil", false, true));
         this.root.setCenter(this.pageAccueil());
+    }
+
+    public void modeImporter(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporter());
     }
 }
