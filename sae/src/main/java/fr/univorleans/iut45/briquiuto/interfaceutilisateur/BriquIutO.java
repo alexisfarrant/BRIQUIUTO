@@ -270,4 +270,32 @@ public class BriquIutO extends Application {
         gridPane.setAlignment(Pos.CENTER);
         return gridPane;
     }
+
+    private GridPane pageCreation(){
+        GridPane laPage = new GridPane();
+
+
+        VBox vBoxPrincipale = new VBox();
+
+        TextField nomb = new TextField();
+        nomb.setPromptText("Nom de la boîte");
+
+        HBox mainHBox = new HBox();
+
+        VBox vba = new VBox();
+        Text enTtLis = new Text("Liste pièces");
+        TextArea taMaJ = new TextArea();
+        taMaJ.setEditable(false);
+        vba.getChildren().addAll(enTtLis,taMaJ);
+
+        VBox vbb = new VBox();
+
+        TextField nomp = new TextField();
+        nomp.setPromptText("Nom de la pièce");
+
+        HBox hbb = new HBox();
+        
+
+
+    }
 }
