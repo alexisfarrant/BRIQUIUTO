@@ -325,6 +325,7 @@ public class BriquIutO extends Application {
         conteneurBoutonRecherche.setStyle(styleNormal);
         this.boutonRecherche.setOnMouseEntered(e -> conteneurBoutonRecherche.setStyle(styleSurvole));
         this.boutonRecherche.setOnMouseExited(e -> conteneurBoutonRecherche.setStyle(styleNormal));
+        this.boutonRecherche.setOnAction(new ControleurBoutonRecherche(this.connexionAppli, this));
 
         this.boutonCreerBoite = new Button();
         ImageView imgCreerBoite = new ImageView("file:img/logoCreerUneBoite.png");
@@ -377,6 +378,62 @@ public class BriquIutO extends Application {
         return gridPane;
     }
 
+    private GridPane pageRecherche() {
+    GridPane laPage = new GridPane();
+    laPage.setAlignment(Pos.TOP_CENTER);
+    laPage.setPadding(new Insets(30));
+    laPage.setVgap(20);
+    laPage.setHgap(10);
+
+    Text rechercheTitre = new Text("Recherche de Boîtes / Pièces");
+    rechercheTitre.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 24px; -fx-font-weight: bold;");
+    laPage.add(rechercheTitre, 0, 0, 2, 1); // Occupe 2 colonnes
+
+    // 2. Zone de recherche (Barre + Bouton)
+    HBox zoneRecherche = new HBox(10);
+    zoneRecherche.setAlignment(Pos.CENTER_LEFT);
+    
+    TextField barreRecherche = new TextField();
+    barreRecherche.setPromptText("Entrez votre recherche...");
+    barreRecherche.setPrefWidth(400);
+    
+    Button boutonValiderRecherche = new Button("Rechercher");
+    boutonValiderRecherche.setStyle("-fx-background-color: #F47A13; -fx-text-fill: white; -fx-font-weight: bold;");
+    
+    zoneRecherche.getChildren().addAll(barreRecherche, boutonValiderRecherche);
+    laPage.add(zoneRecherche, 0, 1);
+
+    HBox zoneFiltres = new HBox(15);
+    zoneFiltres.setAlignment(Pos.CENTER_LEFT);
+    
+    Label filtrerPar = new Label("Filtrer par :");
+    filtrerPar.setStyle("-fx-font-weight: bold;");
+    
+    ComboBox<String> comboFiltres = new ComboBox<>();
+    comboFiltres.getItems().addAll("Tous", "Par Thème", "Par Brique", "Par Numéro");
+    comboFiltres.setValue("Tous");
+    
+    zoneFiltres.getChildren().addAll(filtrerPar, comboFiltres);
+    laPage.add(zoneFiltres, 0, 2);
+
+    TableView<String> tableResultats = new TableView<>();
+    tableResultats.setPrefWidth(600);
+    tableResultats.setPrefHeight(300);
+    
+    TableColumn<String, String> colonneNom = new TableColumn<>("Nom");
+    colonneNom.setPrefWidth(300);
+    TableColumn<String, String> colonneTheme = new TableColumn<>("Thème");
+    colonneTheme.setPrefWidth(280);
+    
+    tableResultats.getColumns().addAll(colonneNom, colonneTheme);
+    
+    tableResultats.setPlaceholder(new Label("Aucun résultat ne correspond à votre recherche."));
+    
+    laPage.add(tableResultats, 0, 3);
+
+    return laPage;
+    }
+
     private GridPane pageCreation(){
         GridPane laPage = new GridPane();
 
@@ -403,8 +460,20 @@ public class BriquIutO extends Application {
         
     }
 
+    public void modeConnexion() {
+    this.tfIdentifiant.clear();
+    this.pfMdp.clear();
+    this.root.setTop(titreAuthentification());
+    this.root.setCenter(pageConnection());
+}
+
     public void modeAccueil(){
         this.root.setTop(this.titreAccueil());
         this.root.setCenter(this.pageAccueil());
+    }
+
+    public void modeRecherche(){
+        this.root.setTop(this.titreAuthentification());
+        this.root.setCenter(this.pageRecherche());
     }
 }
