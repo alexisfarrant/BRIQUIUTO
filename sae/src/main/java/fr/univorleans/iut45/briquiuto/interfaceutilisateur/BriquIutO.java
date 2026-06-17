@@ -60,6 +60,7 @@ public class BriquIutO extends Application {
     public void init() {
 
         this.connexionAppli = new ConnexionAppli();
+        this.monCatalogue = new Catalogue();
     }
 
     @Override
@@ -347,9 +348,19 @@ public class BriquIutO extends Application {
         VBox vbb = new VBox();
 
         TextField nomp = new TextField();
-        nomp.setPromptText("Nom de la pièce");
-
+        nomp.setPromptText("Numéro de la pièce");
         HBox hbb = new HBox();
+        Button bout1 = new Button("Ajouter");
+        Button bout2 = new Button("Supprimer");
+
+        hbb.getChildren().addAll(bout1,bout2);
+        vbb.getChildren().addAll(nomp,hbb);
+
+        mainHBox.getChildren().addAll(vba,vbb);
+
+        vBoxPrincipale.getChildren().addAll(nomb,mainHBox);
+
+        laPage.getChildren().add(vBoxPrincipale);
         return laPage;
     }
 
