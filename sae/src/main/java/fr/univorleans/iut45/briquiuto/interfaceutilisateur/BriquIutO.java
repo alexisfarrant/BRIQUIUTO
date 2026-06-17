@@ -354,6 +354,10 @@ public class BriquIutO extends Application {
         return new GridPane();
     }
 
+    public void modeCreerBoite(){
+        this.root.setTop(this.titre("Créez votre\nBoîte", true, false));
+        this.root.setCenter(this.pageCreation());
+    }
 
     public void modeAccueil(){
         this.root.setTop(this.titre("Accueil", false, true));
