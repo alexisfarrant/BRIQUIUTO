@@ -39,6 +39,7 @@ public class BriquIutO extends Application {
     private Button boutonImporter;
     private TextField tfIdentifiant;
     private PasswordField pfMdp;
+    private TextField tfParemetre;
     private Button boutonRecherche;
     private Button boutonCreerBoite;
     private Button boutonImporterBoite;
@@ -186,11 +187,13 @@ public class BriquIutO extends Application {
         "-fx-padding: 0;"+
         "-fx-text-fill: #000000;" +
         "-fx-border-color: #000000;"+
-        "-fx-border-radius: 25px;"
+        "-fx-border-radius: 25px;"+
+        "-fx-background-radius: 25px; "
         );
         inscrire.setStyle(
         "-fx-border-color: #000000;"+
         "-fx-border-radius: 25px;"+
+        "-fx-background-radius: 25px; "+
         "-fx-padding: 0;"
         );
         boutonConnecter.setOnAction(new ControleurConnexion(this.connexionAppli, this));
@@ -209,7 +212,7 @@ public class BriquIutO extends Application {
         "-fx-border-radius: 20px;" +
         "-fx-background-radius: 20px;" +
         "-fx-padding: 30px;"
-    );
+        );
         authentification.setAlignment(Pos.CENTER);
         rep.setAlignment(Pos.CENTER);
         boutonConnecter.disableProperty().bind(this.tfIdentifiant.textProperty().isEmpty().or(this.pfMdp.textProperty().isEmpty()));
@@ -528,6 +531,7 @@ public class BriquIutO extends Application {
         conteneurBoutonImporterTheme.setStyle(styleNormal);
         this.boutonImporterTheme.setOnMouseEntered(e -> conteneurBoutonImporterTheme.setStyle(styleSurvole));
         this.boutonImporterTheme.setOnMouseExited(e -> conteneurBoutonImporterTheme.setStyle(styleNormal));
+        this.boutonImporterTheme.setOnAction(new ControleurBoutonImporter(this));
 
         // bouton brique
         this.boutonImporterBrique = new Button();
@@ -545,6 +549,7 @@ public class BriquIutO extends Application {
         conteneurBoutonImporterBrique.setStyle(styleNormal);
         this.boutonImporterBrique.setOnMouseEntered(e -> conteneurBoutonImporterBrique.setStyle(styleSurvole));
         this.boutonImporterBrique.setOnMouseExited(e -> conteneurBoutonImporterBrique.setStyle(styleNormal));
+        this.boutonImporterBrique.setOnAction(new ControleurBoutonImporter(this));
 
         // bouton num
         this.boutonImporterNum = new Button();
@@ -562,13 +567,14 @@ public class BriquIutO extends Application {
         conteneurBoutonImporterNum.setStyle(styleNormal);
         this.boutonImporterNum.setOnMouseEntered(e -> conteneurBoutonImporterNum.setStyle(styleSurvole));
         this.boutonImporterNum.setOnMouseExited(e -> conteneurBoutonImporterNum.setStyle(styleNormal));
+        this.boutonImporterNum.setOnAction(new ControleurBoutonImporter(this));
 
         // bouton piece
         this.boutonImporterPiece = new Button();
         ImageView imgPiece = new ImageView("file:img/logoPiece.png");
         imgPiece.setFitHeight(tailleBoutonImage);
         imgPiece.setFitWidth(tailleBoutonImage);
-        Text textePiece = new Text("Par piece");
+        Text textePiece = new Text("Par pièce");
         textePiece.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
         StackPane.setMargin(textePiece, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
         StackPane conteneurBoutonImporterPiece = new StackPane(imgPiece, textePiece);
@@ -579,6 +585,7 @@ public class BriquIutO extends Application {
         conteneurBoutonImporterPiece.setStyle(styleNormal);
         this.boutonImporterPiece.setOnMouseEntered(e -> conteneurBoutonImporterPiece.setStyle(styleSurvole));
         this.boutonImporterPiece.setOnMouseExited(e -> conteneurBoutonImporterPiece.setStyle(styleNormal));
+        this.boutonImporterPiece.setOnAction(new ControleurBoutonImporter(this));
 
         page.getChildren().addAll(this.boutonImporterTheme, this.boutonImporterBrique, this.boutonImporterNum, this.boutonImporterPiece);
         return page;
@@ -586,18 +593,65 @@ public class BriquIutO extends Application {
     }
 
     public GridPane pageImporterPar(String critere){
-        GridPane gridPane = new GridPane();
-        VBox accueil = new VBox();
-        Text parCritere = new Text("Par" + critere);
-        parCritere.setStyle("-fx-font-size: 32px; -fx-font-weight: bold;");
+        String styleNormal = "-fx-font-size: 20px; " +
+        "-fx-font-weight: bold; " +
+        "-fx-background-color: #F47A13; " +
+        "-fx-text-fill: white; " +
+        "-fx-background-radius: 25px; " +
+        "-fx-border-radius: 25px;";
+        String styleSurvole = 
+        "-fx-font-size: 20px; " +
+        "-fx-font-weight: bold; " +
+        "-fx-background-color: #ececec; " +
+        "-fx-text-fill: #F47A13; " +
+        "-fx-background-radius: 25px; " +
+        "-fx-border-radius: 25px;";
 
-        TextField parametre = new TextField();
-        parametre.setPromptText(critere);
+        GridPane gridPane = new GridPane();
+        gridPane.setAlignment(Pos.CENTER);
+        VBox accueil = new VBox(100);
+        accueil.setAlignment(Pos.CENTER);
+        accueil.setPadding(new Insets(40));
+        Text parCritere = new Text("Par " + critere);
+        parCritere.setStyle("-fx-font-size: 50px; -fx-font-weight: bold;");
+        
+
+        this.tfParemetre = new TextField();
+        this.tfParemetre.setPromptText(critere);
+        this.tfParemetre.setStyle(
+        "-fx-font-size: 20px; " +
+        "-fx-alignment: center; " +
+        "-fx-background-radius: 25px; " +
+        "-fx-border-radius: 25px; " +
+        "-fx-border-color: #cccccc; " + 
+        "-fx-border-width: 1px;"
+        );
+        this.tfParemetre.setPrefWidth(500);
+        this.tfParemetre.setMaxWidth(500);
+        this.tfParemetre.setPrefHeight(60);
+        this.tfParemetre.setMaxHeight(60);
         this.boutonImporter = new Button("Importer");
-        accueil.getChildren().add(parCritere);
+        this.boutonImporter.setPrefWidth(300);
+        this.boutonImporter.setMaxWidth(300);
+        this.boutonImporter.setPrefHeight(60);
+        this.boutonImporter.setMaxHeight(60);
+        this.boutonImporter.setStyle(styleNormal);
+
+        this.boutonImporter.setOnMouseEntered(e -> this.boutonImporter.setStyle(styleSurvole));
+        this.boutonImporter.setOnMouseExited(e -> this.boutonImporter.setStyle(styleNormal));
+        this.boutonImporter.setOnAction(new ControleurImporter(this.monCatalogue, this));
+        accueil.getChildren().addAll(parCritere, this.tfParemetre, this.boutonImporter);
         gridPane.getChildren().add(accueil);
         return gridPane;
         
+    }
+
+    public String getTextParemetre(){
+        return this.tfParemetre.getText();
+    }
+
+    public String getPromptTextParametre(){
+        return this.tfParemetre.getPromptText();
     }
 
     public void modeCreerBoite(){
@@ -625,5 +679,22 @@ public class BriquIutO extends Application {
     public void modeImporter(){
         this.root.setTop(this.titre("Importer des boites", true, false));
         this.root.setCenter(this.pageImporter());
+    }
+
+    public void modeImporterParTheme(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporterPar("thème"));
+    }
+    public void modeImporterParBrique(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporterPar("brique"));
+    }
+    public void modeImporterParNum(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporterPar("num"));
+    }
+    public void modeImporterParPiece(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporterPar("pièce"));
     }
 }
