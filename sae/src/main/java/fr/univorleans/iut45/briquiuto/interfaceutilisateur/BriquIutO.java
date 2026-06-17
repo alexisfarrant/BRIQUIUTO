@@ -397,7 +397,7 @@ public class BriquIutO extends Application {
         VBox vbb = new VBox();
 
         TextField nomp = new TextField();
-        nomp.setPromptText("Nom de la pièce");
+        nomp.setPromptText("Numéro de la pièce");
 
         HBox hbb = new HBox();
         
