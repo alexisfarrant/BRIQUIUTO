@@ -76,6 +76,14 @@ public class Catalogue {
         return this.gboites.getBoitesByTheme(theme);
     }
 
+    public List<Boite> rechercheBoiteParNomTheme(String nomTheme){
+        return this.gboites.getBoitesByNomTheme(nomTheme);
+    }
+
+    public List<Boite> rechercheBoiteParNomPiece(String nomPiece){
+        return this.gboites.getBoitesByNomPiece(nomPiece);
+    }
+
     /**
      * Retourne les pieces manquantes d'une boite par rapport
      * aux pieces que le collectionneur possede déjà.
@@ -434,16 +442,18 @@ public class Catalogue {
      * @param idCoul id de la couleur
      * @throws SQLException si pb BDD
      */
-    public void chargerBoiteParPiece(String numPiece, int idCoul) throws SQLException{
+    public void chargerBoiteParPiece(String nomPiece, String nomCoul) throws SQLException{
         PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
             "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
             "FROM BOITE B "+
             "JOIN THEME T ON B.idtheme = T.idtheme "+
             "JOIN CONTENU CO ON CO.numboite = B.numboite "+
             "JOIN CONTENIRP CP ON CP.idcont = CO.idcont "+
-            "WHERE CP.numpiece = ? AND CP.idcoul = ?");
-        ps.setString(1, numPiece);
-        ps.setInt(2, idCoul);
+            "JOIN COULEUR CL ON CL.idcoul = CP.idcoul "+
+            "JOIN PIECE P ON CP.numpiece = P.numpiece "+
+            "WHERE P.nompiece = ? AND CL.nomcoul = ?");
+        ps.setString(1, nomPiece);
+        ps.setString(2, nomCoul);
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             this.construireBoite(rs);
@@ -455,15 +465,16 @@ public class Catalogue {
      * @param idPiece num de la piece
      * @throws SQLException si pb BDD
      */
-    public void chargerBoiteParPiece(String idPiece) throws SQLException{
-        PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, "+
-            "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere "+
-            "FROM BOITE B "+
-            "JOIN THEME T ON B.idtheme = T.idtheme "+
-            "JOIN CONTENU CO ON CO.numboite = B.numboite "+
-            "JOIN CONTENIRP CP ON CP.idcont = CO.idcont "+
-            "WHERE CP.numpiece = ?");
-        ps.setString(1, idPiece);
+    public void chargerBoiteParPiece(String nomPiece) throws SQLException{
+        PreparedStatement ps = this.laConnexion.prepareStatement("SELECT B.numboite as numboite, B.nomboite as nomboite, B.annee as annee, B.nbpieces as nbpieces, " +
+            "T.idtheme as idtheme, T.nomtheme as nomtheme, T.idtheme_pere as idtheme_pere " +
+            "FROM BOITE B " +
+            "JOIN THEME T ON B.idtheme = T.idtheme " +
+            "JOIN CONTENU CO ON CO.numboite = B.numboite " +
+            "JOIN CONTENIRP CP ON CP.idcont = CO.idcont " +
+            "JOIN PIECE P ON P.numpiece = CP.numpiece " +
+            "WHERE P.nompiece = ?");
+        ps.setString(1, nomPiece);
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             this.construireBoite(rs);
@@ -550,9 +561,10 @@ public class Catalogue {
             this.gboites.ajouterBoite(boiteContenu);
             this.gthemes.ajouterTheme(themeBoiteContenu);
         }
-        Boite boite = new Boite(rs.getString("numboite"), rs.getString("nomboite"), rs.getInt("annee"), rs.getInt("nbpieces"), theme,contenu);
+        Boite boite = new Boite(rs.getString("numboite"), rs.getString("nomboite"), rs.getInt("annee"), rs.getInt("nbpieces"), theme, contenu);
         contenu.setBoiteRattache(boite);
         this.gboites.ajouterBoite(boite);
+        this.gboites.ajouterContenu(contenu);
     }
 
     /** @return string avec le contenu de toutes les boites en mémoire (pour debug) */

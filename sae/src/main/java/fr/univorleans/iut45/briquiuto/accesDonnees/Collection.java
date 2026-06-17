@@ -2,22 +2,31 @@ package fr.univorleans.iut45.briquiuto.accesDonnees;
 
 import fr.univorleans.iut45.briquiuto.metier.Boite;
 import fr.univorleans.iut45.briquiuto.metier.ConnexionMySQL;
+
 import java.util.Map;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class Collection{
     private ConnexionMySQL laConnexion;
     private Boite laBoite;
     private String identifiant;
     private Catalogue monCatalogue;
-    public Collection(Catalogue catalogue, ConnexionMySQL connexion, String identifiantUtilisateur){
+    public Collection(Catalogue catalogue, String identifiantUtilisateur){
         this.monCatalogue = catalogue;
-        this.laConnexion = connexion;
         this.identifiant = identifiantUtilisateur;
+        try {
+            this.laConnexion = new ConnexionMySQL();
+            this.laConnexion.connecter("localhost", "APPLILEGO", "root", "secret");
+             //this.laConnexion.connecter("servinfo-maria", "DBo22501394", "o22501394", "o22501394");
+        } catch (Exception e) {
+            System.out.println("la connexion n'a pas pu être effectuée");
+        }
+        
     }
     public void setBoite(Boite boite){
         this.laBoite = boite;
@@ -32,19 +41,20 @@ public class Collection{
             ResultSet rs = ps.executeQuery();
             Map<Boite, Integer> lesBoites = new HashMap<>();
             while (rs.next()) {
-                lesBoites.put(monCatalogue.getGestionnaireBoites().getBoiteByNum(rs.getString("idutilisateur")), rs.getInt("quantitepossedee"));
+                lesBoites.put(monCatalogue.getGestionnaireBoites().getBoiteByNum(rs.getString("numboite")), rs.getInt("quantitepossedee"));
             }
             return lesBoites;
         }
         catch(Exception e){
-            return null;
+            return new HashMap<>();
         }
 
     }
     public void ajouterBoiteCollection(Boite boite){
         try{
-            PreparedStatement psVerifie = this.laConnexion.prepareStatement("SELECT idutilisateur, numboite, quantitepossedee FROM COLLECTION WHERE idutilisateur=?");
+            PreparedStatement psVerifie = this.laConnexion.prepareStatement("SELECT idutilisateur, numboite, quantitepossedee FROM COLLECTION WHERE idutilisateur=? AND numboite = ?");
             psVerifie.setString(1, this.identifiant);
+            psVerifie.setString(2, boite.getNumBoite());
             ResultSet rsVerifie = psVerifie.executeQuery();
             if (rsVerifie.next()){
                 PreparedStatement ps = this.laConnexion.prepareStatement("UPDATE COLLECTION SET quantitepossedee = ? WHERE idutilisateur = ? AND numboite = ?");
@@ -54,14 +64,14 @@ public class Collection{
                 ps.executeUpdate();
             }
             else{
-                PreparedStatement ps = this.laConnexion.prepareStatement("INSERT INTO COLLECTION(idutilisateur, numboite, quantepossedee) VALUES(?, ?, 1)");
-                ps.setString(1, rsVerifie.getString("idutilisateur"));
-                ps.setString(2, rsVerifie.getString("numboite"));
+                PreparedStatement ps = this.laConnexion.prepareStatement("INSERT INTO COLLECTION(idutilisateur, numboite, quantitepossedee) VALUES(?, ?, 1)");
+                ps.setString(1, this.identifiant);
+                ps.setString(2, boite.getNumBoite());
                 ps.executeUpdate();
             }
         }
         catch(Exception e){
-
+            e.printStackTrace();
         }
         
     }
@@ -75,5 +85,17 @@ public class Collection{
         catch (Exception e) {
             
         }
+    }
+
+    public List<TableauCollection> getTableauCollection(){
+        List<TableauCollection> resultat = new ArrayList<>();
+        for (Map.Entry<Boite, Integer> entree : this.getMaCollection().entrySet()){
+            resultat.add(new TableauCollection(entree.getKey(), entree.getValue()));
+        }
+        return resultat;
+    }
+
+    public void setIdentifiant(String identifiant){
+        this.identifiant = identifiant;
     }
 }
