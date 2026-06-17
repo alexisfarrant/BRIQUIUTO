@@ -30,12 +30,15 @@ import java.util.ArrayList;
 
 public class BriquIutO extends Application {
     private Button boutonMenu;
+    private Button boutonCollection;
     private TextField tfIdentifiant;
     private PasswordField pfMdp;
     private Button boutonRecherche;
     private Button boutonCreerBoite;
     private Button boutonImporterBoite;
     private ConnexionAppli connexionAppli;
+    private Stage stage = new Stage();
+    private BorderPane root;
     
     public static void main(String[] args) {
         launch(args);
@@ -52,15 +55,21 @@ public class BriquIutO extends Application {
     @Override
     public void init() {
 
+        this.connexionAppli = new ConnexionAppli();
     }
 
     @Override
     public void start(Stage primaryStage) {
-        BorderPane root = new BorderPane();
-        root.setStyle("-fx-background-color: white;");
-        root.setTop(titre());
-        root.setCenter(pageConnection());
-        Scene scene = laScene(root);
+        this.stage = primaryStage;
+        
+        this.root = new BorderPane();
+        this.root.setStyle("-fx-background-color: white;");
+        
+        this.root.setTop(titreAuthentification());
+        this.root.setCenter(pageConnection()); 
+        
+        Scene scene = new Scene(this.root);
+        
         primaryStage.setTitle("Briqu'IUT'O");
         primaryStage.setScene(scene);
         primaryStage.setMaximized(true);
@@ -69,20 +78,22 @@ public class BriquIutO extends Application {
 
     private Scene laScene(Pane p){
         BorderPane fenetre = new BorderPane();
-        HBox banniere = this.titre();
+        HBox banniere = this.titreAuthentification();
         
         fenetre.setTop(banniere);
-        StackPane pageCo = pageConnection();
-        fenetre.setCenter(pageCo);
-        fenetre.setMargin(pageCo, new Insets(5));
+        //StackPane pageCo = pageConnection();
+        //fenetre.setCenter(pageCo);
+        //fenetre.setMargin(pageCo, new Insets(5));
         return new Scene(p, 700, 450);
+        
     }  
-    private HBox titre() {
+
+    private HBox titreAuthentification() {
     HBox banniere = new HBox();
     banniere.setAlignment(Pos.CENTER_LEFT);
     banniere.setStyle(
         "-fx-background-color: #FCE2A6;" +
-        "-fx-padding: 15px 30px 15px 30px;"
+        "-fx-padding: 50px 30px 50px 30px;"
     );
     ImageView imgLogo = new ImageView("file:img/logo.png");
     imgLogo.setFitHeight(55); 
@@ -105,7 +116,54 @@ public class BriquIutO extends Application {
     HBox.setHgrow(espaceDroite, Priority.ALWAYS);
     banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMenu);
     return banniere;
-}
+    }
+
+    private HBox titreAccueil() {
+        HBox banniere = new HBox();
+        banniere.setAlignment(Pos.CENTER_LEFT);
+        banniere.setStyle(
+        "-fx-background-color: #FCE2A6;" +
+        "-fx-padding: 50px 30px 50px 30px;"
+        );
+        ImageView imgLogo = new ImageView("file:img/logo.png");
+        imgLogo.setFitHeight(55); 
+        imgLogo.setPreserveRatio(true);
+        Label title = new Label("Accueil");
+        title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
+        this.boutonMenu=new Button();
+        ImageView imgMenu = new ImageView("file:img/boutonMenu.png");
+        this.boutonMenu.setGraphic(imgMenu);
+        this.boutonMenu.setStyle(
+        "-fx-background-color: white;" +
+        "-fx-background-radius: 50%;" +
+        "-fx-min-width: 40px; -fx-max-width: 40px;" +
+        "-fx-min-height: 40px; -fx-max-height: 40px;" +
+        "-fx-padding: 0;"
+        );
+        this.boutonCollection=new Button();
+        ImageView imgCollection = new ImageView("file:img/logoCollection.png");
+        imgCollection.setFitHeight(100);
+        imgCollection.setFitWidth(100);
+        this.boutonCollection.setGraphic(imgCollection);
+        this.boutonCollection.setStyle(
+        "-fx-background-color: white;" +
+        "-fx-background-radius: 50%;" +
+        "-fx-min-width: 40px; -fx-max-width: 40px;" +
+        "-fx-min-height: 40px; -fx-max-height: 40px;" +
+        "-fx-padding: 0;"
+        );
+        Region espaceGauche = new Region();
+        Region espaceDroite = new Region();
+        Region espaceApresCollection = new Region();
+        espaceApresCollection.setMinWidth(80);
+        espaceApresCollection.setPrefWidth(80);
+        HBox.setHgrow(espaceGauche, Priority.ALWAYS);
+        HBox.setHgrow(espaceDroite, Priority.ALWAYS);
+        banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonCollection, espaceApresCollection, this.boutonMenu);
+        return banniere;
+        }
+
+    
 
     private StackPane pageConnection(){ //**Saisir des préventions d'alertes+Bouton griser tant que tf pas remplis */
         StackPane p = new StackPane();
@@ -131,7 +189,7 @@ public class BriquIutO extends Application {
         "-fx-border-radius: 25px;"+
         "-fx-padding: 0;"
         );
-        // boutonConnecter.setOnAction(new ControleurConnexion(this.connexionAppli, this));
+        boutonConnecter.setOnAction(new ControleurConnexion(this.connexionAppli, this));
         rep.getChildren().add(inscrire);
         rep.getChildren().add(boutonConnecter);
         authentification.getChildren().add(bienvenue);
@@ -269,5 +327,10 @@ public class BriquIutO extends Application {
         gridPane.getChildren().add(accueil);
         gridPane.setAlignment(Pos.CENTER);
         return gridPane;
+    }
+
+    public void modeAccueil(){
+        this.root.setTop(this.titreAccueil());
+        this.root.setCenter(this.pageAccueil());
     }
 }
