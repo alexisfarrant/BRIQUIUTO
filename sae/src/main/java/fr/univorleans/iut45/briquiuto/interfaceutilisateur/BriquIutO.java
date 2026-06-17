@@ -325,7 +325,7 @@ public class BriquIutO extends Application {
         conteneurBoutonRecherche.setStyle(styleNormal);
         this.boutonRecherche.setOnMouseEntered(e -> conteneurBoutonRecherche.setStyle(styleSurvole));
         this.boutonRecherche.setOnMouseExited(e -> conteneurBoutonRecherche.setStyle(styleNormal));
-        this.boutonRecherche.setOnAction(new ControleurBoutonRecherche(this.connexionAppli, this));
+        this.boutonRecherche.setOnAction(new ControleurBoutonPageRecherche(this));
 
         this.boutonCreerBoite = new Button();
         ImageView imgCreerBoite = new ImageView("file:img/logoCreerUneBoite.png");
@@ -384,12 +384,10 @@ public class BriquIutO extends Application {
     laPage.setPadding(new Insets(30));
     laPage.setVgap(20);
     laPage.setHgap(10);
-
     Text rechercheTitre = new Text("Recherche de Boîtes / Pièces");
     rechercheTitre.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 24px; -fx-font-weight: bold;");
     laPage.add(rechercheTitre, 0, 0, 2, 1); // Occupe 2 colonnes
 
-    // 2. Zone de recherche (Barre + Bouton)
     HBox zoneRecherche = new HBox(10);
     zoneRecherche.setAlignment(Pos.CENTER_LEFT);
     
@@ -421,43 +419,34 @@ public class BriquIutO extends Application {
     tableResultats.setPrefHeight(300);
     
     TableColumn<String, String> colonneNom = new TableColumn<>("Nom");
-    colonneNom.setPrefWidth(300);
+    colonneNom.setPrefWidth(150);
     TableColumn<String, String> colonneTheme = new TableColumn<>("Thème");
-    colonneTheme.setPrefWidth(280);
+    colonneTheme.setPrefWidth(150);
+    TableColumn<String, String> colonneNbPiece = new TableColumn<>("Pièces");
+    colonneNbPiece.setPrefWidth(150);
+    TableColumn<String, String> colonneAnnee = new TableColumn<>("Année");
+    colonneAnnee.setPrefWidth(150);
+    String styleOrangePastel = "-fx-background-color: #FFF2E6; -fx-alignment: CENTER-LEFT;";
+String styleBlanc = "-fx-background-color: #FFFFFF; -fx-alignment: CENTER-LEFT;";
+
+colonneNom.setStyle(styleOrangePastel + " -fx-font-weight: bold;"); // En gras pour le nom
+colonneTheme.setStyle(styleBlanc);
+colonneNbPiece.setStyle(styleOrangePastel);
+colonneAnnee.setStyle(styleBlanc);
+
+// 2. Pour styliser les entêtes (les titres en haut) en orange flashy avec texte blanc :
+tableResultats.setStyle(
+    ".column-header { -fx-background-color: #F47A13; }" +
+    ".column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }"
+);
     
-    tableResultats.getColumns().addAll(colonneNom, colonneTheme);
-    
+    tableResultats.getColumns().addAll(colonneNom, colonneTheme,colonneNbPiece,colonneAnnee);
+    tableResultats.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
     tableResultats.setPlaceholder(new Label("Aucun résultat ne correspond à votre recherche."));
     
     laPage.add(tableResultats, 0, 3);
 
     return laPage;
-    }
-
-    private GridPane pageCreation(){
-        GridPane laPage = new GridPane();
-
-
-        VBox vBoxPrincipale = new VBox();
-
-        TextField nomb = new TextField();
-        nomb.setPromptText("Nom de la boîte");
-
-        HBox mainHBox = new HBox();
-
-        VBox vba = new VBox();
-        Text enTtLis = new Text("Liste pièces");
-        TextArea taMaJ = new TextArea();
-        taMaJ.setEditable(false);
-        vba.getChildren().addAll(enTtLis,taMaJ);
-
-        VBox vbb = new VBox();
-
-        TextField nomp = new TextField();
-        nomp.setPromptText("Nom de la pièce");
-
-        HBox hbb = new HBox();
-        
     }
 
     public void modeConnexion() {
