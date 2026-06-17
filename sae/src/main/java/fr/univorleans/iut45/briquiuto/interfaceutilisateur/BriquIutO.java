@@ -24,6 +24,8 @@ import java.util.ArrayList;
 
 public class BriquIutO extends Application {
     private Button boutonMenu;
+    private TextField tfIdentifiant;
+    private PasswordField pfMdp;
     
     public static void main(String[] args) {
         launch(args);
@@ -31,7 +33,7 @@ public class BriquIutO extends Application {
 
     @Override
     public void init() {
-        this.boutonMenu = new Button("Menu");
+
     }
 
     @Override
@@ -48,7 +50,7 @@ public class BriquIutO extends Application {
     private Scene laScene(Pane p){
         BorderPane fenetre = new BorderPane();
         BorderPane banniere = this.titre();
-        banniere.setStyle("-fx-background-color: lightblue");
+        banniere.setStyle("-fx-background-color: lightorange");
         fenetre.setTop(banniere);
         StackPane pageCo = pageConnection();
         fenetre.setCenter(pageCo);
@@ -57,14 +59,13 @@ public class BriquIutO extends Application {
     }  
     private BorderPane titre(){
         BorderPane banniere = new BorderPane();
+        this.boutonMenu = new Button("Menu");
         ImageView imgLogo = new ImageView("file:img/logo.webp");
         Label title = new Label("Briqu'IUT'O");
         title.setTextAlignment(TextAlignment.CENTER);
         banniere.setLeft(imgLogo);
         banniere.setCenter(title);
         banniere.setRight(this.boutonMenu);
-        banniere.setMaxHeight(350);
-        banniere.setPrefHeight(200);
         return banniere;
     }
 
@@ -72,6 +73,7 @@ public class BriquIutO extends Application {
         StackPane p = new StackPane();
         VBox authentification = new VBox(15);
         Text bienvenue = new Text("Bienvenue, veuillez vous\nauthentifier ");
+        bienvenue.maxHeight(500);
         bienvenue.setTextAlignment(TextAlignment.CENTER);
         TextField id = new TextField();
         id.setPromptText("Identifiant");
