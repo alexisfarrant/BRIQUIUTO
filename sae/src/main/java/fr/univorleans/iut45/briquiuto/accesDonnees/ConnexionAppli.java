@@ -9,8 +9,14 @@ public class ConnexionAppli {
     private ConnexionMySQL laConnexion;
     private String role;
     private String identifiant;
-    public ConnexionAppli(ConnexionMySQL connexion){
-        this.laConnexion = connexion;
+    public ConnexionAppli(){
+        try {
+            this.laConnexion = new ConnexionMySQL();
+
+            this.laConnexion.connecter("servinfo-maria", "DBo22501394", "o22501394", "o22501394");
+        } catch (Exception e) {
+            System.out.println("la connexion n'a pas pu être effectuée");
+        }
         this.role = null;
         this.identifiant = null;
     }
@@ -36,9 +42,8 @@ public class ConnexionAppli {
     }
     public boolean sinscrire(String identifiant, String motDePasse){
         try{
-            PreparedStatement ps = this.laConnexion.prepareStatement("SELECT role FROM UTILISATEUR WHERE identifiant = ? AND motdepasse = ?");
+            PreparedStatement ps = this.laConnexion.prepareStatement("SELECT role FROM UTILISATEUR WHERE identifiant = ?");
             ps.setString(1, identifiant);
-            ps.setString(2, motDePasse);
             ResultSet rs = ps.executeQuery();
             if (!rs.next()){
                 this.role = "utilisateur";
@@ -56,5 +61,13 @@ public class ConnexionAppli {
         catch(Exception e){
             return false;
         }
+    }
+
+    public String getIdentifiant(){
+        return this.identifiant;
+    }
+
+    public String getRole(){
+        return this.role;
     }
 }
