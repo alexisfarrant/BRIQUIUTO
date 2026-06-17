@@ -9,12 +9,9 @@ import fr.univorleans.iut45.briquiuto.accesDonnees.ConnexionAppli;
 import fr.univorleans.iut45.briquiuto.interfaceutilisateur.BriquIutO;
 
 public class ControleurBoutonCreation implements EventHandler<ActionEvent> {
-
-    private ConnexionAppli modele;
     private BriquIutO vue;
 
-    public ControleurBoutonCreation(ConnexionAppli modele, BriquIutO vue){
-        this.modele = modele;
+    public ControleurBoutonCreation(BriquIutO vue){
         this.vue = vue;
     }
 
