@@ -33,6 +33,7 @@ public class BriquIutO extends Application {
     private TextField tfIdentifiant;
     private PasswordField pfMdp;
     private ConnexionAppli connexionAppli;
+    private Stage stage= new Stage();
     
     public static void main(String[] args) {
         launch(args);
@@ -52,21 +53,21 @@ public class BriquIutO extends Application {
     }
 
     @Override
-    public void start(Stage primaryStage) {
+    public void start(Stage stage) {
+        this.stage=stage;
         BorderPane root = new BorderPane();
         root.setStyle("-fx-background-color: white;");
         root.setTop(titre());
         root.setCenter(pageConnection());
         Scene scene = laScene(root);
-        primaryStage.setTitle("Briqu'IUT'O");
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        stage.setTitle("Briqu'IUT'O");
+        stage.setScene(scene);
+        stage.show();
     }
 
     private Scene laScene(Pane p){
         BorderPane fenetre = new BorderPane();
         HBox banniere = this.titre();
-        
         fenetre.setTop(banniere);
         StackPane pageCo = pageConnection();
         fenetre.setCenter(pageCo);
