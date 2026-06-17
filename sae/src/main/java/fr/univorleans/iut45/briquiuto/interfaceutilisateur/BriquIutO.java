@@ -281,6 +281,7 @@ public class BriquIutO extends Application {
         conteneurBoutonRecherche.setStyle(styleNormal);
         this.boutonRecherche.setOnMouseEntered(e -> conteneurBoutonRecherche.setStyle(styleSurvole));
         this.boutonRecherche.setOnMouseExited(e -> conteneurBoutonRecherche.setStyle(styleNormal));
+        this.boutonRecherche.setOnAction(new ControleurBoutonPageRecherche(this));
 
         this.boutonCreerBoite = new Button();
         ImageView imgCreerBoite = new ImageView("file:img/logoCreerUneBoite.png");
@@ -333,6 +334,77 @@ public class BriquIutO extends Application {
         gridPane.getChildren().add(accueil);
         gridPane.setAlignment(Pos.CENTER);
         return gridPane;
+    }
+
+    private GridPane pageRecherche() {
+    GridPane laPage = new GridPane();
+    laPage.setAlignment(Pos.TOP_CENTER);
+    laPage.setPadding(new Insets(30));
+    laPage.setVgap(20);
+    laPage.setHgap(10);
+    Text rechercheTitre = new Text("Recherche de Boîtes / Pièces");
+    rechercheTitre.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 24px; -fx-font-weight: bold;");
+    laPage.add(rechercheTitre, 0, 0, 2, 1); // Occupe 2 colonnes
+
+    HBox zoneRecherche = new HBox(10);
+    zoneRecherche.setAlignment(Pos.CENTER_LEFT);
+    
+    TextField barreRecherche = new TextField();
+    barreRecherche.setPromptText("Entrez votre recherche...");
+    barreRecherche.setPrefWidth(400);
+    
+    Button boutonValiderRecherche = new Button("Rechercher");
+    boutonValiderRecherche.setStyle("-fx-background-color: #F47A13; -fx-text-fill: white; -fx-font-weight: bold;");
+    
+    zoneRecherche.getChildren().addAll(barreRecherche, boutonValiderRecherche);
+    laPage.add(zoneRecherche, 0, 1);
+
+    HBox zoneFiltres = new HBox(15);
+    zoneFiltres.setAlignment(Pos.CENTER_LEFT);
+    
+    Label filtrerPar = new Label("Filtrer par :");
+    filtrerPar.setStyle("-fx-font-weight: bold;");
+    
+    ComboBox<String> comboFiltres = new ComboBox<>();
+    comboFiltres.getItems().addAll("Tous", "Par Thème", "Par Brique", "Par Numéro");
+    comboFiltres.setValue("Tous");
+    
+    zoneFiltres.getChildren().addAll(filtrerPar, comboFiltres);
+    laPage.add(zoneFiltres, 0, 2);
+
+    TableView<String> tableResultats = new TableView<>();
+    tableResultats.setPrefWidth(600);
+    tableResultats.setPrefHeight(300);
+    
+    TableColumn<String, String> colonneNom = new TableColumn<>("Nom");
+    colonneNom.setPrefWidth(150);
+    TableColumn<String, String> colonneTheme = new TableColumn<>("Thème");
+    colonneTheme.setPrefWidth(150);
+    TableColumn<String, String> colonneNbPiece = new TableColumn<>("Pièces");
+    colonneNbPiece.setPrefWidth(150);
+    TableColumn<String, String> colonneAnnee = new TableColumn<>("Année");
+    colonneAnnee.setPrefWidth(150);
+    String styleOrangePastel = "-fx-background-color: #FFF2E6; -fx-alignment: CENTER-LEFT;";
+String styleBlanc = "-fx-background-color: #FFFFFF; -fx-alignment: CENTER-LEFT;";
+
+colonneNom.setStyle(styleOrangePastel + " -fx-font-weight: bold;"); // En gras pour le nom
+colonneTheme.setStyle(styleBlanc);
+colonneNbPiece.setStyle(styleOrangePastel);
+colonneAnnee.setStyle(styleBlanc);
+
+// 2. Pour styliser les entêtes (les titres en haut) en orange flashy avec texte blanc :
+tableResultats.setStyle(
+    ".column-header { -fx-background-color: #F47A13; }" +
+    ".column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }"
+);
+    
+    tableResultats.getColumns().addAll(colonneNom, colonneTheme,colonneNbPiece,colonneAnnee);
+    tableResultats.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+    tableResultats.setPlaceholder(new Label("Aucun résultat ne correspond à votre recherche."));
+    
+    laPage.add(tableResultats, 0, 3);
+
+    return laPage;
     }
 
     private GridPane pageCreation(){
@@ -524,11 +596,23 @@ public class BriquIutO extends Application {
         this.root.setCenter(this.pageCreation());
     }
 
+    public void modeConnexion() {
+    this.tfIdentifiant.clear();
+    this.pfMdp.clear();
+    this.root.setTop(titre("Authentification",false,false));
+    this.root.setCenter(pageConnection());
+    }
+
     public void modeAccueil(){
         this.root.setTop(this.titre("Accueil", false, true));
         this.root.setCenter(this.pageAccueil());
     }
 
+    public void modeRecherche(){
+        this.root.setTop(this.titre("Recherche",true,false));
+        this.root.setCenter(this.pageRecherche());
+
+    }
     public void modeImporter(){
         this.root.setTop(this.titre("Importer des boites", true, false));
         this.root.setCenter(this.pageImporter());
