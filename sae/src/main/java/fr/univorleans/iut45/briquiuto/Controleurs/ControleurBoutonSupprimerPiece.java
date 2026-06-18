@@ -34,45 +34,41 @@ public class ControleurBoutonSupprimerPiece implements EventHandler<ActionEvent>
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setTitle("Avertissement");
             alert.setHeaderText(null);
-            alert.setContentText("Veuillez remplir le numéro de pièce et l'ID de la couleur à supprimer.");
+            alert.setContentText("Veuillez remplir le nom de la pièce et le nom de la couleur à supprimer.");
             alert.showAndWait();
             return;
         }
 
-        if (!saisiePiece.matches("\\d+") || !saisieCoul.matches("\\d+")) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Erreur de saisie");
-            alert.setHeaderText(null);
-            alert.setContentText("Les champs doivent contenir uniquement des chiffres.");
-            alert.showAndWait();
-            return;
-        }
-
-        String numPieceFormate = String.format("%20s", saisiePiece).replace(' ', '0');
-        String nomPiece = this.catalogue.getNomPieceByNum(numPieceFormate);
-        
+        String numPieceTrouve = this.catalogue.getNumPieceByNom(saisiePiece);
         String pieceAffichage;
-        if (nomPiece != null) {
-            pieceAffichage = nomPiece;
+
+        if (numPieceTrouve != null) {
+            pieceAffichage = this.catalogue.getNomPieceByNum(numPieceTrouve);
         } else {
-            String numSansZeros = numPieceFormate.replaceFirst("^0+", "");
-            if (numSansZeros.isEmpty()) {
-                numSansZeros = "0";
+            if (saisiePiece.matches("\\d+")) {
+                String numSansZeros = saisiePiece.replaceFirst("^0+", "");
+                if (numSansZeros.isEmpty()) {
+                    numSansZeros = "0";
+                }
+                pieceAffichage = "Piece inconnue (" + numSansZeros + ")";
+            } else {
+                pieceAffichage = saisiePiece;
             }
-            pieceAffichage = "Piece inconnue (" + numSansZeros + ")";
         }
 
-        int idCoul = Integer.parseInt(saisieCoul);
-        String nomCouleur = "Couleur inconnue";
+        String nomCouleurAffichage = null;
         for (Couleur c : this.catalogue.getGestionnaireBoites().getLesCouleurs()) {
-            if (c.getIdCoul() == idCoul) {
-                nomCouleur = c.getNomCoul();
+            if (c.getNomCoul().equalsIgnoreCase(saisieCoul)) {
+                nomCouleurAffichage = c.getNomCoul();
                 break;
             }
         }
+        if (nomCouleurAffichage == null) {
+            nomCouleurAffichage = saisieCoul;
+        }
 
         int quantiteASupprimer = this.spinnerQuantite.getValue();
-        String prefixeRecherche = "Pièce : " + pieceAffichage + ", Couleur : " + nomCouleur + ", Quantité : ";
+        String prefixeRecherche = "Pièce : " + pieceAffichage + ", Couleur : " + nomCouleurAffichage + ", Quantité : ";
         String texteActuel = this.textAreaLesPieces.getText();
         boolean pieceTrouvee = false;
 
@@ -80,18 +76,18 @@ public class ControleurBoutonSupprimerPiece implements EventHandler<ActionEvent>
             String[] lignes = texteActuel.split("\n");
             StringBuilder nouveauTexte = new StringBuilder();
 
-            for (String column : lignes) {
-                if (column.startsWith(prefixeRecherche)) {
+            for (String ligne : lignes) {
+                if (ligne.startsWith(prefixeRecherche)) {
                     pieceTrouvee = true;
-                    String ancienneQuantiteStr = column.substring(prefixeRecherche.length()).trim();
+                    String ancienneQuantiteStr = ligne.substring(prefixeRecherche.length()).trim();
                     int ancienneQuantite = Integer.parseInt(ancienneQuantiteStr);
                     int quantiteTotale = ancienneQuantite - quantiteASupprimer;
                     
                     if (quantiteTotale > 0) {
                         nouveauTexte.append(prefixeRecherche).append(quantiteTotale).append("\n");
                     }
-                } else if (!column.trim().isEmpty()) {
-                    nouveauTexte.append(column).append("\n");
+                } else if (!ligne.trim().isEmpty()) {
+                    nouveauTexte.append(ligne).append("\n");
                 }
             }
             
