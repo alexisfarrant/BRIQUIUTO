@@ -38,8 +38,10 @@ public class BriquIutO extends Application {
     private Button boutonImporterBrique;
     private Button boutonImporterNum;
     private Button boutonImporterPiece;
+    private Button boutonImporter;
     private TextField tfIdentifiant;
     private PasswordField pfMdp;
+    private TextField tfParemetre;
     private Button boutonRecherche;
     private Button boutonCreerBoite;
     private Button boutonImporterBoite;
@@ -209,11 +211,13 @@ public class BriquIutO extends Application {
         "-fx-padding: 0;"+
         "-fx-text-fill: #000000;" +
         "-fx-border-color: #000000;"+
-        "-fx-border-radius: 25px;"
+        "-fx-border-radius: 25px;"+
+        "-fx-background-radius: 25px; "
         );
         inscrire.setStyle(
         "-fx-border-color: #000000;"+
         "-fx-border-radius: 25px;"+
+        "-fx-background-radius: 25px; "+
         "-fx-padding: 0;"
         );
         boutonConnecter.setOnAction(new ControleurConnexion(this.connexionAppli, this));
@@ -232,7 +236,7 @@ public class BriquIutO extends Application {
         "-fx-border-radius: 20px;" +
         "-fx-background-radius: 20px;" +
         "-fx-padding: 30px;"
-    );
+        );
         authentification.setAlignment(Pos.CENTER);
         rep.setAlignment(Pos.CENTER);
         boutonConnecter.disableProperty().bind(this.tfIdentifiant.textProperty().isEmpty().or(this.pfMdp.textProperty().isEmpty()));
@@ -360,12 +364,76 @@ public class BriquIutO extends Application {
         return gridPane;
     }
 
-private GridPane pageRecherche() {
-    GridPane laPage = new GridPane();
+    private GridPane pageRecherche() {
+        GridPane laPage = new GridPane();
+        laPage.setAlignment(Pos.TOP_CENTER);
+        laPage.setPadding(new Insets(30));
+        laPage.setVgap(20);
+        laPage.setHgap(10);
+        Text rechercheTitre = new Text("Recherche de Boîtes / Pièces");
+        rechercheTitre.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 24px; -fx-font-weight: bold;");
+        laPage.add(rechercheTitre, 0, 0, 2, 1); // Occupe 2 colonnes
 
+        HBox zoneRecherche = new HBox(10);
+        zoneRecherche.setAlignment(Pos.CENTER_LEFT);
+        
+        TextField barreRecherche = new TextField();
+        barreRecherche.setPromptText("Entrez votre recherche...");
+        barreRecherche.setPrefWidth(400);
+        
+        Button boutonValiderRecherche = new Button("Rechercher");
+        boutonValiderRecherche.setStyle("-fx-background-color: #F47A13; -fx-text-fill: white; -fx-font-weight: bold;");
+        
+        zoneRecherche.getChildren().addAll(barreRecherche, boutonValiderRecherche);
+        laPage.add(zoneRecherche, 0, 1);
 
-    return laPage;
-}
+        HBox zoneFiltres = new HBox(15);
+        zoneFiltres.setAlignment(Pos.CENTER_LEFT);
+        
+        Label filtrerPar = new Label("Filtrer par :");
+        filtrerPar.setStyle("-fx-font-weight: bold;");
+        
+        ComboBox<String> comboFiltres = new ComboBox<>();
+        comboFiltres.getItems().addAll("Tous", "Par Thème", "Par Brique", "Par Numéro");
+        comboFiltres.setValue("Tous");
+        
+        zoneFiltres.getChildren().addAll(filtrerPar, comboFiltres);
+        laPage.add(zoneFiltres, 0, 2);
+
+        TableView<String> tableResultats = new TableView<>();
+        tableResultats.setPrefWidth(600);
+        tableResultats.setPrefHeight(300);
+        
+        TableColumn<String, String> colonneNom = new TableColumn<>("Nom");
+        colonneNom.setPrefWidth(150);
+        TableColumn<String, String> colonneTheme = new TableColumn<>("Thème");
+        colonneTheme.setPrefWidth(150);
+        TableColumn<String, String> colonneNbPiece = new TableColumn<>("Pièces");
+        colonneNbPiece.setPrefWidth(150);
+        TableColumn<String, String> colonneAnnee = new TableColumn<>("Année");
+        colonneAnnee.setPrefWidth(150);
+        String styleOrangePastel = "-fx-background-color: #FFF2E6; -fx-alignment: CENTER-LEFT;";
+        String styleBlanc = "-fx-background-color: #FFFFFF; -fx-alignment: CENTER-LEFT;";
+
+        colonneNom.setStyle(styleOrangePastel + " -fx-font-weight: bold;"); // En gras pour le nom
+        colonneTheme.setStyle(styleBlanc);
+        colonneNbPiece.setStyle(styleOrangePastel);
+        colonneAnnee.setStyle(styleBlanc);
+
+        // 2. Pour styliser les entêtes (les titres en haut) en orange flashy avec texte blanc :
+        tableResultats.setStyle(
+        ".column-header { -fx-background-color: #F47A13; }" +
+        ".column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }"
+        );
+        
+        tableResultats.getColumns().addAll(colonneNom, colonneTheme,colonneNbPiece,colonneAnnee);
+        tableResultats.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
+        tableResultats.setPlaceholder(new Label("Aucun résultat ne correspond à votre recherche."));
+        
+        laPage.add(tableResultats, 0, 3);
+
+        return laPage;
+    }
 
     private GridPane pageCreation(){
         GridPane laPage = new GridPane();
@@ -388,24 +456,46 @@ private GridPane pageRecherche() {
         VBox vbb = new VBox();
 
         HBox hba = new HBox();
-        TextField nomp = new TextField();
-        nomp.setPromptText("Numéro de la pièce");
-        Spinner<Integer> quantiteSpinner = new Spinner<>(1, 100, 1);
 
-        hba.getChildren().addAll(nomp, quantiteSpinner);
+        TextField nomp = new TextField();
+        nomp.setPromptText("Numéro pièce");
+        nomp.setPrefWidth(120);
+
+        TextField idCoulField = new TextField();
+        idCoulField.setPromptText("ID Couleur");
+        idCoulField.setPrefWidth(80);
+
+        Spinner<Integer> quantiteSpinner = new Spinner<>(1, 100, 1);
+        quantiteSpinner.setPrefWidth(80);
+
+        hba.getChildren().addAll(nomp, idCoulField, quantiteSpinner);
         hba.setSpacing(10);
 
         HBox hbb = new HBox();
         Button bout1 = new Button("Ajouter");
+
         ControleurBoutonAjouterPiece monControleur = new ControleurBoutonAjouterPiece(
             nomp, 
+            idCoulField,
             quantiteSpinner, 
-            taMaJ
+            taMaJ,
+            this.monCatalogue
         );
         bout1.setOnAction(monControleur);
-        Button bout2 = new Button("Supprimer");
+        nomp.setOnAction(monControleur);
+        idCoulField.setOnAction(monControleur);
 
-        hbb.getChildren().addAll(bout1,bout2);
+        Button bout2 = new Button("Supprimer");
+        ControleurBoutonSupprimerPiece monControleurSupprimer = new ControleurBoutonSupprimerPiece(
+            nomp, 
+            idCoulField,
+            quantiteSpinner, 
+            taMaJ,
+            this.monCatalogue
+        );
+        bout2.setOnAction(monControleurSupprimer);
+
+        hbb.getChildren().addAll(bout1, bout2);
         hbb.setSpacing(10);
 
         vbb.getChildren().addAll(hba,hbb);
@@ -487,6 +577,7 @@ private GridPane pageRecherche() {
         conteneurBoutonImporterTheme.setStyle(styleNormal);
         this.boutonImporterTheme.setOnMouseEntered(e -> conteneurBoutonImporterTheme.setStyle(styleSurvole));
         this.boutonImporterTheme.setOnMouseExited(e -> conteneurBoutonImporterTheme.setStyle(styleNormal));
+        this.boutonImporterTheme.setOnAction(new ControleurBoutonImporter(this));
 
         // bouton brique
         this.boutonImporterBrique = new Button();
@@ -504,6 +595,7 @@ private GridPane pageRecherche() {
         conteneurBoutonImporterBrique.setStyle(styleNormal);
         this.boutonImporterBrique.setOnMouseEntered(e -> conteneurBoutonImporterBrique.setStyle(styleSurvole));
         this.boutonImporterBrique.setOnMouseExited(e -> conteneurBoutonImporterBrique.setStyle(styleNormal));
+        this.boutonImporterBrique.setOnAction(new ControleurBoutonImporter(this));
 
         // bouton num
         this.boutonImporterNum = new Button();
@@ -521,13 +613,14 @@ private GridPane pageRecherche() {
         conteneurBoutonImporterNum.setStyle(styleNormal);
         this.boutonImporterNum.setOnMouseEntered(e -> conteneurBoutonImporterNum.setStyle(styleSurvole));
         this.boutonImporterNum.setOnMouseExited(e -> conteneurBoutonImporterNum.setStyle(styleNormal));
+        this.boutonImporterNum.setOnAction(new ControleurBoutonImporter(this));
 
         // bouton piece
         this.boutonImporterPiece = new Button();
         ImageView imgPiece = new ImageView("file:img/logoPiece.png");
         imgPiece.setFitHeight(tailleBoutonImage);
         imgPiece.setFitWidth(tailleBoutonImage);
-        Text textePiece = new Text("Par piece");
+        Text textePiece = new Text("Par pièce");
         textePiece.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
         StackPane.setMargin(textePiece, new javafx.geometry.Insets(tailleBoutonImage/1.7, 0, 0, 0));
         StackPane conteneurBoutonImporterPiece = new StackPane(imgPiece, textePiece);
@@ -538,13 +631,73 @@ private GridPane pageRecherche() {
         conteneurBoutonImporterPiece.setStyle(styleNormal);
         this.boutonImporterPiece.setOnMouseEntered(e -> conteneurBoutonImporterPiece.setStyle(styleSurvole));
         this.boutonImporterPiece.setOnMouseExited(e -> conteneurBoutonImporterPiece.setStyle(styleNormal));
+        this.boutonImporterPiece.setOnAction(new ControleurBoutonImporter(this));
 
         page.getChildren().addAll(this.boutonImporterTheme, this.boutonImporterBrique, this.boutonImporterNum, this.boutonImporterPiece);
         return page;
 
     }
 
-    
+    public GridPane pageImporterPar(String critere){
+        String styleNormal = "-fx-font-size: 20px; " +
+        "-fx-font-weight: bold; " +
+        "-fx-background-color: #F47A13; " +
+        "-fx-text-fill: white; " +
+        "-fx-background-radius: 25px; " +
+        "-fx-border-radius: 25px;";
+        String styleSurvole = 
+        "-fx-font-size: 20px; " +
+        "-fx-font-weight: bold; " +
+        "-fx-background-color: #ececec; " +
+        "-fx-text-fill: #F47A13; " +
+        "-fx-background-radius: 25px; " +
+        "-fx-border-radius: 25px;";
+
+        GridPane gridPane = new GridPane();
+        gridPane.setAlignment(Pos.CENTER);
+        VBox accueil = new VBox(100);
+        accueil.setAlignment(Pos.CENTER);
+        accueil.setPadding(new Insets(40));
+        Text parCritere = new Text("Par " + critere);
+        parCritere.setStyle("-fx-font-size: 50px; -fx-font-weight: bold;");
+        
+
+        this.tfParemetre = new TextField();
+        this.tfParemetre.setPromptText(critere);
+        this.tfParemetre.setStyle(
+        "-fx-font-size: 20px; " +
+        "-fx-alignment: center; " +
+        "-fx-background-radius: 25px; " +
+        "-fx-border-radius: 25px; " +
+        "-fx-border-color: #cccccc; " + 
+        "-fx-border-width: 1px;"
+        );
+        this.tfParemetre.setPrefWidth(500);
+        this.tfParemetre.setMaxWidth(500);
+        this.tfParemetre.setPrefHeight(60);
+        this.tfParemetre.setMaxHeight(60);
+        this.boutonImporter = new Button("Importer");
+        this.boutonImporter.setPrefWidth(300);
+        this.boutonImporter.setMaxWidth(300);
+        this.boutonImporter.setPrefHeight(60);
+        this.boutonImporter.setMaxHeight(60);
+        this.boutonImporter.setStyle(styleNormal);
+
+        this.boutonImporter.setOnMouseEntered(e -> this.boutonImporter.setStyle(styleSurvole));
+        this.boutonImporter.setOnMouseExited(e -> this.boutonImporter.setStyle(styleNormal));
+        this.boutonImporter.setOnAction(new ControleurImporter(this.monCatalogue, this));
+        accueil.getChildren().addAll(parCritere, this.tfParemetre, this.boutonImporter);
+        gridPane.getChildren().add(accueil);
+        return gridPane;
+    }
+
+    public String getTextParemetre(){
+        return this.tfParemetre.getText();
+    }
+
+    public String getPromptTextParametre(){
+        return this.tfParemetre.getPromptText();
+    }
 
     public void modeCreerBoite(){
         this.root.setTop(this.titre("Créez votre Boîte", true, false));
@@ -571,5 +724,22 @@ private GridPane pageRecherche() {
     public void modeImporter(){
         this.root.setTop(this.titre("Importer des boites", true, false));
         this.root.setCenter(this.pageImporter());
+    }
+
+    public void modeImporterParTheme(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporterPar("thème"));
+    }
+    public void modeImporterParBrique(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporterPar("brique"));
+    }
+    public void modeImporterParNum(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporterPar("num"));
+    }
+    public void modeImporterParPiece(){
+        this.root.setTop(this.titre("Importer des boites", true, false));
+        this.root.setCenter(this.pageImporterPar("pièce"));
     }
 }

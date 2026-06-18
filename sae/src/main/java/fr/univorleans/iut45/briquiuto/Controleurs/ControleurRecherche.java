@@ -31,7 +31,7 @@ public class ControleurRecherche implements EventHandler<ActionEvent> {
         tableResultats.getItems().clear();
 
         // Récupérer toutes les boîtes existantes
-        Set<Boite> toutesLesBoites = catalogue.getGestionnaireBoites().getAllBoites(); 
+        Set<Boite> toutesLesBoites = this.catalogue.getGestionnaireBoites().getAllBoites(); 
         System.out.println("Taille : " + toutesLesBoites.size());
         for (Boite b : toutesLesBoites) {
             boolean correspond = false;
