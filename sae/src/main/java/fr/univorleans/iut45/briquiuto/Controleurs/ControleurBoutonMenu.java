@@ -18,6 +18,6 @@ public class ControleurBoutonMenu implements EventHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        this.vue.modeMenu();
+        //this.vue.modeMenu();
     }
 }
