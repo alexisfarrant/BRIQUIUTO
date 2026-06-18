@@ -49,6 +49,7 @@ public class BriquIutO extends Application {
     private ComboBox<String> comboFiltres;
     private ComboBox<String> comboTri;
     private TableView<Boite> tableResultats;
+    private ContextMenu menuDeroulant;
     private TableView<TableauCollection> tableCollection;
     private PasswordField pfMdp;
     private TextField tfParametre;
@@ -63,6 +64,7 @@ public class BriquIutO extends Application {
     private StackPane pageAuthentification;
     private Catalogue monCatalogue;
     private Collection collection;
+    private Button logo;
     
     public static void main(String[] args) {
         launch(args);
@@ -78,7 +80,6 @@ public class BriquIutO extends Application {
 
     @Override
     public void init() {
-
         this.connexionAppli = new ConnexionAppli();
         this.monCatalogue = new Catalogue();
         this.collection = new Collection(monCatalogue, this.connexionAppli.getIdentifiant());
@@ -92,7 +93,8 @@ public class BriquIutO extends Application {
         this.root.setStyle("-fx-background-color: white;");
         
         this.root.setTop(titre("Briqu’IUT’O", false, false));
-        this.root.setCenter(pageConnection()); 
+        this.root.setCenter(pageConnection());
+        this.desactiverLogo();
         
         Scene scene = new Scene(this.root);
         
@@ -115,16 +117,25 @@ public class BriquIutO extends Application {
     }  
 
     private HBox titre(String texte, boolean isBoutonMaison, boolean isBoutonCollection ) {
-    
         HBox banniere = new HBox();
         banniere.setAlignment(Pos.CENTER_LEFT);
         banniere.setStyle(
         "-fx-background-color: #FCE2A6;" +
         "-fx-padding: 50px 30px 50px 30px;"
         );
+        this.logo = new Button();
+        logo.setStyle(
+        "-fx-background-color: white;" +
+        "-fx-background-radius: 50%;" +
+        "-fx-min-width: 40px; -fx-max-width: 40px;" +
+        "-fx-min-height: 40px; -fx-max-height: 40px;" +
+        "-fx-padding: 0;"
+        );
         ImageView imgLogo = new ImageView("file:img/logo.png");
         imgLogo.setFitHeight(55); 
         imgLogo.setPreserveRatio(true);
+        logo.setGraphic(imgLogo);
+        logo.setOnAction(new ControleurBoutonAccueil(this, this.connexionAppli));
         Label title = new Label(texte);
         title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
         title.setTextAlignment(TextAlignment.CENTER);
@@ -159,7 +170,7 @@ public class BriquIutO extends Application {
             "-fx-padding: 0;"
             );
             this.boutonCollection.setOnAction(new ControleurBoutonCollection(this, this.collection));
-            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonCollection, espaceApres, this.boutonMenu);
+            banniere.getChildren().addAll(logo, espaceGauche, title, espaceDroite, this.boutonCollection, espaceApres, this.boutonMenu);
         }
         else if (isBoutonMaison){
             this.boutonMaison=new Button();
@@ -174,21 +185,35 @@ public class BriquIutO extends Application {
             "-fx-min-height: 40px; -fx-max-height: 40px;" +
             "-fx-padding: 0;"
             );
-            this.boutonMaison.setOnAction(new ControleurBoutonAccueil(this));
-            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMaison, espaceApres, this.boutonMenu);
+            this.boutonMaison.setOnAction(new ControleurBoutonAccueil(this, this.connexionAppli));
+            banniere.getChildren().addAll(logo, espaceGauche, title, espaceDroite, this.boutonMaison, espaceApres, this.boutonMenu);
         }
         else{
-            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, espaceApres, this.boutonMenu);
+            banniere.getChildren().addAll(logo, espaceGauche, title, espaceDroite, espaceApres, this.boutonMenu);
         }
         this.boutonMenu.setOnAction(new ControleurBoutonMenu(this));
         return banniere;
     }
 
+    public void desactiverLogo(){
+    if (this.logo != null) {
+        this.logo.setMouseTransparent(true);  // Bloque tous les clics et effets de survol
+        this.logo.setFocusTraversable(false); // Évite qu'on puisse le sélectionner avec la touche Tab
+        }
+    }
+
+public void activerLogo(){
+    if (this.logo != null) {
+        this.logo.setMouseTransparent(false); // Rend à nouveau le bouton cliquable
+        this.logo.setFocusTraversable(true);
+        }
+    }
 
     
 
     private StackPane pageConnection(){ //**Saisir des préventions d'alertes+Bouton griser tant que tf pas remplis */
         StackPane p = new StackPane();
+        this.desactiverLogo();
         VBox authentification = new VBox(20);
         Text bienvenue = new Text("Bienvenue, veuillez vous\nauthentifier ");
         bienvenue.setStyle("-fx-font-family: 'Open Sans'; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: black;");
@@ -815,6 +840,96 @@ public class BriquIutO extends Application {
 
     }
 
+<<<<<<< HEAD
+=======
+    public void modeProfil(){
+        ContextMenu menuProfil = new ContextMenu();
+        int taille = 40;
+        menuProfil.setStyle("-fx-background-color: white; "+ 
+        "-fx-font-size: "+ taille +"px; " +
+        "-fx-background-radius: 15px; " +
+        "-fx-border-color: #F47A13; "+
+        "-fx-border-radius: 15px; "+
+        "-fx-border-width: 2px; "+
+        "-fx-padding: 10px;");
+        Label labelIdentifiant = new Label("Identifiant: " + this.connexionAppli.getIdentifiant());
+        labelIdentifiant.setStyle("-fx-font-weight: bold; -fx-text-fill: black; -fx-padding: 5px 20px; -fx-background-color: white;");
+        labelIdentifiant.setFocusTraversable(false);
+
+        CustomMenuItem textIdentifiant = new CustomMenuItem(labelIdentifiant);
+        textIdentifiant.setHideOnClick(false);
+        textIdentifiant.setStyle(
+        "-fx-background-color: white; " +
+        "-fx-border-width: 0; " +
+        "-fx-border-color: transparent; " +
+        "-fx-background-insets: 0; " +
+        "-fx-focus-color: transparent; " +
+        "-fx-faint-focus-color: transparent; " +
+        "-fx-background-radius: 0; " +
+        "-fx-padding: 0;"
+    );
+        menuProfil.getItems().add(textIdentifiant);
+        menuProfil.show(this.boutonMenu, javafx.geometry.Side.BOTTOM, 5, 5);
+
+    }
+
+    public void modeMenu(){
+        this.menuDeroulant = new ContextMenu();
+        int taille = 40;
+        this.menuDeroulant.setStyle("-fx-background-color: white; "+ 
+        "-fx-font-size: "+ taille +"px; " +
+        "-fx-background-radius: 15px; " +
+        "-fx-border-color: #F47A13; "+
+        "-fx-border-radius: 15px; "+
+        "-fx-border-width: 2px; "+
+        "-fx-padding: 10px;");
+        
+
+        MenuItem boutonProfil = new MenuItem("Profil");
+        boutonProfil.setOnAction(new ControleurModeProfil(this));
+        ImageView profil;
+        if (this.connexionAppli.getRole().equals("admin")){
+            profil = new ImageView(new Image("file:img/imageYuki.jpeg"));
+        }
+        else{
+            profil = new ImageView(new Image("file:img/logoUtilisateur.png"));
+        }
+        profil.setFitHeight(taille);
+        profil.setFitWidth(taille);
+        boutonProfil.setGraphic(profil);
+        MenuItem boutonParametres = new MenuItem("Paramètres");
+        ImageView parametre = new ImageView(new Image("file:img/logoParametres.png"));
+        parametre.setFitHeight(taille);
+        parametre.setFitWidth(taille);
+        boutonParametres.setGraphic(parametre);
+        MenuItem boutonAPropos = new MenuItem("A propos");
+        ImageView information = new ImageView(new Image("file:img/logoInformation.png"));
+        information.setFitHeight(taille);
+        information.setFitWidth(taille);
+        boutonAPropos.setGraphic(information);
+        MenuItem boutonDeconnexion = new MenuItem("Se déconnecter");
+        boutonDeconnexion.setOnAction(new ControleurDeconnexion(this.connexionAppli, this, this.collection));
+        boutonDeconnexion.setStyle("-fx-text-fill: red;");
+        if (this.connexionAppli.getRole()==null){
+            this.menuDeroulant.getItems().addAll(boutonProfil, boutonParametres, boutonAPropos, new SeparatorMenuItem(), boutonDeconnexion);
+        }
+        else if (this.connexionAppli.getRole().equals("admin")){
+            MenuItem boutonModeAdmin = new MenuItem("Mode admin");
+            MenuItem boutonModeUtilisateur = new MenuItem("Mode utilisateur");
+            boutonModeAdmin.setOnAction(new ControleurModeAdmin(this));
+            boutonModeUtilisateur.setOnAction(new ControleurModeUtilisateur(this));
+            this.menuDeroulant.getItems().addAll(boutonProfil, boutonParametres, boutonAPropos, boutonModeAdmin, boutonModeUtilisateur, new SeparatorMenuItem(), boutonDeconnexion);
+        }
+        else{
+            this.menuDeroulant.getItems().addAll(boutonProfil, boutonParametres, boutonAPropos, new SeparatorMenuItem(), boutonDeconnexion);
+        }
+        this.menuDeroulant.show(this.boutonMenu, javafx.geometry.Side.BOTTOM, 5, 5);
+        
+        
+
+    }
+
+>>>>>>> main
     public String getTextParametre(){
         return this.tfParametre.getText();
     }
@@ -862,10 +977,11 @@ public class BriquIutO extends Application {
     }
 
     public void modeConnexion() {
-    this.tfIdentifiant.clear();
-    this.pfMdp.clear();
-    this.root.setTop(titre("Authentification",false,false));
-    this.root.setCenter(pageConnection());
+        this.tfIdentifiant.clear();
+        this.pfMdp.clear();
+        desactiverLogo();
+        this.root.setTop(titre("Authentification",false,false));
+        this.root.setCenter(pageConnection());
     }
 
     public void modeAccueil(){
@@ -899,4 +1015,15 @@ public class BriquIutO extends Application {
         this.root.setTop(this.titre("Importer des boites", true, false));
         this.root.setCenter(this.pageImporterPar("pièce"));
     }
+
+    public void modeAdmin() {
+    this.root.setTop(titre("Briqu’IUT’O - Administration", true, false)); 
+    this.root.setCenter(new PageAdmin(this));
+    this.activerLogo();
+    }
+
+    public Catalogue getMonCatalogue() {
+        return this.monCatalogue;
+    }
+
 }

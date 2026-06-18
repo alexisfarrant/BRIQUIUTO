@@ -30,7 +30,11 @@ public class Catalogue {
         try {
             this.laConnexion = new ConnexionMySQL();
             //this.laConnexion.connecter("localhost", "LEGO", "root", "secret");
+<<<<<<< HEAD
             this.laConnexion.connecter("servinfo-maria", "DBo22501394", "o22501394","o22501394");
+=======
+            this.laConnexion.connecter("servinfo-maria", "LEGO", "o22501394","o22501394");
+>>>>>>> main
         } catch (Exception e) {
             System.out.println("connexion n'a pas pu être effectuée");
         }
