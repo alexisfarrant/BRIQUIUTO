@@ -190,10 +190,7 @@ public class BriquIutO extends Application {
         else{
             banniere.getChildren().addAll(logo, espaceGauche, title, espaceDroite, espaceApres, this.boutonMenu);
         }
-<<<<<<< HEAD
-=======
         this.boutonMenu.setOnAction(new ControleurBoutonMenu(this));
->>>>>>> 75e96a7fc5e9755dffd26affce78b5addcf929a2
         return banniere;
     }
 
@@ -462,10 +459,7 @@ public void activerLogo(){
         String styleOrangePastel = "-fx-background-color: #FFF2E6; -fx-alignment: CENTER-LEFT;";
         String styleBlanc = "-fx-background-color: #FFFFFF; -fx-alignment: CENTER-LEFT;";
 
-<<<<<<< HEAD
-=======
         colonneId.setStyle(styleBlanc);
->>>>>>> 75e96a7fc5e9755dffd26affce78b5addcf929a2
         colonneNom.setStyle(styleOrangePastel + " -fx-font-weight: bold;");
         colonneTheme.setStyle(styleBlanc);
         colonneNbPiece.setStyle(styleOrangePastel);
@@ -847,8 +841,6 @@ public void activerLogo(){
 
     }
 
-<<<<<<< HEAD
-=======
 
     public void modeMenu(){
         ContextMenu menuDeroulant = new ContextMenu();
@@ -901,7 +893,6 @@ public void activerLogo(){
 
     }
 
->>>>>>> 75e96a7fc5e9755dffd26affce78b5addcf929a2
     public String getTextParametre(){
         return this.tfParametre.getText();
     }
