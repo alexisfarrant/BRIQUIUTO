@@ -1,5 +1,6 @@
 package fr.univorleans.iut45.briquiuto.interfaceutilisateur;
 
+import fr.univorleans.iut45.briquiuto.Controleurs.ControleurBoutonSupprimerCatalogue;
 import fr.univorleans.iut45.briquiuto.accesDonnees.Utilisateur;
 import fr.univorleans.iut45.briquiuto.metier.Boite;
 import javafx.geometry.Insets;
@@ -41,7 +42,7 @@ public class PageAdmin extends BorderPane {
         this.pageCourante = 0;
         
         this.setCenter(this.pageCatalogue());
-        this.majPagination();
+        this.majTableau();
     }
 
     private GridPane pageMenu() {
@@ -77,9 +78,9 @@ public class PageAdmin extends BorderPane {
         Button btnCatalogue = new Button();
         VBox contentCatalogue = new VBox(15);
         contentCatalogue.setAlignment(Pos.CENTER);
-        ImageView imgCatalog = new ImageView("file:img/logoModif.png"); 
+        ImageView imgCatalog = new ImageView("file:img/catalogueLego.jpg"); 
         imgCatalog.setFitHeight(100); imgCatalog.setPreserveRatio(true);
-        Text txtCatalog = new Text("Modérer le\nCatalogue");
+        Text txtCatalog = new Text("Gérer le\nCatalogue");
         txtCatalog.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
         txtCatalog.setTextAlignment(TextAlignment.CENTER);
         contentCatalogue.getChildren().addAll(imgCatalog, txtCatalog);
@@ -113,10 +114,12 @@ public class PageAdmin extends BorderPane {
     }
 
     public void chargerDonnees() {
-}
+    }
 
 
-    private GridPane pageCatalogue() {
+    
+
+    public GridPane pageCatalogue() {
         String styleBoutonNormal = "-fx-font-weight: bold; -fx-background-color: #F47A13; -fx-text-fill: white;";
         String styleBoutonSurvole = "-fx-font-weight: bold; -fx-background-color: #ececec; -fx-text-fill: #F47A13;";
 
@@ -127,13 +130,7 @@ public class PageAdmin extends BorderPane {
         laPage.setHgap(10);
         laPage.setStyle("-fx-font-size: 30px;");
 
-
-        Button btnRetour = new Button("◀ Retour au Menu");
-        btnRetour.setStyle("-fx-background-color: #6C757D; -fx-text-fill: white; -fx-font-size: 18px;");
-        btnRetour.setOnAction(e -> this.modeMenu());
-        laPage.add(btnRetour, 0, 0);
-
-        Text titre = new Text("Modération du Catalogue");
+        Text titre = new Text("Gérer le Catalogue");
         titre.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 24px; -fx-font-weight: bold;");
         laPage.add(titre, 0, 1, 2, 1);
 
@@ -167,6 +164,7 @@ public class PageAdmin extends BorderPane {
 
         String styleOrangePastel = "-fx-background-color: #FFF2E6; -fx-alignment: CENTER-LEFT;";
         String styleBlanc = "-fx-background-color: #FFFFFF; -fx-alignment: CENTER-LEFT;";
+        colonneId.setStyle(styleBlanc);
         colonneNom.setStyle(styleOrangePastel + " -fx-font-weight: bold;");
         colonneTheme.setStyle(styleBlanc);
         colonneNbPiece.setStyle(styleOrangePastel);
@@ -189,10 +187,10 @@ public class PageAdmin extends BorderPane {
         this.btnSuivant.setStyle("-fx-font-size: 18px;");
         this.lblPage.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
-        this.btnPrecedent.setOnAction(e -> { if (pageCourante > 0) { pageCourante--; majPagination(); } });
+        this.btnPrecedent.setOnAction(e -> { if (pageCourante > 0) { pageCourante--; majTableau(); } });
         this.btnSuivant.setOnAction(e -> {
             int maxPage = (int) Math.ceil((double) listeComplete.size() / TAILLE_PAGE) - 1;
-            if (pageCourante < maxPage) { pageCourante++; majPagination(); }
+            if (pageCourante < maxPage) { pageCourante++; majTableau(); }
         });
 
         barrePagination.getChildren().addAll(this.btnPrecedent, this.lblPage, this.btnSuivant);
@@ -201,8 +199,8 @@ public class PageAdmin extends BorderPane {
         HBox zoneActions = new HBox(20);
         zoneActions.setAlignment(Pos.CENTER_LEFT);
         
-        Button btnModifier = new Button("✏ Modifier");
-        Button btnSupprimer = new Button("❌ Supprimer");
+        Button btnModifier = new Button("Modifier");
+        Button btnSupprimer = new Button("Supprimer");
         btnModifier.setStyle(styleBoutonNormal);
         btnSupprimer.setStyle("-fx-font-weight: bold; -fx-background-color: #D9534F; -fx-text-fill: white;");
 
@@ -216,24 +214,7 @@ public class PageAdmin extends BorderPane {
             }
         });
 
-        btnSupprimer.setOnAction(e -> {
-            Boite selectionnee = this.tableAdminCatalogue.getSelectionModel().getSelectedItem();
-            if (selectionnee != null) {
-                Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
-                confirmation.setTitle("Confirmation");
-                confirmation.setHeaderText("Supprimer la boîte : " + selectionnee.getNomBoite() + " ?");
-                confirmation.setContentText("Cette action supprimera définitivement la boîte du catalogue.");
-                
-                Optional<ButtonType> result = confirmation.showAndWait();
-                if (result.isPresent() && result.get() == ButtonType.OK) {
-                    this.app.getMonCatalogue().getGestionnaireBoites().getAllBoites().remove(selectionnee);
-                    this.listeComplete.remove(selectionnee);
-                    majPagination();
-                }
-            } else {
-                afficherAlerte("Sélection requise", "Veuillez sélectionner une boîte à supprimer.");
-            }
-        });
+        btnSupprimer.setOnAction(new ControleurBoutonSupprimerCatalogue(this, this.app.getMonCatalogue()));
 
         zoneActions.getChildren().addAll(btnModifier, btnSupprimer);
         laPage.add(zoneActions, 0, 5, 2, 1);
@@ -241,7 +222,7 @@ public class PageAdmin extends BorderPane {
         return laPage;
     }
 
-    private void majPagination() {
+    public void majTableau() {
         int totalBoites = listeComplete.size();
         int maxPage = (int)  (totalBoites / TAILLE_PAGE - 1);
         if (maxPage < 0) maxPage = 0;
@@ -262,8 +243,23 @@ public class PageAdmin extends BorderPane {
         this.btnSuivant.setDisable(pageCourante >= maxPage);
     }
 
-    private void afficherAlerte(String titre, String message) {
+    public void afficherAlerte(String titre, String message) {
         Alert a = new Alert(Alert.AlertType.WARNING);
-        a.setTitle(titre); a.setHeaderText(null); a.setContentText(message); a.showAndWait();
+        a.setTitle(titre); 
+        a.setHeaderText(null); 
+        a.setContentText(message); 
+        a.showAndWait();
+    }
+
+    public Boite getBoiteSelectionneCatalogue(){
+        return this.tableAdminCatalogue.getSelectionModel().getSelectedItem();
+    }
+
+    public List<Boite> getListComplete(){
+        return this.listeComplete;
+    }
+
+    public void setListComplete(List<Boite> liste){
+        this.listeComplete = liste;
     }
 }

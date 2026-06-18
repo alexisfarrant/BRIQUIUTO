@@ -50,6 +50,6 @@ public class ContenuPiece{
 
     @Override
     public String toString(){
-        return "\n"+this.piece + " est de couleur : " + this.couleur + " en " + this.quantitePiece + " exemplaires " + " piece summplementaires : " + this.enSupplement;
+        return "\n"+this.piece + " est de couleur : " + this.couleur + " en " + this.quantitePiece + " exemplaires " + " piece summplementaires : " + this.enSupplement + "\n";
     }
 }

@@ -30,4 +30,8 @@ public class Piece{
     public int hashCode(){
         return Objects.hash(this.numPiece);
     }
+    @Override
+    public String toString(){
+        return "La pièce " + this.nomPiece + " numéro " + this.numPiece + " appartient a la catégorie" + this.categorie ;
+    }
 }

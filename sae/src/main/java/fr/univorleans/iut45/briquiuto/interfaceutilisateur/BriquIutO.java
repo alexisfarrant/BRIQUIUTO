@@ -45,7 +45,6 @@ public class BriquIutO extends Application {
     private Button boutonImporter;
     private TextField tfIdentifiant;
     private TextField barreRecherche;
-    private TextField ajouterCollection;
     private ComboBox<String> comboFiltres;
     private ComboBox<String> comboTri;
     private TableView<Boite> tableResultats;
@@ -469,7 +468,7 @@ public void activerLogo(){
         this.tableResultats.setStyle(
         ".column-header { -fx-background-color: #F47A13; }" +
         ".column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }" +
-        ".column-header-background { -fx-border-color: #000000; -fx-border-width: 0 0 2px 0; }"
+        ".column-header-background { -fx-border-color: #000000; -fx-border-width: 0 0 2px 0; }" 
         );
         
         this.tableResultats.getColumns().addAll(colonneId, colonneNom, colonneTheme,colonneNbPiece,colonneAnnee);
@@ -480,19 +479,14 @@ public void activerLogo(){
         
         laPage.add(this.tableResultats, 0, 3);
 
-        this.ajouterCollection = new TextField();
-        this.ajouterCollection.setPromptText("Ajouter a la collection (Id)");
-        this.ajouterCollection.setPrefWidth(400);
-
         
-        Button boutonAjouterCollection = new Button("Ajouter");
+        Button boutonAjouterCollection = new Button("Ajouter a ma collection");
         boutonAjouterCollection.setStyle(styleNormal);
-        boutonAjouterCollection.setOnAction(new ControleurCollection(this.collection, this.monCatalogue, this));
+        boutonAjouterCollection.setOnAction(new ControleurBoutonAjouterCollection(this, this.collection));
         boutonAjouterCollection.setOnMouseEntered(e -> boutonAjouterCollection.setStyle(styleSurvole));
         boutonAjouterCollection.setOnMouseExited(e -> boutonAjouterCollection.setStyle(styleNormal));
 
-        laPage.add(this.ajouterCollection, 0, 4);
-        laPage.add(boutonAjouterCollection, 1, 4);
+        laPage.add(boutonAjouterCollection, 0, 4);
         laPage.setStyle("-fx-font-size: 30px;");
 
         return laPage;
@@ -791,6 +785,20 @@ public void activerLogo(){
     }
 
     public GridPane pageCollection(){
+        
+        String styleNormal = "-fx-font-size: 20px; " +
+        "-fx-font-weight: bold; " +
+        "-fx-background-color: #D9534F; " +
+        "-fx-text-fill: white; " +
+        "-fx-background-radius: 25px; " +
+        "-fx-border-radius: 25px;";
+        String styleSurvole = 
+        "-fx-font-size: 20px; " +
+        "-fx-font-weight: bold; " +
+        "-fx-background-color: #ececec; " +
+        "-fx-text-fill: #D9534F; " +
+        "-fx-background-radius: 25px; " +
+        "-fx-border-radius: 25px;";
 
         GridPane gridPane = new GridPane();
         this.tableCollection = new TableView<>();
@@ -833,10 +841,20 @@ public void activerLogo(){
         this.tableCollection.setPrefHeight(450);
         this.tableCollection.setPrefWidth(1500);
 
+        Button boutonSupprimer = new Button("Supprimer une boite de ma collection");
+        boutonSupprimer.setStyle(styleNormal);
+        boutonSupprimer.setOnMouseEntered(e -> boutonSupprimer.setStyle(styleSurvole));
+        boutonSupprimer.setOnMouseExited(e -> boutonSupprimer.setStyle(styleNormal));
+        boutonSupprimer.setOnAction(new ControleurBoutonSupprimerCollection(this, this.collection));
+
         
+
         gridPane.add(this.tableCollection, 0, 1);
+        gridPane.add(boutonSupprimer, 0, 2);
         gridPane.setStyle("-fx-font-size: 30px;");
         gridPane.setAlignment(javafx.geometry.Pos.CENTER);
+        GridPane.setHalignment(boutonSupprimer, javafx.geometry.HPos.CENTER);
+        GridPane.setMargin(boutonSupprimer, new javafx.geometry.Insets(30, 0, 0, 0));
         gridPane.setPadding(new javafx.geometry.Insets(30));
         return gridPane;
 
@@ -929,12 +947,16 @@ public void activerLogo(){
 
     }
 
-    public String getTextParametre(){
-        return this.tfParametre.getText();
+    public Boite getBoiteSelectionneResultats(){
+        return this.tableResultats.getSelectionModel().getSelectedItem();
     }
 
-    public String getTextAjouterCollection(){
-        return this.ajouterCollection.getText();
+    public TableauCollection getBoiteSelectionneCollection(){
+        return this.tableCollection.getSelectionModel().getSelectedItem();
+    }
+
+    public String getTextParametre(){
+        return this.tfParametre.getText();
     }
 
     public String getTextParametre2(){
