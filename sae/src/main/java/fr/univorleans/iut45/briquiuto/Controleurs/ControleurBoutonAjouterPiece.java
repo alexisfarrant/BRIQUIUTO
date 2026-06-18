@@ -127,4 +127,12 @@ public class ControleurBoutonAjouterPiece implements EventHandler<ActionEvent> {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    public static Map<String, Integer> getPanierQuantites() {
+        return panierQuantites;
+    }
+
+    public static Map<String, String> getPanierDescriptions() {
+        return panierDescriptions;
+    }
 }

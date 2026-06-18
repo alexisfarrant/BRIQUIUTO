@@ -11,7 +11,6 @@ import javafx.scene.control.Spinner;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
-import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class ControleurBoutonRetirerPiece implements EventHandler<ActionEvent> {
@@ -21,9 +20,6 @@ public class ControleurBoutonRetirerPiece implements EventHandler<ActionEvent> {
     private Spinner<Integer> spinnerQuantite;
     private TextArea textAreaAffichage;
     private Catalogue catalogue;
-
-    private static final Map<String, Integer> panierQuantites = new LinkedHashMap<>();
-    private static final Map<String, String> panierDescriptions = new LinkedHashMap<>();
 
     public ControleurBoutonRetirerPiece(TextField tfNomPiece, TextField tfIdCouleur, 
                                         Spinner<Integer> spinnerQuantite, TextArea textAreaAffichage, 
@@ -37,6 +33,9 @@ public class ControleurBoutonRetirerPiece implements EventHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent event) {
+        Map<String, Integer> panierQ = ControleurBoutonAjouterPiece.getPanierQuantites();
+        Map<String, String> panierD = ControleurBoutonAjouterPiece.getPanierDescriptions();
+
         String saisiePiece = this.tfNomPiece.getText().trim();
         String couleurSaisie = this.tfIdCouleur.getText().trim();
         int quantiteSaisie = this.spinnerQuantite.getValue();
@@ -63,19 +62,24 @@ public class ControleurBoutonRetirerPiece implements EventHandler<ActionEvent> {
             return;
         }
         
-        
         String cleUnique = pieceTrouvee.getNumPiece() + "_" + couleurTrouvee.getNomCoul();
 
-        if (!panierQuantites.containsKey(cleUnique)) {
+        if (!panierQ.containsKey(cleUnique)) {
             afficherAlerte("Pièce non présente", "La pièce '" + pieceTrouvee.getNomPiece() + "' de couleur '" + couleurTrouvee.getNomCoul() + "' n'est pas présente dans le panier.");
             return;
         }
 
+        int ancienneQuantite = panierQ.get(cleUnique);
+        int nouvelleQuantite = ancienneQuantite - quantiteSaisie;
 
-        int ancienneQuantite = panierQuantites.get(cleUnique);
-        panierQuantites.put(cleUnique, ancienneQuantite - quantiteSaisie);
+        if (nouvelleQuantite <= 0) {
+            panierQ.remove(cleUnique);
+            panierD.remove(cleUnique);
+        } else {
+            panierQ.put(cleUnique, nouvelleQuantite);
+        }
 
-        mettreAJourTextArea();
+        mettreAJourTextArea(panierQ, panierD);
 
         this.tfNomPiece.clear();
         this.tfIdCouleur.clear();
@@ -110,12 +114,12 @@ public class ControleurBoutonRetirerPiece implements EventHandler<ActionEvent> {
         return null;
     }
 
-    private void mettreAJourTextArea() {
+    private void mettreAJourTextArea(Map<String, Integer> panierQ, Map<String, String> panierD) {
         StringBuilder sb = new StringBuilder();
-        for (Map.Entry<String, Integer> entry : panierQuantites.entrySet()) {
+        for (Map.Entry<String, Integer> entry : panierQ.entrySet()) {
             String cle = entry.getKey();
             int quantiteTotale = entry.getValue();
-            String descriptionBrique = panierDescriptions.get(cle);
+            String descriptionBrique = panierD.get(cle);
 
             sb.append(descriptionBrique)
               .append(" | Quantité : ")
