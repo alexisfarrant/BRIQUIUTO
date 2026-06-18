@@ -2,6 +2,8 @@ package fr.univorleans.iut45.briquiuto.accesDonnees;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 import fr.univorleans.iut45.briquiuto.metier.ConnexionMySQL;
 
@@ -87,4 +89,20 @@ public class ConnexionAppli {
         }
         return empreinte + "";
     }
+
+
+    public List<Utilisateur> getTousLesUtilisateurs() {
+    List<Utilisateur> liste = new ArrayList<>();
+    try {
+        PreparedStatement ps = this.laConnexion.prepareStatement("SELECT identifiant FROM UTILISATEUR WHERE role = 'utilisateur'");
+        ResultSet rs = ps.executeQuery();
+        
+        while (rs.next()) {
+            liste.add(new Utilisateur(rs.getString("identifiant")));
+        }
+    } catch (Exception e) {
+        System.out.println("Erreur lors de la récupération des utilisateurs : " + e.getMessage());
+    }
+    return liste;
+}
 }

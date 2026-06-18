@@ -26,9 +26,12 @@ public class ControleurConnexion implements EventHandler<ActionEvent> {
         Button bouton = (Button) actionEvent.getSource();
         if (bouton.getText().equals("Se connecter")){
             if (this.modele.seConnecter(this.vue.getIdentifiant(), this.vue.getMotDePasse())){
-                this.vue.modeAccueil();
                 this.collection.setIdentifiant(this.vue.getIdentifiant());
-
+                if (this.modele.getRole() != null && this.modele.getRole().equalsIgnoreCase("admin")) {
+                    this.vue.modeAdmin();
+                } else {
+                    this.vue.modeAccueil();
+                }
             }
             else{
                 Alert alert = new Alert(AlertType.ERROR);
