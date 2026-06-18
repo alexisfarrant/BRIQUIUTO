@@ -21,7 +21,11 @@ public class Collection{
         this.identifiant = identifiantUtilisateur;
         try {
             this.laConnexion = new ConnexionMySQL();
+<<<<<<< HEAD
             //this.laConnexion.connecter("localhost", "APPLILEGO", "root", "secret");
+=======
+            // this.laConnexion.connecter("localhost", "APPLILEGO", "root", "secret");
+>>>>>>> devBilal
             this.laConnexion.connecter("servinfo-maria", "DBo22501394", "o22501394", "o22501394");
         } catch (Exception e) {
             System.out.println("la connexion n'a pas pu être effectuée");

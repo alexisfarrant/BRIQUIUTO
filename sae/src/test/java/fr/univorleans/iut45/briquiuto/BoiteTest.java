@@ -78,7 +78,7 @@ public class BoiteTest {
         pieces.add(cp);
 
         catalogue.composerBoitePersonnalise("maBoite", pieces);
-        assertNotNull(gboites.getBoiteByNom("maBoite"));
+        assertNotNull(gboites.getBoiteByNomLike("maBoite"));
 
         
     
