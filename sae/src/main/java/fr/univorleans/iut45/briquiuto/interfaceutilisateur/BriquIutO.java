@@ -22,18 +22,11 @@ import java.util.List;
 import javax.swing.ButtonGroup;
 
 import fr.univorleans.iut45.briquiuto.Controleurs.*;
-<<<<<<< HEAD
-import fr.univorleans.iut45.briquiuto.accesDonnees.*;
-import fr.univorleans.iut45.briquiuto.accesDonnees.GestionnaireBoite;
-import fr.univorleans.iut45.briquiuto.accesDonnees.GestionnaireTheme;
-import fr.univorleans.iut45.briquiuto.metier.*;
-=======
 import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
 import fr.univorleans.iut45.briquiuto.accesDonnees.ConnexionAppli;
 import fr.univorleans.iut45.briquiuto.metier.*;
 import fr.univorleans.iut45.briquiuto.accesDonnees.TableauCollection;
 import fr.univorleans.iut45.briquiuto.accesDonnees.Collection;
->>>>>>> main
 
 import java.util.Arrays;
 import java.io.File;
@@ -70,6 +63,7 @@ public class BriquIutO extends Application {
     private StackPane pageAuthentification;
     private Catalogue monCatalogue;
     private Collection collection;
+    private Button logo;
     
     public static void main(String[] args) {
         launch(args);
@@ -98,7 +92,8 @@ public class BriquIutO extends Application {
         this.root.setStyle("-fx-background-color: white;");
         
         this.root.setTop(titre("Briqu’IUT’O", false, false));
-        this.root.setCenter(pageConnection()); 
+        this.root.setCenter(pageConnection());
+        this.desactiverLogo();
         
         Scene scene = new Scene(this.root);
         
@@ -121,16 +116,25 @@ public class BriquIutO extends Application {
     }  
 
     private HBox titre(String texte, boolean isBoutonMaison, boolean isBoutonCollection ) {
-    
         HBox banniere = new HBox();
         banniere.setAlignment(Pos.CENTER_LEFT);
         banniere.setStyle(
         "-fx-background-color: #FCE2A6;" +
         "-fx-padding: 50px 30px 50px 30px;"
         );
+        this.logo = new Button();
+        logo.setStyle(
+        "-fx-background-color: white;" +
+        "-fx-background-radius: 50%;" +
+        "-fx-min-width: 40px; -fx-max-width: 40px;" +
+        "-fx-min-height: 40px; -fx-max-height: 40px;" +
+        "-fx-padding: 0;"
+        );
         ImageView imgLogo = new ImageView("file:img/logo.png");
         imgLogo.setFitHeight(55); 
         imgLogo.setPreserveRatio(true);
+        logo.setGraphic(imgLogo);
+        logo.setOnAction(new ControleurBoutonAccueil(this, this.connexionAppli));
         Label title = new Label(texte);
         title.setStyle("-fx-font-family: 'Segoe UI'; -fx-font-size: 38px; -fx-font-weight: bold; -fx-text-fill: black;");
         title.setTextAlignment(TextAlignment.CENTER);
@@ -165,7 +169,7 @@ public class BriquIutO extends Application {
             "-fx-padding: 0;"
             );
             this.boutonCollection.setOnAction(new ControleurBoutonCollection(this, this.collection));
-            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonCollection, espaceApres, this.boutonMenu);
+            banniere.getChildren().addAll(logo, espaceGauche, title, espaceDroite, this.boutonCollection, espaceApres, this.boutonMenu);
         }
         else if (isBoutonMaison){
             this.boutonMaison=new Button();
@@ -180,20 +184,34 @@ public class BriquIutO extends Application {
             "-fx-min-height: 40px; -fx-max-height: 40px;" +
             "-fx-padding: 0;"
             );
-            this.boutonMaison.setOnAction(new ControleurBoutonAccueil(this));
-            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, this.boutonMaison, espaceApres, this.boutonMenu);
+            this.boutonMaison.setOnAction(new ControleurBoutonAccueil(this, this.connexionAppli));
+            banniere.getChildren().addAll(logo, espaceGauche, title, espaceDroite, this.boutonMaison, espaceApres, this.boutonMenu);
         }
         else{
-            banniere.getChildren().addAll(imgLogo, espaceGauche, title, espaceDroite, espaceApres, this.boutonMenu);
+            banniere.getChildren().addAll(logo, espaceGauche, title, espaceDroite, espaceApres, this.boutonMenu);
         }
         return banniere;
     }
 
+    public void desactiverLogo(){
+    if (this.logo != null) {
+        this.logo.setMouseTransparent(true);  // Bloque tous les clics et effets de survol
+        this.logo.setFocusTraversable(false); // Évite qu'on puisse le sélectionner avec la touche Tab
+        }
+    }
+
+public void activerLogo(){
+    if (this.logo != null) {
+        this.logo.setMouseTransparent(false); // Rend à nouveau le bouton cliquable
+        this.logo.setFocusTraversable(true);
+        }
+    }
 
     
 
     private StackPane pageConnection(){ //**Saisir des préventions d'alertes+Bouton griser tant que tf pas remplis */
         StackPane p = new StackPane();
+        this.desactiverLogo();
         VBox authentification = new VBox(20);
         Text bienvenue = new Text("Bienvenue, veuillez vous\nauthentifier ");
         bienvenue.setStyle("-fx-font-family: 'Open Sans'; -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: black;");
@@ -867,10 +885,11 @@ public class BriquIutO extends Application {
     }
 
     public void modeConnexion() {
-    this.tfIdentifiant.clear();
-    this.pfMdp.clear();
-    this.root.setTop(titre("Authentification",false,false));
-    this.root.setCenter(pageConnection());
+        this.tfIdentifiant.clear();
+        this.pfMdp.clear();
+        desactiverLogo();
+        this.root.setTop(titre("Authentification",false,false));
+        this.root.setCenter(pageConnection());
     }
 
     public void modeAccueil(){
@@ -904,4 +923,15 @@ public class BriquIutO extends Application {
         this.root.setTop(this.titre("Importer des boites", true, false));
         this.root.setCenter(this.pageImporterPar("pièce"));
     }
+
+    public void modeAdmin() {
+    this.root.setTop(titre("Briqu’IUT’O - Administration", true, false)); 
+    this.root.setCenter(new PageAdmin(this));
+    this.activerLogo();
+    }
+
+    public Catalogue getMonCatalogue() {
+        return this.monCatalogue;
+    }
+
 }

@@ -93,7 +93,7 @@ public class InterfaceUtilisateur {
         switch (choix) {
             case "1":
                 String nom = getMot("Quel est le nom de votre boîte ?");
-                System.out.println(this.monCatalogue.getGestionnaireBoites().getBoiteByNom(nom));
+                System.out.println(this.monCatalogue.getGestionnaireBoites().getBoiteByNomLike(nom));
                 break;
             case "2":
                 String num = getMot("Quel est le numero de votre boîte ?");
@@ -295,7 +295,7 @@ private void menuCharger() {
                 String numPiece = getMot("Quel est le numéro de la pièce ?");
                 int idCoul = Integer.parseInt(getMot("Quel est l'identifiant de la couleur ?"));
                 try {
-                    this.monCatalogue.chargerBoiteParPiece(numPiece, idCoul);
+                    // this.monCatalogue.chargerBoiteParPiece(numPiece, idCoul);
                     System.out.println("Boîtes chargées par pièce : " + numPiece + " avec couleur ID : " + idCoul);
                 } catch (Exception e) {
                     System.out.println("Erreur lors du chargement des boîtes par pièce et couleur : " + e.getMessage());
