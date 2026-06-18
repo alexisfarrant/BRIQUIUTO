@@ -43,7 +43,12 @@ public class ControleurBoutonSupprimerPiece implements EventHandler<ActionEvent>
         String pieceAffichage;
 
         if (numPieceTrouve != null) {
-            pieceAffichage = this.catalogue.getNomPieceByNum(numPieceTrouve);
+            String nomOfficiel = this.catalogue.getNomPieceByNum(numPieceTrouve);
+            String numNettoye = numPieceTrouve.replaceFirst("^0+", "");
+            if (numNettoye.isEmpty()) {
+                numNettoye = "0";
+            }
+            pieceAffichage = nomOfficiel + " (" + numNettoye + ")";
         } else {
             if (saisiePiece.matches("\\d+")) {
                 String numSansZeros = saisiePiece.replaceFirst("^0+", "");

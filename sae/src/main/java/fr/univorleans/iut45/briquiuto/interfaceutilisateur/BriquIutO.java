@@ -473,12 +473,11 @@ public class BriquIutO extends Application {
 
     private GridPane pageCreation(){
         GridPane laPage = new GridPane();
-
-
         VBox vBoxPrincipale = new VBox();
 
         TextField nomb = new TextField();
         nomb.setPromptText("Nom de la boîte");
+        nomb.setPrefWidth(600);
 
         HBox mainHBox = new HBox();
 
@@ -486,6 +485,7 @@ public class BriquIutO extends Application {
         vba.setText("Liste pièces");
         TextArea taMaJ = new TextArea();
         taMaJ.setEditable(false);
+        taMaJ.setPrefSize(450, 250);
         vba.setCollapsible(false);
         vba.setContent(taMaJ);
 
@@ -494,15 +494,15 @@ public class BriquIutO extends Application {
         HBox hba = new HBox();
 
         TextField nomp = new TextField();
-        nomp.setPromptText("Numéro pièce");
-        nomp.setPrefWidth(120);
+        nomp.setPromptText("Nom pièce ou Numéro (ex: 3622)");
+        nomp.setPrefWidth(220);
 
         TextField idCoulField = new TextField();
-        idCoulField.setPromptText("ID Couleur");
-        idCoulField.setPrefWidth(80);
+        idCoulField.setPromptText("Nom couleur (ex: Red)");
+        idCoulField.setPrefWidth(160);
 
         Spinner<Integer> quantiteSpinner = new Spinner<>(1, 100, 1);
-        quantiteSpinner.setPrefWidth(80);
+        quantiteSpinner.setPrefWidth(70);
 
         hba.getChildren().addAll(nomp, idCoulField, quantiteSpinner);
         hba.setSpacing(10);
@@ -512,7 +512,7 @@ public class BriquIutO extends Application {
 
         ControleurBoutonAjouterPiece monControleur = new ControleurBoutonAjouterPiece(
             nomp, 
-            idCoulField,
+            idCoulField, 
             quantiteSpinner, 
             taMaJ,
             this.monCatalogue
@@ -534,31 +534,29 @@ public class BriquIutO extends Application {
         hbb.getChildren().addAll(bout1, bout2);
         hbb.setSpacing(10);
 
-        vbb.getChildren().addAll(hba,hbb);
+        vbb.getChildren().addAll(hba, hbb);
         vbb.setSpacing(10);
         vbb.setPadding(new Insets(10));
 
-        mainHBox.getChildren().addAll(vba,vbb);
+        mainHBox.getChildren().addAll(vba, vbb);
         mainHBox.setSpacing(10);
         mainHBox.setPadding(new Insets(10));
-
 
         Button bout3 = new Button("Terminer");
         bout3.setAlignment(Pos.CENTER);
 
+        Button btnDebug = new Button("🔧 Inspecter les pièces en mémoire");
+        btnDebug.setStyle("-fx-background-color: #333333; -fx-text-fill: white; -fx-font-weight: bold;");
+        btnDebug.setOnAction(new ControleurDebugCatalogue(this.monCatalogue));
 
-        vBoxPrincipale.getChildren().addAll(nomb,mainHBox,bout3);
-        vBoxPrincipale.setSpacing(10);
-        vBoxPrincipale.setPadding(new Insets(10));
+        vBoxPrincipale.getChildren().addAll(nomb, mainHBox, bout3, btnDebug);
+        vBoxPrincipale.setSpacing(15);
+        vBoxPrincipale.setPadding(new Insets(15));
         vBoxPrincipale.setAlignment(Pos.CENTER);
-        vBoxPrincipale.setMaxHeight(800);
-        vBoxPrincipale.setMaxWidth(1200);
 
         laPage.getChildren().add(vBoxPrincipale);
         laPage.setAlignment(Pos.TOP_CENTER);
-        laPage.setHgap(10);
-        laPage.setVgap(10);
-        laPage.setPadding(new Insets(10));
+        laPage.setPadding(new Insets(15));
         
         vBoxPrincipale.setStyle("-fx-background-color: #ffffff; -fx-border-color: #ff8c00; -fx-border-width: 5px; -fx-border-radius: 5px; -fx-background-radius: 5px;");
 
