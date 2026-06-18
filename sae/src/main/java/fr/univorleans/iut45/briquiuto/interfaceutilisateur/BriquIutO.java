@@ -49,6 +49,7 @@ public class BriquIutO extends Application {
     private ComboBox<String> comboFiltres;
     private ComboBox<String> comboTri;
     private TableView<Boite> tableResultats;
+    private ContextMenu menuDeroulant;
     private TableView<TableauCollection> tableCollection;
     private PasswordField pfMdp;
     private TextField tfParametre;
@@ -817,11 +818,41 @@ public class BriquIutO extends Application {
 
     }
 
+    public void modeProfil(){
+        ContextMenu menuProfil = new ContextMenu();
+        int taille = 40;
+        menuProfil.setStyle("-fx-background-color: white; "+ 
+        "-fx-font-size: "+ taille +"px; " +
+        "-fx-background-radius: 15px; " +
+        "-fx-border-color: #F47A13; "+
+        "-fx-border-radius: 15px; "+
+        "-fx-border-width: 2px; "+
+        "-fx-padding: 10px;");
+        Label labelIdentifiant = new Label("Identifiant: " + this.connexionAppli.getIdentifiant());
+        labelIdentifiant.setStyle("-fx-font-weight: bold; -fx-text-fill: black; -fx-padding: 5px 20px; -fx-background-color: white;");
+        labelIdentifiant.setFocusTraversable(false);
+
+        CustomMenuItem textIdentifiant = new CustomMenuItem(labelIdentifiant);
+        textIdentifiant.setHideOnClick(false);
+        textIdentifiant.setStyle(
+        "-fx-background-color: white; " +
+        "-fx-border-width: 0; " +
+        "-fx-border-color: transparent; " +
+        "-fx-background-insets: 0; " +
+        "-fx-focus-color: transparent; " +
+        "-fx-faint-focus-color: transparent; " +
+        "-fx-background-radius: 0; " +
+        "-fx-padding: 0;"
+    );
+        menuProfil.getItems().add(textIdentifiant);
+        menuProfil.show(this.boutonMenu, javafx.geometry.Side.BOTTOM, 5, 5);
+
+    }
 
     public void modeMenu(){
-        ContextMenu menuDeroulant = new ContextMenu();
+        this.menuDeroulant = new ContextMenu();
         int taille = 40;
-        menuDeroulant.setStyle("-fx-background-color: white; "+ 
+        this.menuDeroulant.setStyle("-fx-background-color: white; "+ 
         "-fx-font-size: "+ taille +"px; " +
         "-fx-background-radius: 15px; " +
         "-fx-border-color: #F47A13; "+
@@ -831,6 +862,7 @@ public class BriquIutO extends Application {
         
 
         MenuItem boutonProfil = new MenuItem("Profil");
+        boutonProfil.setOnAction(new ControleurModeProfil(this));
         ImageView profil;
         if (this.connexionAppli.getRole().equals("admin")){
             profil = new ImageView(new Image("file:img/imageYuki.jpeg"));
@@ -854,17 +886,21 @@ public class BriquIutO extends Application {
         MenuItem boutonDeconnexion = new MenuItem("Se déconnecter");
         boutonDeconnexion.setOnAction(new ControleurDeconnexion(this.connexionAppli, this, this.collection));
         boutonDeconnexion.setStyle("-fx-text-fill: red;");
-        if (this.connexionAppli.getRole().equals("admin")){
+        if (this.connexionAppli.getRole()==null){
+            this.menuDeroulant.getItems().addAll(boutonProfil, boutonParametres, boutonAPropos, new SeparatorMenuItem(), boutonDeconnexion);
+        }
+        else if (this.connexionAppli.getRole().equals("admin")){
             MenuItem boutonModeAdmin = new MenuItem("Mode admin");
             MenuItem boutonModeUtilisateur = new MenuItem("Mode utilisateur");
             boutonModeAdmin.setOnAction(new ControleurModeAdmin(this));
             boutonModeUtilisateur.setOnAction(new ControleurModeUtilisateur(this));
-            menuDeroulant.getItems().addAll(boutonProfil, boutonParametres, boutonAPropos, boutonModeAdmin, boutonModeUtilisateur, new SeparatorMenuItem(), boutonDeconnexion);
+            this.menuDeroulant.getItems().addAll(boutonProfil, boutonParametres, boutonAPropos, boutonModeAdmin, boutonModeUtilisateur, new SeparatorMenuItem(), boutonDeconnexion);
         }
         else{
-            menuDeroulant.getItems().addAll(boutonProfil, boutonParametres, boutonAPropos, new SeparatorMenuItem(), boutonDeconnexion);
+            this.menuDeroulant.getItems().addAll(boutonProfil, boutonParametres, boutonAPropos, new SeparatorMenuItem(), boutonDeconnexion);
         }
-        menuDeroulant.show(this.boutonMenu, javafx.geometry.Side.BOTTOM, 5, 5);
+        this.menuDeroulant.show(this.boutonMenu, javafx.geometry.Side.BOTTOM, 5, 5);
+        
         
 
     }
