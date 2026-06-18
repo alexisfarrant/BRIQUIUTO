@@ -29,8 +29,8 @@ public class Catalogue {
     public Catalogue(){
         try {
             this.laConnexion = new ConnexionMySQL();
-            this.laConnexion.connecter("localhost", "LEGO", "root", "secret");
-            //this.laConnexion.connecter("servinfo-maria", "LEGO", "o22501394","o22501394");
+            //this.laConnexion.connecter("localhost", "LEGO", "root", "secret");
+            this.laConnexion.connecter("servinfo-maria", "LEGO", "o22501394","o22501394");
         } catch (Exception e) {
             System.out.println("connexion n'a pas pu être effectuée");
         }
@@ -62,6 +62,15 @@ public class Catalogue {
         for (Piece piece : this.gboites.getLesPieces()){
             if (piece.getNumPiece().equals(numPiece)){
                 return piece.getNomPiece();
+            }
+        }
+        return null;
+    }
+
+    public String getNumPieceByNom(String nomPiece){
+        for (Piece piece : this.gboites.getLesPieces()){
+            if (piece.getNomPiece().equals(nomPiece)){
+                return piece.getNumPiece();
             }
         }
         return null;
