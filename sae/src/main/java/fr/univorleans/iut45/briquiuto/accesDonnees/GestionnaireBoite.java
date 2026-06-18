@@ -118,6 +118,15 @@ public class GestionnaireBoite {
         }
         return resultat;
     }
+
+public boolean estDejaUtilise (String nomBoite){
+        for (Boite boite: this.lesBoites){
+            if (boite.getNomBoite().equals(nomBoite)){
+                return true;
+            }
+        }
+        return false;
+    }
     public List<Boite> getBoiteByNbPieces(int nbPieces){
         List<Boite> resultat = new ArrayList<>();
         for (Boite boite : this.lesBoites){
