@@ -792,6 +792,7 @@ public class BriquIutO extends Application {
         colonneTheme.setStyle(styleBlanc);
         colonneNbPiece.setStyle(styleOrangePastel);
         colonneAnnee.setStyle(styleBlanc);
+        colonnePossedee.setStyle(styleOrangePastel);
 
         this.tableCollection.setStyle(
         ".column-header { -fx-background-color: #F47A13; }" +
