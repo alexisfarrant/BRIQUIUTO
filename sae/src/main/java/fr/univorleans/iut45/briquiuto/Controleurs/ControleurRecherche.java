@@ -1,72 +1,103 @@
 package fr.univorleans.iut45.briquiuto.Controleurs;
 
-import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
-import fr.univorleans.iut45.briquiuto.metier.Boite;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
-import java.util.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Alert.AlertType;
+import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
+import fr.univorleans.iut45.briquiuto.interfaceutilisateur.BriquIutO;
+import fr.univorleans.iut45.briquiuto.metier.Boite;
+import fr.univorleans.iut45.briquiuto.metier.Theme;
+import java.util.Comparator;
 
 public class ControleurRecherche implements EventHandler<ActionEvent> {
-    private TextField barreRecherche;
-    private ComboBox<String> comboFiltres;
-    private TableView<Boite> tableResultats; // Doit être <Boite>
-    private Catalogue catalogue;
 
-    public ControleurRecherche(TextField barreRecherche, ComboBox<String> comboFiltres, TableView<Boite> tableResultats, Catalogue catalogue) {
-        this.barreRecherche = barreRecherche;
-        this.comboFiltres = comboFiltres;
-        this.tableResultats = tableResultats;
-        this.catalogue = catalogue;
+    private Catalogue modele;
+    private BriquIutO vue;
+
+    public ControleurRecherche(Catalogue modele, BriquIutO vue){
+        this.modele = modele;
+        this.vue = vue;
     }
 
     @Override
-    public void handle(ActionEvent event) {
-        String texteAChercher = barreRecherche.getText().toLowerCase().trim();
-        String filtreSelectionne = comboFiltres.getValue();
+    public void handle(ActionEvent actionEvent) {
+        String filtre = this.vue.getTextSelectionRecherche();
+        String tri = this.vue.getTextTri();
+        String value = this.vue.getTextBarreRecherche();
+        ObservableList<Boite> listeDonnees = FXCollections.observableArrayList();
+        switch (filtre) {
+            case "Tous":
+                listeDonnees.addAll(this.modele.getGestionnaireBoites().getAllBoites());
+                
+                break;
 
-        // On vide le tableau avant les nouveaux résultats
-        tableResultats.getItems().clear();
-
-        // Récupérer toutes les boîtes existantes
-        Set<Boite> toutesLesBoites = this.catalogue.getGestionnaireBoites().getAllBoites(); 
-        System.out.println("Taille : " + toutesLesBoites.size());
-        for (Boite b : toutesLesBoites) {
-            boolean correspond = false;
-
-            if (texteAChercher.isEmpty()) {
-                correspond = true;
-            } else {
-                switch (filtreSelectionne) {
-                    case "Par Thème":
-                        if (b.getTheme() != null && b.getTheme().getNomTheme() != null 
-                            && b.getTheme().getNomTheme().toLowerCase().contains(texteAChercher)) {
-                            correspond = true;
-                        }
-                        break;
-                    case "Par Numéro":
-                        if (String.valueOf(b.getNumBoite()).contains(texteAChercher)) {
-                            correspond = true; 
-                        }
-                        break;
-                    case "Tous":
-                    default:
-                        boolean nomOk = (b.getNomBoite() != null && b.getNomBoite().toLowerCase().contains(texteAChercher));
-                        boolean themeOk = (b.getTheme() != null && b.getTheme().getNomTheme() != null && b.getTheme().getNomTheme().toLowerCase().contains(texteAChercher));
-                        boolean numOk = String.valueOf(b.getNumBoite()).contains(texteAChercher);
-                        
-                        if (nomOk || themeOk || numOk) {
-                            correspond = true;
-                        }
-                        break;
+            case "Par Thème":
+                listeDonnees.addAll(this.modele.rechercheBoiteParNomTheme(value));
+                break;
+            
+            case "Par Brique":
+                listeDonnees.addAll(this.modele.rechercheBoiteParNomPiece(value));
+                break;
+            
+            case "Par Identifiant":
+                listeDonnees.addAll(this.modele.getGestionnaireBoites().getBoiteByNum(value));
+                break;
+            
+            case "Par Nom":
+                listeDonnees.addAll(this.modele.getGestionnaireBoites().getBoiteByNomLike(value));
+                break;
+            
+            case "Par Nombre De Pièces":
+                try{
+                    listeDonnees.addAll(this.modele.getGestionnaireBoites().getBoiteByNbPieces(Integer.parseInt(value)));
+                } catch (NumberFormatException e) {
+                    Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Tentative de recherche échoué");
+                    alert.setHeaderText("Recherche échoué");
+                    alert.setContentText("Ceci n'est pas un nombre valide");
+                    alert.showAndWait();
                 }
-            }
+                break;
 
-            if (correspond) {
-                tableResultats.getItems().add(b);
-            }
+            case "Par Année":
+                try{
+                    listeDonnees.addAll(this.modele.getGestionnaireBoites().getBoiteByAnnee(Integer.parseInt(value)));
+                } catch (NumberFormatException e) {
+                    Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Tentative de recherche échoué");
+                    alert.setHeaderText("Recherche échoué");
+                    alert.setContentText("Ceci n'est pas un nombre valide");
+                    alert.showAndWait();
+                }
+                break;
+        
+            default:
+                break;
         }
+        switch (tri) {
+            case "Par Nom":
+                listeDonnees.sort(Comparator.comparing(Boite::getNomBoite));
+                break;
+            
+            case "Par Thème":
+                listeDonnees.sort(Comparator.comparing(Boite::getNomTheme));
+                break;
+            
+            case "Par Nombre De Pièces":
+                listeDonnees.sort(Comparator.comparingInt(Boite::getNbPieces));
+                break;
+
+            case "Par Année":
+                listeDonnees.sort(Comparator.comparingInt(Boite::getAnnee));
+                break;
+        
+            default:
+                break;
+        }
+        this.vue.setTableResultats(listeDonnees);
     }
 }

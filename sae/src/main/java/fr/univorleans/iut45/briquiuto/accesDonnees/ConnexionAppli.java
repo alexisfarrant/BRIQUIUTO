@@ -12,8 +12,9 @@ public class ConnexionAppli {
     public ConnexionAppli(){
         try {
             this.laConnexion = new ConnexionMySQL();
-
-            this.laConnexion.connecter("servinfo-maria", "DBo22501394", "o22501394", "o22501394");
+            this.laConnexion.connecter("localhost", "APPLILEGO", "root", "secret");
+            
+            //this.laConnexion.connecter("servinfo-maria", "DBo22501394", "o22501394", "o22501394");
         } catch (Exception e) {
             System.out.println("la connexion n'a pas pu être effectuée");
         }
@@ -65,6 +66,14 @@ public class ConnexionAppli {
 
     public String getIdentifiant(){
         return this.identifiant;
+    }
+
+    public void setIdentifiant(String identifiant){
+        this.identifiant = identifiant;
+    }
+
+    public void setRole(String role){
+        this.role = role;
     }
 
     public String getRole(){
