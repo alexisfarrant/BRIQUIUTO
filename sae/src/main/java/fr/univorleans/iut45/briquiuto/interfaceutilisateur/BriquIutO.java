@@ -495,7 +495,7 @@ public void activerLogo(){
         laPage.add(this.tableResultats, 0, 3);
 
         
-        Button boutonAjouterCollection = new Button("Ajouter a ma collection");
+        Button boutonAjouterCollection = new Button("Ajouter à ma collection");
         boutonAjouterCollection.setStyle(styleNormal);
         boutonAjouterCollection.setOnAction(new ControleurBoutonAjouterCollection(this, this.collection));
         boutonAjouterCollection.setOnMouseEntered(e -> boutonAjouterCollection.setStyle(styleSurvole));

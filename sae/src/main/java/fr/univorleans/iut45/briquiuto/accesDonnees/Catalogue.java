@@ -331,10 +331,19 @@ public class Catalogue {
                 PreparedStatement psAjoutThemePerso = laConnexion.prepareStatement("INSERT INTO THEME (idtheme, nomtheme, idtheme_pere) VALUES (0, 'Personnalise', NULL)");
                 psAjoutThemePerso.executeUpdate();
             }
+            Theme theme = null;
+            if (this.gthemes.contientTheme(0)){
+                this.gthemes.getTheme(0);
+            }
+            else{
+                theme = new Theme(0, "Personnalise", -1);
+                this.gthemes.ajouterTheme(theme);
+            }
+            
             Set<ContenuPiece> lesPieces = new HashSet<>(pieces);
             rsMaxNumContenu.next();
             Contenu contenu = new Contenu(rsMaxNumContenu.getInt("numMax")+1, 1, lesPieces, null, null, null, null);
-            BoitePersonnalisee nouv = new BoitePersonnalisee(numBoite, nom, Year.now().getValue(), pieces.size(), null, contenu);
+            BoitePersonnalisee nouv = new BoitePersonnalisee(numBoite, nom, Year.now().getValue(), pieces.size(), theme, contenu);
             contenu.setBoiteRattache(nouv);
             this.gboites.ajouterBoite(nouv);
             PreparedStatement psAjoutBoite = laConnexion.prepareStatement("INSERT INTO BOITE (numboite, nomboite, annee, nbpieces, idtheme) VALUES(?, ?, ?, ?, ?)");

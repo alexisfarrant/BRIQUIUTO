@@ -8,6 +8,16 @@ public class GestionnaireTheme{
     public GestionnaireTheme(){
         this.lesThemes=new ArrayList<>();
     }
+    public boolean contientTheme(int idTheme){
+        for (Theme theme : lesThemes){
+            if (theme.getIdTheme() == idTheme){
+                return true;
+            }
+        }
+        return false;
+    }
+
+
     public List<Theme> getThemeAndSousThemes(Theme themeOriginal){
         List<Theme> lesThemesEtSousThemes = new ArrayList<>();
         lesThemesEtSousThemes.add(themeOriginal);
