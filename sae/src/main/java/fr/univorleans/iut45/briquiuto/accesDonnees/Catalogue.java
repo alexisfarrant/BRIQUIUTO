@@ -76,6 +76,15 @@ public class Catalogue {
         return null;
     }
 
+    public String getNumCouleurByNom(String nomCouleur){
+        for (Couleur couleur : this.gboites.getLesCouleurs()){
+            if (couleur.getNomCoul().equals(nomCouleur)){
+                return couleur.getNomCoul();
+            }
+        }
+        return null;
+    }
+
     /**
      * Retourne les boites du theme donné (sans les sous-themes).
      * @param theme le theme cherché

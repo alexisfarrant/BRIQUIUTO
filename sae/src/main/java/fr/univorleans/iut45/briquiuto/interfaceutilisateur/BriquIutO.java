@@ -98,6 +98,8 @@ public class BriquIutO extends Application {
         
         Scene scene = new Scene(this.root);
         
+        primaryStage.setMinWidth(900);
+        primaryStage.setMinHeight(650);
         primaryStage.setTitle("Briqu'IUT'O");
         primaryStage.setScene(scene);
         primaryStage.setMaximized(true);

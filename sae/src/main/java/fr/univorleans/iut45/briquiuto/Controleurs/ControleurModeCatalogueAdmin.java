@@ -37,6 +37,7 @@ public class ControleurModeCatalogueAdmin implements EventHandler<ActionEvent> {
         lesBoites.addAll(this.app.getMonCatalogue().getGestionnaireBoites().getAllBoites());
         listeDonnees.addAll(lesBoites);
         this.vue.setTableCatalogue(listeDonnees);
+        this.vue.majTableau();
         
     }
 }
