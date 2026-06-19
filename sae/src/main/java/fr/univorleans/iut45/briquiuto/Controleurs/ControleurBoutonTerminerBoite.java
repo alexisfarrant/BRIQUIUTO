@@ -59,12 +59,11 @@ public class ControleurBoutonTerminerBoite implements EventHandler<ActionEvent> 
                     infosPiece.add(idcouleur);
                     infosPiece.add(quantite);
                     
-                    String cleUnique = numpiece + "_" + nomCouleur; 
-                    lesPieces.put(cleUnique, infosPiece);
+                    lesPieces.put(numpiece, infosPiece);
                 }
             }
         }
-
+        System.out.println("Contenu de la boîte à créer : " + lesPieces);
         try {
             Set<ContenuPiece> contenusPieces = this.catalogue.getLesContenusPieces(lesPieces);
             catalogue.composerBoitePersonnalise(nomBoite, contenusPieces);
@@ -84,7 +83,7 @@ public class ControleurBoutonTerminerBoite implements EventHandler<ActionEvent> 
             afficherAlerte("Erreur lors de la création de la boîte", e.getMessage());
         }
     }
-
+    
     private void afficherAlerte(String titre, String message) {
         Alert alert = new Alert(AlertType.ERROR);
         alert.setTitle("Erreur");

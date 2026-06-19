@@ -583,11 +583,7 @@ public void activerLogo(){
         ControleurBoutonTerminerBoite monControleurTerminer = new ControleurBoutonTerminerBoite(monCatalogue, taMaJ, nomb);
         bout3.setOnAction(monControleurTerminer);
 
-        Button btnDebug = new Button("🔧 Inspecter les pièces en mémoire");
-        btnDebug.setStyle("-fx-background-color: #333333; -fx-text-fill: white; -fx-font-weight: bold;");
-        btnDebug.setOnAction(new ControleurDebugCatalogue(this.monCatalogue));
-
-        vBoxPrincipale.getChildren().addAll(nomb, mainHBox, bout3, btnDebug);
+        vBoxPrincipale.getChildren().addAll(nomb, mainHBox, bout3);
         vBoxPrincipale.setSpacing(15);
         vBoxPrincipale.setPadding(new Insets(15));
         vBoxPrincipale.setAlignment(Pos.CENTER);

@@ -60,11 +60,11 @@ public class ControleurBoutonAjouterPiece implements EventHandler<ActionEvent> {
 
         String cleUnique = pieceTrouvee.getNumPiece() + "_" + couleurTrouvee.getNomCoul();
 
-        if (panierQuantites.containsKey(cleUnique)) {
+        if (panierQuantites.containsKey(cleUnique)) { //! Si la pièce avec cette couleur est déjà dans le panier, on ajoute la quantité
             int ancienneQuantite = panierQuantites.get(cleUnique);
             panierQuantites.put(cleUnique, ancienneQuantite + quantiteSaisie);
-        } else {
-            panierQuantites.put(cleUnique, quantiteSaisie);
+        } else {                                      //? Sinon en fait une nouvelle et on met la quantité
+            panierQuantites.put(cleUnique, quantiteSaisie); 
             String desc = String.format("%s|%s|%s", 
                     pieceTrouvee.getNomPiece(), pieceTrouvee.getNumPiece(), couleurTrouvee.getNomCoul());
             panierDescriptions.put(cleUnique, desc);
