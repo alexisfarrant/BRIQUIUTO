@@ -3,6 +3,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import org.checkerframework.common.returnsreceiver.qual.This;
+
 /**
  * Represente le contenu d'une boite lego :
  * les pieces, figurines et sous-boites qu'elle contient.
@@ -33,6 +35,30 @@ public class Contenu{
         this.figurineRattachement = figurineRattachement;
         this.boiteRattachement = boiteRattachement;
         this.boites = boites;
+    }
+
+    public int getNbPieces(){
+        int total = 0;
+        for (ContenuPiece contenuPiece : this.lesPieces){
+            total += contenuPiece.getQuantitePiece();
+        }
+        return total;
+    }
+
+    public int getNbFigurines(){
+        int total = 0;
+        for (Map.Entry<Figurine, Integer> entree : this.lesFigurines.entrySet()){
+            total += entree.getValue();
+        }
+        return total;
+    }
+
+    public int getNbSousBoites(){
+        int total = 0;
+        for (Map.Entry<Boite, Integer> entree : this.boites.entrySet()){
+            total += entree.getValue();
+        }
+        return total;
     }
 
     /** @return map figurine -> quantité */
@@ -160,7 +186,20 @@ public class Contenu{
     }
 
     public void ajouterPiece(Piece piece, int quantite, Couleur couleur){
-        ContenuPiece contenuPiece = new ContenuPiece(false, quantite, piece, couleur);
-        this.lesPieces.add(contenuPiece);
+        ContenuPiece cible = new ContenuPiece(false, quantite, piece, couleur);
+        ContenuPiece existant = null;
+        for (ContenuPiece contenuPiece : this.lesPieces) {
+            if (contenuPiece.equals(cible)) {
+                existant = contenuPiece;
+                break;
+            }
+        }
+        if (existant != null) {
+            int nouvelleQuantite = existant.getQuantitePiece() + quantite;
+            this.lesPieces.remove(existant);
+            this.lesPieces.add(new ContenuPiece(existant.isEnSupplement(), nouvelleQuantite, piece, couleur));
+        } else {
+            this.lesPieces.add(cible);
+        }
     }
 }

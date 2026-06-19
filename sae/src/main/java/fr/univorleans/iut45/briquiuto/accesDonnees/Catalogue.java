@@ -243,7 +243,7 @@ public class Catalogue {
                 laCouleur = couleur;
             }
         }
-        this.gboites.getBoiteByNum(idBoite).getContenu().ajouterPiece(new Piece(idPiece, rsNomPieceEtCategorie.getString("nompiece"), laCategorie), quantitePiece, laCouleur);
+        this.gboites.getBoiteByNum(idBoite).ajouterPiece(new Piece(idPiece, rsNomPieceEtCategorie.getString("nompiece"), laCategorie), 1, laCouleur);
     }
 
     /**

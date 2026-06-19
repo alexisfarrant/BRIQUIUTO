@@ -64,6 +64,7 @@ public class BriquIutO extends Application {
     private Catalogue monCatalogue;
     private Collection collection;
     private Button logo;
+    private PageAdmin pageAdmin;
     
     public static void main(String[] args) {
         launch(args);
@@ -470,6 +471,18 @@ public void activerLogo(){
         ".column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }" +
         ".column-header-background { -fx-border-color: #000000; -fx-border-width: 0 0 2px 0; }" 
         );
+
+        this.tableResultats.getStylesheets().add(
+        "data:text/css," +
+        ".table-row-cell:selected .table-cell { " +
+        "    -fx-text-fill: #F47A13; " +
+        "    -fx-font-weight: bold; " +
+        "}" +
+        ".table-view:focused .table-row-cell:focused { " +
+        "    -fx-background-insets: 0; " +
+        "    -fx-background-radius: 0; " +
+        "}"
+        );
         
         this.tableResultats.getColumns().addAll(colonneId, colonneNom, colonneTheme,colonneNbPiece,colonneAnnee);
         this.tableResultats.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -834,6 +847,18 @@ public void activerLogo(){
         ".column-header .label { -fx-text-fill: white; -fx-font-weight: bold; }" +
         ".column-header-background { -fx-border-color: #000000; -fx-border-width: 0 0 2px 0; }"
         );
+
+        this.tableCollection.getStylesheets().add(
+        "data:text/css," +
+        ".table-row-cell:selected .table-cell { " +
+        "    -fx-text-fill: #F47A13; " +
+        "    -fx-font-weight: bold; " +
+        "}" +
+        ".table-view:focused .table-row-cell:focused { " +
+        "    -fx-background-insets: 0; " +
+        "    -fx-background-radius: 0; " +
+        "}"
+        );
         
         this.tableCollection.getColumns().addAll(colonneNom, colonneTheme, colonneNbPiece, colonneAnnee, colonnePossedee);
         this.tableCollection.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
@@ -987,6 +1012,10 @@ public void activerLogo(){
         return this.tfParametre.getPromptText();
     }
 
+    public ConnexionAppli getMaConnexion(){
+        return this.connexionAppli;
+    }
+
     public void modeCollection(){
         this.root.setTop(this.titre("Ma Collection", true, false));
         this.root.setCenter(this.pageCollection());
@@ -1038,13 +1067,19 @@ public void activerLogo(){
     }
 
     public void modeAdmin() {
-    this.root.setTop(titre("Briqu’IUT’O - Administration", true, false)); 
-    this.root.setCenter(new PageAdmin(this));
-    this.activerLogo();
+        this.root.setTop(titre("Briqu’IUT’O - Administration", true, false)); 
+        this.pageAdmin = new PageAdmin(this);
+        this.root.setCenter(this.pageAdmin);
+        this.activerLogo();
     }
+
 
     public Catalogue getMonCatalogue() {
         return this.monCatalogue;
+    }
+
+    public Collection getCollection(){
+        return this.collection;
     }
 
 }

@@ -7,25 +7,27 @@ import java.util.Map;
 
 public class Utilisateur {
 
-    private final StringProperty identifiant;
-    private final Map<Integer, Integer> collection;
+    private String identifiant;
+    private String role;
+    private Map<Integer, Integer> collection;
 
-    public Utilisateur(String identifiant) {
-        this.identifiant = new SimpleStringProperty(identifiant);
+    public Utilisateur(String identifiant, String role) {
+        this.identifiant = identifiant;
+        this.role = role;
         this.collection = new HashMap<>();
     }
 
     public String getIdentifiant() {
-        return identifiant.get();
-    }
-
-
-    public StringProperty identifiantProperty() {
         return identifiant;
     }
 
+    public String getRole(){
+        return this.role;
+    }
+
+
     public void setIdentifiant(String identifiant) {
-        this.identifiant.set(identifiant);
+        this.identifiant = identifiant;
     }
 
     public Map<Integer, Integer> getCollection() {
