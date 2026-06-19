@@ -30,6 +30,7 @@ public class Catalogue {
         try {
             this.laConnexion = new ConnexionMySQL();
             //this.laConnexion.connecter("localhost", "LEGO", "root", "secret");
+
             this.laConnexion.connecter("servinfo-maria", "DBo22501394", "o22501394","o22501394");
         } catch (Exception e) {
             System.out.println("connexion n'a pas pu être effectuée");
@@ -76,13 +77,17 @@ public class Catalogue {
         return null;
     }
 
-    public String getNumCouleurByNom(String nomCouleur){
+    public Set<Couleur> getLesCouleurs(){
+        return this.gboites.getLesCouleurs();
+    }
+
+    public int getNumCouleurByNom(String nomCouleur){
         for (Couleur couleur : this.gboites.getLesCouleurs()){
-            if (couleur.getNomCoul().equals(nomCouleur)){
-                return couleur.getNomCoul();
+            if (couleur.getNomCoul().toLowerCase().equals(nomCouleur.toLowerCase())){
+                return couleur.getIdCoul();
             }
         }
-        return null;
+        return -1;
     }
 
     /**

@@ -18,6 +18,6 @@ public class ControleurModeAdmin implements EventHandler<ActionEvent> {
 
     @Override
     public void handle(ActionEvent actionEvent) {
-        this.vue.modeAdmin();
+        //this.vue.modeAdmin();
     }
 }
