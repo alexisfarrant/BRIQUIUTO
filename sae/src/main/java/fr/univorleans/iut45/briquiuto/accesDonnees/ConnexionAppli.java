@@ -28,6 +28,9 @@ public class ConnexionAppli {
 
     public void supprimerUtilisateur(Utilisateur utilisateur) throws SQLException, ExceptionUtilisateurPasSupprimable{
         if (!utilisateur.getIdentifiant().equals("admin")){
+            PreparedStatement psCollection = this.laConnexion.prepareStatement("DELETE FROM COLLECTION WHERE identifiant = ?;");
+            psCollection.setString(1, utilisateur.getIdentifiant());
+            psCollection.executeUpdate();
             PreparedStatement ps = this.laConnexion.prepareStatement("DELETE FROM UTILISATEUR WHERE identifiant = ?");
             ps.setString(1, utilisateur.getIdentifiant());
             ps.executeUpdate();
