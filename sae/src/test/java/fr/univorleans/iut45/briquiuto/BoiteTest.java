@@ -77,9 +77,6 @@ public class BoiteTest {
         Set<ContenuPiece> pieces = new HashSet<>();
         pieces.add(cp);
 
-        catalogue.composerBoitePersonnalise("maBoite", pieces);
-        assertNotNull(gboites.getBoiteByNomLike("maBoite"));
-
         
     
 

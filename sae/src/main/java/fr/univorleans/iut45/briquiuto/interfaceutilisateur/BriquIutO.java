@@ -19,6 +19,8 @@ import javafx.scene.control.ButtonBar.ButtonData ;
 import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.List;
+import java.util.Set;
+
 import javax.swing.ButtonGroup;
 
 import fr.univorleans.iut45.briquiuto.Controleurs.*;
@@ -501,7 +503,6 @@ public void activerLogo(){
 
         laPage.add(boutonAjouterCollection, 0, 4);
         laPage.setStyle("-fx-font-size: 30px;");
-
         return laPage;
     }
 
