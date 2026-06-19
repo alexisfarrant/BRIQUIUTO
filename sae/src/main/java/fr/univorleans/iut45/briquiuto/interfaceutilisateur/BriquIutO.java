@@ -600,7 +600,7 @@ public void activerLogo(){
 
         bout3.setStyle(styleNormal);
         bout3.setOnMouseEntered(e -> bout3.setStyle(styleSurvole));
-        bout3.setOnMouseExited(e -> bout3.setStyle(styleNormal));
+        bout3.setOnMouseExited(e -> bout2.setStyle(styleNormal));
 
         
         vBoxPrincipale.getChildren().addAll(nomb, mainHBox, bout3);

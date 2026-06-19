@@ -82,7 +82,7 @@ public class PageAdmin extends BorderPane {
         Button btnUtilisateurs = new Button();
         VBox contentUtilisateurs = new VBox(15);
         contentUtilisateurs.setAlignment(Pos.CENTER);
-        ImageView imgUsers = new ImageView("file:img/juge.jpg"); 
+        ImageView imgUsers = new ImageView("file:img/juge.png"); 
         imgUsers.setFitHeight(100); imgUsers.setPreserveRatio(true);
         Text txtUsers = new Text("Gérer les\nUtilisateurs");
         txtUsers.setStyle("-fx-font-size: " + taillePoliceBouton + "px; -fx-font-weight: bold;");
