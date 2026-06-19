@@ -36,6 +36,18 @@ public class ContenuPiece{
     /** @return la couleur */
     public Couleur getCouleur(){ return this.couleur; }
 
+    public String getNum(){
+        return this.piece.getNumPiece();
+    }
+
+    public String getNomCouleur(){
+        return this.couleur.getNomCoul();
+    }
+
+    public String getNom(){
+        return this.piece.getNomPiece();
+    }
+
     @Override
     public boolean equals(Object obj){
         if (obj==null){return false;}
@@ -50,6 +62,6 @@ public class ContenuPiece{
 
     @Override
     public String toString(){
-        return "\n"+this.piece + " est de couleur : " + this.couleur + " en " + this.quantitePiece + " exemplaires " + " piece summplementaires : " + this.enSupplement;
+        return "\n"+this.piece + " est de couleur : " + this.couleur + " en " + this.quantitePiece + " exemplaires " + " piece summplementaires : " + this.enSupplement + "\n";
     }
 }

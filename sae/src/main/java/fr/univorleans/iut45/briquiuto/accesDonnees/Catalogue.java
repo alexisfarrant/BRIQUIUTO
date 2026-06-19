@@ -30,11 +30,8 @@ public class Catalogue {
         try {
             this.laConnexion = new ConnexionMySQL();
             //this.laConnexion.connecter("localhost", "LEGO", "root", "secret");
-<<<<<<< HEAD
+
             this.laConnexion.connecter("servinfo-maria", "DBo22501394", "o22501394","o22501394");
-=======
-            this.laConnexion.connecter("servinfo-maria", "LEGO", "o22501394","o22501394");
->>>>>>> main
         } catch (Exception e) {
             System.out.println("connexion n'a pas pu être effectuée");
         }
@@ -82,6 +79,15 @@ public class Catalogue {
 
     public Set<Couleur> getLesCouleurs(){
         return this.gboites.getLesCouleurs();
+    }
+
+    public String getNumCouleurByNom(String nomCouleur){
+        for (Couleur couleur : this.gboites.getLesCouleurs()){
+            if (couleur.getNomCoul().equals(nomCouleur)){
+                return couleur.getNomCoul();
+            }
+        }
+        return null;
     }
 
     /**
@@ -251,7 +257,7 @@ public class Catalogue {
                 laCouleur = couleur;
             }
         }
-        this.gboites.getBoiteByNum(idBoite).getContenu().ajouterPiece(new Piece(idPiece, rsNomPieceEtCategorie.getString("nompiece"), laCategorie), quantitePiece, laCouleur);
+        this.gboites.getBoiteByNum(idBoite).ajouterPiece(new Piece(idPiece, rsNomPieceEtCategorie.getString("nompiece"), laCategorie), 1, laCouleur);
     }
 
     /**
@@ -573,7 +579,13 @@ public class Catalogue {
         ResultSet rsBoites = psBoites.executeQuery();
         while (rsBoites.next()){
             Theme themeBoiteContenu = new Theme(rsBoites.getInt("idtheme"), rsBoites.getString("nomtheme"), rsBoites.getInt("idtheme_pere"));
-            Boite boiteContenu = new Boite(rsBoites.getString("numboite"), rsBoites.getString("nomboite"), rsBoites.getInt("annee"), rsBoites.getInt("nbpieces"), themeBoiteContenu,null);
+            Boite boiteContenu = null;
+            if (this.gboites.getBoiteByNum(rsBoites.getString("numboite"))!= null){
+                boiteContenu = this.gboites.getBoiteByNum(rsBoites.getString("numboite"));
+            }
+            else{
+                boiteContenu = new Boite(rsBoites.getString("numboite"), rsBoites.getString("nomboite"), rsBoites.getInt("annee"), rsBoites.getInt("nbpieces"), themeBoiteContenu,null);
+            }
             contenu.ajouterBoite(boiteContenu, rsBoites.getInt("quantiteb"));
             this.gboites.ajouterBoite(boiteContenu);
             this.gthemes.ajouterTheme(themeBoiteContenu);

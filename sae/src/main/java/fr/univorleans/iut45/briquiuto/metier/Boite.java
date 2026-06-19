@@ -49,12 +49,38 @@ public class Boite {
     /** @return l'année de sortie */
     public int getAnnee(){ return this.annee; }
 
-    public String getStrAnnee(){ return this.annee+""; }
+    public String getStrAnnee(){ 
+        return this.annee+"";
+    }
 
     /** @return le nb de pieces */
-    public int getNbPieces(){ return this.nbPieces; }
+    public int getNbPieces(){ 
+        if (this.contenu == null) {
+            return 0;
+        }
+        return this.contenu.getNbPieces();
+    }
 
-    public String getNombrePieces(){ return this.nbPieces+""; }
+    public String getNombrePieces(){ 
+        if (this.contenu == null) {
+            return 0+"";
+        }
+        return this.contenu.getNbPieces()+"";
+    }
+
+    public int getNbFigurines(){
+        if (this.contenu == null) {
+            return 0;
+        }
+        return this.contenu.getNbFigurines();
+    }
+
+    public int getNbSousBoites(){
+        if (this.contenu == null) {
+            return 0;
+        }
+        return this.contenu.getNbSousBoites();
+    }
 
     /** @return true si la boite est complete */
     public boolean isComplete(){ return this.complete; }
@@ -75,6 +101,11 @@ public class Boite {
             return this.contenu.contientPiece(nomPiece);
         }
         return false;
+    }
+
+    public void ajouterPiece(Piece piece, int quantite, Couleur couleur){
+        this.contenu.ajouterPiece(piece, quantite, couleur);
+        this.nbPieces += quantite;
     }
 
     @Override

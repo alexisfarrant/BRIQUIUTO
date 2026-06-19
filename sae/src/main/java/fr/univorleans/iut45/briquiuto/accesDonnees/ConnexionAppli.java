@@ -2,9 +2,11 @@ package fr.univorleans.iut45.briquiuto.accesDonnees;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import fr.univorleans.iut45.briquiuto.exception.ExceptionUtilisateurPasSupprimable;
 import fr.univorleans.iut45.briquiuto.metier.ConnexionMySQL;
 
 public class ConnexionAppli {
@@ -22,6 +24,32 @@ public class ConnexionAppli {
         }
         this.role = null;
         this.identifiant = null;
+    }
+
+    public void supprimerUtilisateur(Utilisateur utilisateur) throws SQLException, ExceptionUtilisateurPasSupprimable{
+        if (!utilisateur.getIdentifiant().equals("admin")){
+            PreparedStatement ps = this.laConnexion.prepareStatement("DELETE FROM UTILISATEUR WHERE identifiant = ?");
+            ps.setString(1, utilisateur.getIdentifiant());
+            ps.executeUpdate();
+        }
+        else{
+            throw new ExceptionUtilisateurPasSupprimable();
+        }
+        
+    }
+
+    public List<Utilisateur> getAllUtilisateurs(){
+        List<Utilisateur> lesUtilisateurs = new ArrayList<>();
+        try {
+            PreparedStatement ps = this.laConnexion.prepareStatement("SELECT identifiant, role FROM UTILISATEUR");
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                lesUtilisateurs.add(new Utilisateur(rs.getString("identifiant"), rs.getString("role")));
+            }
+        } catch (Exception e) {
+            System.out.println("Erreur pour recuperer les utilisateurs");
+        }
+        return lesUtilisateurs;
     }
 
     public boolean seConnecter(String identifiant, String motDePasse){
@@ -92,17 +120,17 @@ public class ConnexionAppli {
 
 
     public List<Utilisateur> getTousLesUtilisateurs() {
-    List<Utilisateur> liste = new ArrayList<>();
-    try {
-        PreparedStatement ps = this.laConnexion.prepareStatement("SELECT identifiant FROM UTILISATEUR WHERE role = 'utilisateur'");
-        ResultSet rs = ps.executeQuery();
-        
-        while (rs.next()) {
-            liste.add(new Utilisateur(rs.getString("identifiant")));
+        List<Utilisateur> liste = new ArrayList<>();
+        try {
+            PreparedStatement ps = this.laConnexion.prepareStatement("SELECT identifiant, role FROM UTILISATEUR");
+            ResultSet rs = ps.executeQuery();
+            
+            while (rs.next()) {
+                liste.add(new Utilisateur(rs.getString("identifiant"), rs.getString("role")));
+            }
+        } catch (Exception e) {
+            System.out.println("Erreur lors de la récupération des utilisateurs : " + e.getMessage());
         }
-    } catch (Exception e) {
-        System.out.println("Erreur lors de la récupération des utilisateurs : " + e.getMessage());
+        return liste;
     }
-    return liste;
-}
 }

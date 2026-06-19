@@ -34,6 +34,23 @@ public class Collection{
     public Boite getBoite(){
         return this.laBoite;
     }
+
+    public void ajouterCollection(Boite boite, int quantite) throws SQLException{
+        if (quantite == 1){
+            PreparedStatement ps = this.laConnexion.prepareStatement("INSERT INTO COLLECTION(idutilisateur, numboite, quantitepossedee) VALUES(?, ?, 1)");
+            ps.setString(1, this.identifiant);
+            ps.setString(2, boite.getNumBoite());
+            ps.executeUpdate();
+        }
+        else{
+            PreparedStatement ps = this.laConnexion.prepareStatement("UPDATE COLLECTION SET quantitepossedee = ? WHERE numboite = ? AND idutilisateur = ?");
+            ps.setString(3, this.identifiant);
+            ps.setString(2, boite.getNumBoite());
+            ps.setInt(1, quantite);
+            ps.executeUpdate();
+        }
+    }
+
     public Map<Boite, Integer> getMaCollection(){
         try{
             PreparedStatement ps = this.laConnexion.prepareStatement("SELECT idutilisateur, numboite, quantitepossedee FROM COLLECTION where idutilisateur = ?");
@@ -41,6 +58,14 @@ public class Collection{
             ResultSet rs = ps.executeQuery();
             Map<Boite, Integer> lesBoites = new HashMap<>();
             while (rs.next()) {
+                if (monCatalogue.getGestionnaireBoites().getBoiteByNum(rs.getString("numboite")) == null){
+                    try{
+                        monCatalogue.chargerBoite(rs.getString("numboite"));
+                    }
+                    catch(Exception e){
+                        System.out.println("probleme");
+                    }
+                }
                 lesBoites.put(monCatalogue.getGestionnaireBoites().getBoiteByNum(rs.getString("numboite")), rs.getInt("quantitepossedee"));
             }
             return lesBoites;
@@ -75,16 +100,28 @@ public class Collection{
         }
         
     }
-    public void supprimerBoite(Boite boite){
-        try {
-            PreparedStatement ps = this.laConnexion.prepareStatement("DELETE FROM COLLECTION WHERE idutilisateur = ? AND numboite = ?");
-            ps.setString(1, this.identifiant);
-            ps.setString(2, boite.getNumBoite());
-            ps.executeUpdate();
+    public void supprimerBoite(Boite boite) throws SQLException{
+        
+        PreparedStatement psVerifie = this.laConnexion.prepareStatement("SELECT quantitepossedee FROM COLLECTION WHERE idutilisateur = ? AND numboite = ?");
+        psVerifie.setString(1, this.identifiant);
+        psVerifie.setString(2, boite.getNumBoite());
+        ResultSet rsVerifie = psVerifie.executeQuery();
+        if (rsVerifie.next()){
+            if (rsVerifie.getInt("quantitepossedee") > 1){
+                PreparedStatement ps = this.laConnexion.prepareStatement("UPDATE COLLECTION SET quantitepossedee = ? WHERE idutilisateur = ? AND numboite = ?");
+                ps.setInt(1, rsVerifie.getInt("quantitepossedee")-1);
+                ps.setString(2, this.identifiant);
+                ps.setString(3, boite.getNumBoite());
+                ps.executeUpdate();
+            }
+            else{
+                PreparedStatement ps = this.laConnexion.prepareStatement("DELETE FROM COLLECTION WHERE idutilisateur = ? AND numboite = ?");
+                ps.setString(1, this.identifiant);
+                ps.setString(2, boite.getNumBoite());
+                ps.executeUpdate();
+            }
         }
-        catch (Exception e) {
-            
-        }
+        
     }
 
     public List<TableauCollection> getTableauCollection(){
