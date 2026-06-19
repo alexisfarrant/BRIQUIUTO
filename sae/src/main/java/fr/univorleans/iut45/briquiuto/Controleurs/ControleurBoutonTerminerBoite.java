@@ -58,9 +58,10 @@ public class ControleurBoutonTerminerBoite implements EventHandler<ActionEvent> 
                     List<Integer> infosPiece = new ArrayList<>();
                     infosPiece.add(idcouleur);
                     infosPiece.add(quantite);
+
+                    // numpiece -> [idcoul, quantite]
                     
-                    String cleUnique = numpiece + "_" + nomCouleur; 
-                    lesPieces.put(cleUnique, infosPiece);
+                    lesPieces.put(numpiece, infosPiece);
                 }
             }
         }

@@ -495,6 +495,15 @@ public class PageAdmin extends BorderPane {
         zoneActions.getChildren().addAll(btnModifier, btnSupprimer);
         laPage.add(zoneActions, 0, 5, 2, 1);
 
+
+        Button boutonValider = new Button("Retour menu");
+        boutonValider.setStyle(styleNormal);
+
+        boutonValider.setOnMouseEntered(e -> boutonValider.setStyle(styleSurvole));
+        boutonValider.setOnMouseExited(e -> boutonValider.setStyle(styleNormal));
+        boutonValider.setOnAction(e -> this.modeMenu());
+        laPage.add(boutonValider, 0, 6);
+
         return laPage;
     }
 

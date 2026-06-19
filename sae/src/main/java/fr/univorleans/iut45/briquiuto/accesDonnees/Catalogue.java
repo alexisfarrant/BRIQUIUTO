@@ -338,7 +338,7 @@ public class Catalogue {
             }
             Theme theme = null;
             if (this.gthemes.contientTheme(0)){
-                this.gthemes.getTheme(0);
+                theme = this.gthemes.getTheme(0);
             }
             else{
                 theme = new Theme(0, "Personnalise", -1);

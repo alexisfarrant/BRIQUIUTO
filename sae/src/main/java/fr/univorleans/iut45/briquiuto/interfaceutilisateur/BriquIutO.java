@@ -508,6 +508,14 @@ public void activerLogo(){
     }
 
     private GridPane pageCreation(){
+        String styleNormal =
+        "-fx-font-weight: bold; " +
+        "-fx-background-color: #F47A13; " +
+        "-fx-text-fill: white; ";
+        String styleSurvole = 
+        "-fx-font-weight: bold; " +
+        "-fx-background-color: #ececec; " +
+        "-fx-text-fill: #F47A13;";
         GridPane laPage = new GridPane();
         VBox vBoxPrincipale = new VBox();
 
@@ -554,6 +562,9 @@ public void activerLogo(){
             this.monCatalogue
         );
         bout1.setOnAction(monControleur);
+        bout1.setStyle(styleNormal);
+        bout1.setOnMouseEntered(e -> bout1.setStyle(styleSurvole));
+        bout1.setOnMouseExited(e -> bout1.setStyle(styleNormal));
         nomp.setOnAction(monControleur);
         idCoulField.setOnAction(monControleur);
 
@@ -565,6 +576,10 @@ public void activerLogo(){
             taMaJ,
             this.monCatalogue
         );
+
+        bout2.setStyle(styleNormal);
+        bout2.setOnMouseEntered(e -> bout2.setStyle(styleSurvole));
+        bout2.setOnMouseExited(e -> bout2.setStyle(styleNormal));
         bout2.setOnAction(monControleurSupprimer);
 
         hbb.getChildren().addAll(bout1, bout2);
@@ -583,11 +598,12 @@ public void activerLogo(){
         ControleurBoutonTerminerBoite monControleurTerminer = new ControleurBoutonTerminerBoite(monCatalogue, taMaJ, nomb);
         bout3.setOnAction(monControleurTerminer);
 
-        Button btnDebug = new Button("🔧 Inspecter les pièces en mémoire");
-        btnDebug.setStyle("-fx-background-color: #333333; -fx-text-fill: white; -fx-font-weight: bold;");
-        btnDebug.setOnAction(new ControleurDebugCatalogue(this.monCatalogue));
+        bout3.setStyle(styleNormal);
+        bout3.setOnMouseEntered(e -> bout3.setStyle(styleSurvole));
+        bout3.setOnMouseExited(e -> bout3.setStyle(styleNormal));
 
-        vBoxPrincipale.getChildren().addAll(nomb, mainHBox, bout3, btnDebug);
+        
+        vBoxPrincipale.getChildren().addAll(nomb, mainHBox, bout3);
         vBoxPrincipale.setSpacing(15);
         vBoxPrincipale.setPadding(new Insets(15));
         vBoxPrincipale.setAlignment(Pos.CENTER);
