@@ -565,7 +565,13 @@ public class Catalogue {
         ResultSet rsBoites = psBoites.executeQuery();
         while (rsBoites.next()){
             Theme themeBoiteContenu = new Theme(rsBoites.getInt("idtheme"), rsBoites.getString("nomtheme"), rsBoites.getInt("idtheme_pere"));
-            Boite boiteContenu = new Boite(rsBoites.getString("numboite"), rsBoites.getString("nomboite"), rsBoites.getInt("annee"), rsBoites.getInt("nbpieces"), themeBoiteContenu,null);
+            Boite boiteContenu = null;
+            if (this.gboites.getBoiteByNum(rsBoites.getString("numboite"))!= null){
+                boiteContenu = this.gboites.getBoiteByNum(rsBoites.getString("numboite"));
+            }
+            else{
+                boiteContenu = new Boite(rsBoites.getString("numboite"), rsBoites.getString("nomboite"), rsBoites.getInt("annee"), rsBoites.getInt("nbpieces"), themeBoiteContenu,null);
+            }
             contenu.ajouterBoite(boiteContenu, rsBoites.getInt("quantiteb"));
             this.gboites.ajouterBoite(boiteContenu);
             this.gthemes.ajouterTheme(themeBoiteContenu);

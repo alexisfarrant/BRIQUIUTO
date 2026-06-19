@@ -55,6 +55,7 @@ public class ControleurBoutonModifierCatalogue implements EventHandler<ActionEve
                 List<Boite> lesBoites = new ArrayList<>();
                 lesBoites.addAll(this.modele.getGestionnaireBoites().getAllBoites());
                 listeDonneesBoite.addAll(lesBoites);
+                listeDonneesBoite.remove(selectionnee);
                 this.vue.setTableBoite(listeDonneesBoite);
 
             }

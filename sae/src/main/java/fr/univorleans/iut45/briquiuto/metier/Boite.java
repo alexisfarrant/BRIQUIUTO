@@ -49,18 +49,36 @@ public class Boite {
     /** @return l'année de sortie */
     public int getAnnee(){ return this.annee; }
 
-    public String getStrAnnee(){ return this.annee+""; }
+    public String getStrAnnee(){ 
+        return this.annee+"";
+    }
 
     /** @return le nb de pieces */
-    public int getNbPieces(){ return this.contenu.getNbPieces(); }
+    public int getNbPieces(){ 
+        if (this.contenu == null) {
+            return 0;
+        }
+        return this.contenu.getNbPieces();
+    }
 
-    public String getNombrePieces(){ return this.contenu.getNbPieces()+""; }
+    public String getNombrePieces(){ 
+        if (this.contenu == null) {
+            return 0+"";
+        }
+        return this.contenu.getNbPieces()+"";
+    }
 
     public int getNbFigurines(){
+        if (this.contenu == null) {
+            return 0;
+        }
         return this.contenu.getNbFigurines();
     }
 
     public int getNbSousBoites(){
+        if (this.contenu == null) {
+            return 0;
+        }
         return this.contenu.getNbSousBoites();
     }
 

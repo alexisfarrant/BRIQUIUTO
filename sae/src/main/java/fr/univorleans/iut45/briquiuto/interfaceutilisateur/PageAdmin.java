@@ -313,7 +313,8 @@ public class PageAdmin extends BorderPane {
 
 
     public GridPane pageUtilisateurs(){
-        
+        String styleNormal = "-fx-font-weight: bold; -fx-background-color: #F47A13; -fx-text-fill: white;";
+        String styleSurvole = "-fx-font-weight: bold; -fx-background-color: #ececec; -fx-text-fill: #F47A13;";
         GridPane laPage = new GridPane();
         laPage.setAlignment(Pos.TOP_CENTER);
         laPage.setPadding(new Insets(30));
@@ -364,6 +365,14 @@ public class PageAdmin extends BorderPane {
         btnSupprimer.setStyle("-fx-font-weight: bold; -fx-background-color: #D9534F; -fx-text-fill: white;");
         btnSupprimer.setOnAction(new ControleurBoutonSupprimerUtilisateur(this, this.app));
         laPage.add(btnSupprimer, 0, 3);
+
+        Button boutonValider = new Button("Retour menu");
+        boutonValider.setStyle(styleNormal);
+
+        boutonValider.setOnMouseEntered(e -> boutonValider.setStyle(styleSurvole));
+        boutonValider.setOnMouseExited(e -> boutonValider.setStyle(styleNormal));
+        boutonValider.setOnAction(e -> this.modeMenu());
+        laPage.add(boutonValider, 0, 4);
 
         return laPage;
 
