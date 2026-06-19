@@ -65,7 +65,7 @@ public class ControleurBoutonAjouterPiece implements EventHandler<ActionEvent> {
             panierQuantites.put(cleUnique, ancienneQuantite + quantiteSaisie);
         } else {
             panierQuantites.put(cleUnique, quantiteSaisie);
-            String desc = String.format("Pièce : %s (#%s) | Couleur : %s", 
+            String desc = String.format("%s|%s|%s", 
                     pieceTrouvee.getNomPiece(), pieceTrouvee.getNumPiece(), couleurTrouvee.getNomCoul());
             panierDescriptions.put(cleUnique, desc);
         }
@@ -113,7 +113,7 @@ public class ControleurBoutonAjouterPiece implements EventHandler<ActionEvent> {
             String descriptionBrique = panierDescriptions.get(cle);
 
             sb.append(descriptionBrique)
-              .append(" | Quantité : ")
+              .append("|")
               .append(quantiteTotale)
               .append("\n");
         }

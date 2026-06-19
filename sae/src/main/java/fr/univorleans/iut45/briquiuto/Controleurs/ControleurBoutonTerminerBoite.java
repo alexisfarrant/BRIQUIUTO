@@ -1,5 +1,9 @@
 package fr.univorleans.iut45.briquiuto.Controleurs;
 
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 import fr.univorleans.iut45.briquiuto.accesDonnees.Catalogue;
 import fr.univorleans.iut45.briquiuto.metier.Couleur;
 import fr.univorleans.iut45.briquiuto.metier.Piece;
@@ -44,7 +48,28 @@ public class ControleurBoutonTerminerBoite implements EventHandler<ActionEvent> 
                         return;
                 }
 
+                Map<String, List<Integer>> lesPieces = new HashMap<>(); 
+
+                nomBoite = tfNomBoite.getText();
+
                 
+                String texteComplet =  textAreaAffichage.getText();
+
+  
+                String[] lignes = texteComplet.split("\n");
+
+                for (String ligne : lignes) {
+                        if (!ligne.trim().isEmpty()) {                        
+                                String[] arguments = ligne.split("\\|");
+
+                                int numpiece = Integer.parseInt(arguments[1]);
+
+                                
+                        }
+                }
+
+
+                catalogue.composerBoitePersonnalise(nomBoite, null);;
 
 
         

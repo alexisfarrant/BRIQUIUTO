@@ -119,7 +119,7 @@ public class GestionnaireBoite {
         return resultat;
     }
 
-public boolean estDejaUtilise (String nomBoite){
+    public boolean estDejaUtilise (String nomBoite){
         for (Boite boite: this.lesBoites){
             if (boite.getNomBoite().equals(nomBoite)){
                 return true;
