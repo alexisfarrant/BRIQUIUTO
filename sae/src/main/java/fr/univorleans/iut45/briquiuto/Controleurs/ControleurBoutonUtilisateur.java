@@ -31,7 +31,6 @@ public class ControleurBoutonUtilisateur implements EventHandler<ActionEvent> {
         this.vue.modeUtilisateur();
         ObservableList<Utilisateur> listeDonnees = FXCollections.observableArrayList();
         listeDonnees.addAll(this.app.getMaConnexion().getAllUtilisateurs());
-        System.out.println(listeDonnees);
         this.vue.setTableUtilisateur(listeDonnees);
     }
 }
