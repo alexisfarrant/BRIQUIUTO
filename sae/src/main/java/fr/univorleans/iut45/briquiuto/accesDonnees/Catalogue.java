@@ -81,13 +81,13 @@ public class Catalogue {
         return this.gboites.getLesCouleurs();
     }
 
-    public String getNumCouleurByNom(String nomCouleur){
+    public int getNumCouleurByNom(String nomCouleur){
         for (Couleur couleur : this.gboites.getLesCouleurs()){
-            if (couleur.getNomCoul().equals(nomCouleur)){
-                return couleur.getNomCoul();
+            if (couleur.getNomCoul().toLowerCase().equals(nomCouleur.toLowerCase())){
+                return couleur.getIdCoul();
             }
         }
-        return null;
+        return -1;
     }
 
     /**

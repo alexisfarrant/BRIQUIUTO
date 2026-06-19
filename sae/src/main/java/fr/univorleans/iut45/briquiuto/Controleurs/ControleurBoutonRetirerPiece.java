@@ -122,7 +122,7 @@ public class ControleurBoutonRetirerPiece implements EventHandler<ActionEvent> {
             String descriptionBrique = panierD.get(cle);
 
             sb.append(descriptionBrique)
-              .append(" | Quantité : ")
+              .append("|")
               .append(quantiteTotale)
               .append("\n");
         }

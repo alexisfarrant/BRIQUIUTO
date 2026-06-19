@@ -580,6 +580,8 @@ public void activerLogo(){
 
         Button bout3 = new Button("Terminer");
         bout3.setAlignment(Pos.CENTER);
+        ControleurBoutonTerminerBoite monControleurTerminer = new ControleurBoutonTerminerBoite(monCatalogue, taMaJ, nomb);
+        bout3.setOnAction(monControleurTerminer);
 
         Button btnDebug = new Button("🔧 Inspecter les pièces en mémoire");
         btnDebug.setStyle("-fx-background-color: #333333; -fx-text-fill: white; -fx-font-weight: bold;");
@@ -885,8 +887,7 @@ public void activerLogo(){
 
     }
 
-<<<<<<< HEAD
-=======
+
     public void modeProfil(){
         ContextMenu menuProfil = new ContextMenu();
         int taille = 40;
@@ -974,14 +975,8 @@ public void activerLogo(){
 
     }
 
-<<<<<<< HEAD
->>>>>>> main
-    public String getTextParametre(){
-        return this.tfParametre.getText();
-=======
     public Boite getBoiteSelectionneResultats(){
         return this.tableResultats.getSelectionModel().getSelectedItem();
->>>>>>> main
     }
 
     public TableauCollection getBoiteSelectionneCollection(){
